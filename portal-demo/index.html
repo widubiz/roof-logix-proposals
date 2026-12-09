@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Client Portal Demo: Roof Logix FL</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --purple:#721CB8; --purple-deep:#43097a; --purple-ink:#2a0650; --purple-soft:#f1eaf9;
+    --orange:#FF9100; --orange-deep:#e07b00; --ink:#231F20; --body:#3a3542; --muted:#6f6780;
+    --bg:#faf8fc; --card:#ffffff; --line:#e3dcee; --good:#1d7a4f; --good-bg:#e6f4ec;
+    --amber:#9a6a00; --amber-bg:#fdf3d7; --blue:#1c5fa8; --blue-bg:#e7f0fb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--ink);line-height:1.15;margin:0}
+  p{margin:0 0 1em}
+  a{color:var(--purple)}
+  img{max-width:100%}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  .demo-badge{position:fixed;right:14px;bottom:14px;z-index:99;background:var(--ink);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;opacity:.88;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+  /* ---------- Login ---------- */
+  #loginView{min-height:100vh;background:linear-gradient(150deg,var(--purple-ink) 0%,var(--purple-deep) 45%,var(--purple) 100%);display:flex;align-items:center;justify-content:center;padding:28px 18px}
+  .login-card{background:#fff;border-radius:16px;max-width:430px;width:100%;padding:34px 32px 30px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .login-card .logo-row{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .login-logo-badge{background:var(--purple-ink);border-radius:12px;padding:10px 12px;line-height:0}
+  .login-logo-badge img{width:74px;height:auto}
+  .login-card h1{font-size:1.5rem}
+  .login-card .sub{color:var(--muted);margin:4px 0 20px}
+  .login-card label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 5px}
+  .login-card input{width:100%;padding:12px 14px;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px}
+  .login-card input:focus{outline:2px solid var(--purple);outline-offset:1px}
+  .login-error{display:none;background:#fdecec;border:1px solid #f3c2c2;color:#8c1d1d;border-radius:9px;padding:10px 13px;font-size:.94rem;margin-top:16px}
+  .login-error.show{display:block}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:1rem;border:0;border-radius:9px;padding:12px 22px;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--purple-deep)}
+  .btn-o{background:var(--orange);color:#241300}
+  .btn-o:hover{background:var(--orange-deep);color:#fff}
+  .btn-ghost{background:transparent;color:var(--purple);border:1.5px solid var(--purple)}
+  .btn-ghost:hover{background:var(--purple-soft);color:var(--purple-deep)}
+  .btn-sm{padding:8px 15px;font-size:.9rem;border-radius:8px}
+  .login-card .btn{width:100%;justify-content:center;margin-top:22px}
+  .login-foot{margin-top:18px;font-size:.85rem;color:var(--muted);text-align:center}
+  .lang-row{display:flex;justify-content:flex-end;margin-bottom:10px}
+  .lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .lang-switch button{border:0;background:transparent;color:var(--body);font:inherit;font-size:.82rem;font-weight:800;letter-spacing:.06em;padding:6px 14px;cursor:pointer}
+  .lang-switch button.is-active{background:var(--orange);color:#241300}
+
+  /* ---------- Portal chrome ---------- */
+  #portalView{display:none}
+  .brand-header{background:var(--purple-ink);color:#fff}
+  .brand-header .wrap{display:flex;align-items:center;gap:20px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+  .brand-header .logo-badge{background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px;line-height:0}
+  .brand-header img{width:96px;height:auto;display:block}
+  .brand-contact{margin-left:auto;display:flex;gap:8px 22px;flex-wrap:wrap;font-size:.93rem;align-items:center}
+  .brand-contact a{color:#fff;text-decoration:none;font-weight:600}
+  .brand-contact a:hover{color:var(--orange)}
+  .brand-contact .lbl{display:block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#cdb2f2}
+  .brand-header .lang-switch{border-color:rgba(255,255,255,.35)}
+  .brand-header .lang-switch button{color:#fff}
+  .logout-btn{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;font:inherit;font-size:.85rem;font-weight:700;border-radius:8px;padding:7px 14px;cursor:pointer}
+  .logout-btn:hover{border-color:var(--orange);color:var(--orange)}
+  .sec-nav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(42,6,80,.06)}
+  .sec-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  .sec-nav .wrap::-webkit-scrollbar{display:none}
+  .sec-nav a{flex:none;color:var(--body);text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 11px;border-radius:999px;white-space:nowrap}
+  .sec-nav a:hover{background:var(--purple-soft);color:var(--purple-deep)}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+  .sec-num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.05rem;color:#fff;background:var(--purple);border-radius:8px;padding:3px 11px;letter-spacing:.05em}
+  .sec-head h2{font-size:clamp(1.5rem,3.4vw,2.05rem);font-weight:800}
+  .sec-intro{color:var(--muted);max-width:46em;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:18px}
+  .card h3{font-size:1.14rem;margin-bottom:8px}
+  .card.top-orange{border-top:4px solid var(--orange)}
+  .card.top-purple{border-top:4px solid var(--purple)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+  .hero{background:var(--purple);color:#fff;padding:40px 0 44px}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .9fr;gap:34px;align-items:center}
+  @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+  .hero-kicker{display:inline-block;background:var(--orange);color:#241300;font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:4px;margin-bottom:14px}
+  .hero h1{color:#fff;font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:900}
+  .hero h1 .accent{color:var(--orange)}
+  .hero .sub{color:#eee4fd;font-size:1.08rem;margin-top:10px;max-width:32em}
+  .hero-photo{border-radius:12px;overflow:hidden;border:4px solid rgba(255,255,255,.25);line-height:0}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .hero-photo figcaption{line-height:1.4;font-size:.8rem;color:#e7dbfb;background:rgba(0,0,0,.3);padding:8px 12px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-26px;position:relative;z-index:2}
+  @media (max-width:820px){.stat-grid{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--purple);border-radius:12px;padding:16px 18px}
+  .stat .k{font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-size:1.28rem;font-weight:800;color:var(--ink);margin-top:3px}
+  .stat .s{font-size:.88rem;color:var(--muted)}
+  .tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 11px;vertical-align:middle}
+  .tag-done{background:var(--good-bg);color:var(--good)}
+  .tag-sched{background:var(--blue-bg);color:var(--blue)}
+  .tag-pend{background:var(--amber-bg);color:var(--amber)}
+  .tag-est{background:#eeeaf4;color:var(--muted)}
+  .doc-row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .doc-row:last-child{border-bottom:0}
+  .doc-row .doc-name{font-weight:700;color:var(--ink)}
+  .doc-row .doc-sub{font-size:.9rem;color:var(--muted)}
+  .doc-row .sp{flex:1}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:st}
+  .steps li{position:relative;padding:0 0 16px 46px}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--purple);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+  .steps li b{color:var(--ink)}
+  .ticks{list-style:none;margin:0 0 6px;padding:0}
+  .ticks li{padding:5px 0 5px 28px;position:relative}
+  .ticks li::before{content:"✓";position:absolute;left:2px;color:var(--good);font-weight:900}
+  .check-list{list-style:none;margin:0;padding:0}
+  .check-list li{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+  .check-list li:last-child{border-bottom:0}
+  .box{flex:none;width:21px;height:21px;border-radius:6px;border:2px solid var(--line);margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;font-weight:900}
+  .box.done{background:var(--good);border-color:var(--good)}
+  .box.star{background:var(--orange);border-color:var(--orange);color:#241300}
+  .phase-title{font-weight:800;color:var(--purple-deep);text-transform:uppercase;letter-spacing:.07em;font-size:.82rem;margin:16px 0 4px}
+  .phase-title:first-child{margin-top:0}
+  .agenda-row{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .agenda-row:last-child{border-bottom:0}
+  .agenda-date{flex:none;width:86px;text-align:center;background:var(--purple-soft);border-radius:11px;padding:9px 4px}
+  .agenda-date .d{font-size:1.45rem;font-weight:900;color:var(--purple-deep);line-height:1}
+  .agenda-date .m{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+  .agenda-main{flex:1;min-width:220px}
+  .agenda-main .t{font-weight:800;color:var(--ink)}
+  .agenda-btns{display:flex;gap:8px;flex:none}
+  .alert-sample{background:var(--amber-bg);border:1px solid #ecd28a;border-left:5px solid var(--orange);border-radius:11px;padding:16px 18px;margin-bottom:18px}
+  .alert-sample .t{font-weight:800;color:var(--ink)}
+  .msg{background:var(--purple-soft);border-radius:12px;padding:13px 16px;margin-bottom:10px;max-width:88%}
+  .msg.me{background:#e9f5ee;margin-left:auto}
+  .msg .who{font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--purple);margin-bottom:3px}
+  .msg.me .who{color:var(--good)}
+  .big-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .footer{background:var(--ink);color:#cfc9d8;margin-top:52px}
+  .footer .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
+  .footer img{width:86px;height:auto}
+  .footer a{color:#fff;text-decoration:none;font-weight:600}
+  .footer a:hover{color:var(--orange)}
+  .footer .small{font-size:.85rem;color:#9d96ab}
+  .note{font-size:.9rem;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:6px 0}
+  .kv .k{font-size:.74rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .kv .v{font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="demo-badge" data-en="Demo view" data-es="Vista demo">Demo view</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginView">
+  <div class="login-card">
+    <div class="lang-row">
+      <span class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="langEnLogin" class="is-active" onclick="setLang('en')">EN</button>
+        <button type="button" id="langEsLogin" onclick="setLang('es')">ES</button>
+      </span>
+    </div>
+    <div class="logo-row">
+      <span class="login-logo-badge"><img src="../justin-goodchild/assets/a00-5bc71690.png" alt="Roof Logix FL" /></span>
+      <div>
+        <h1 data-en="Client Portal" data-es="Portal de clientes">Client Portal</h1>
+        <div class="note" data-en="Roof Logix FL, LLC" data-es="Roof Logix FL, LLC">Roof Logix FL, LLC</div>
+      </div>
+    </div>
+    <p class="sub" data-en="Sign in to see your roof project, your documents, your warranty and your schedule, all in one place." data-es="Entre para ver su proyecto de techo, sus documentos, su garantía y su agenda, todo en un solo lugar.">Sign in to see your roof project, your documents, your warranty and your schedule, all in one place.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="loginUser" data-en="Username" data-es="Usuario">Username</label>
+      <input id="loginUser" type="text" data-en-ph="Your username" data-es-ph="Su usuario" placeholder="Your username" />
+      <label for="loginPass" data-en="Password" data-es="Contraseña">Password</label>
+      <input id="loginPass" type="password" data-en-ph="Your password" data-es-ph="Su contraseña" placeholder="Your password" />
+      <div class="login-error" id="loginError" data-en="Those details do not match an account. Please check your username and password and try again." data-es="Esos datos no coinciden con una cuenta. Verifique su usuario y su contraseña e inténtelo de nuevo.">Those details do not match an account. Please check your username and password and try again.</div>
+      <button class="btn btn-o" type="submit" data-en="Sign in" data-es="Entrar">Sign in</button>
+    </form>
+    <p class="login-foot" data-en="Questions? Call us at (877) 662-0111 or write to info@rooflogixfl.com" data-es="¿Preguntas? Llámenos al (877) 662-0111 o escriba a info@rooflogixfl.com">Questions? Call us at (877) 662-0111 or write to info@rooflogixfl.com</p>
+  </div>
+</div>
+
+<!-- ================= PORTAL ================= -->
+<div id="portalView">
+  <header class="brand-header">
+    <div class="wrap">
+      <span class="logo-badge"><img src="../justin-goodchild/assets/a00-5bc71690.png" alt="Roof Logix FL" /></span>
+      <div class="brand-contact">
+        <span><span class="lbl" data-en="Office" data-es="Oficina">Office</span><a href="tel:+18776620111">(877) 662-0111</a></span>
+        <span><span class="lbl">WhatsApp</span><a href="https://wa.me/13215884666">(321) 588-4666</a></span>
+        <span><span class="lbl">Email</span><a href="mailto:info@rooflogixfl.com">info@rooflogixfl.com</a></span>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="langEnPortal" class="is-active" onclick="setLang('en')">EN</button>
+          <button type="button" id="langEsPortal" onclick="setLang('es')">ES</button>
+        </span>
+        <button class="logout-btn" type="button" onclick="logout()" data-en="Sign out" data-es="Salir">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sec-nav"><div class="wrap">
+    <a href="#dashboard" data-en="Home" data-es="Inicio">Home</a>
+    <a href="#documents" data-en="My documents" data-es="Mis documentos">My documents</a>
+    <a href="#softwash" data-en="Soft wash" data-es="Softwash">Soft wash</a>
+    <a href="#tuneup" data-en="Tune-up" data-es="Tune-up">Tune-up</a>
+    <a href="#gonano" data-en="GoNano" data-es="GoNano">GoNano</a>
+    <a href="#warranty" data-en="Warranty" data-es="Garantía">Warranty</a>
+    <a href="#insurance" data-en="Insurance kit" data-es="Kit de seguro">Insurance kit</a>
+    <a href="#schedule" data-en="Schedule" data-es="Agenda">Schedule</a>
+    <a href="#payments" data-en="Payments" data-es="Pagos">Payments</a>
+    <a href="#messages" data-en="Messages" data-es="Mensajes">Messages</a>
+    <a href="#weather" data-en="Florida weather" data-es="Clima de Florida">Florida weather</a>
+    <a href="#reviews" data-en="Reviews" data-es="Reviews">Reviews</a>
+    <a href="#checklist" data-en="My checklist" data-es="Mi checklist">My checklist</a>
+    <a href="#referrals" data-en="Referrals" data-es="Referidos">Referrals</a>
+  </div></nav>
+
+  <!-- ================= 1. DASHBOARD ================= -->
+  <div class="hero" id="dashboard">
+    <div class="wrap">
+      <div>
+        <span class="hero-kicker" data-en="My project" data-es="Mi proyecto">My project</span>
+        <h1 data-en="Welcome back, <span class='accent'>Justin</span>" data-es="Bienvenido de nuevo, <span class='accent'>Justin</span>">Welcome back, <span class="accent">Justin</span></h1>
+        <p class="sub" data-en="Your Extreme Weather Protection System is under way. Your payment is confirmed, your service days are scheduled, and everything about your roof lives here." data-es="Su Extreme Weather Protection System ya está en marcha. Su pago está confirmado, sus días de servicio están programados, y todo lo de su techo vive aquí.">Your Extreme Weather Protection System is under way. Your payment is confirmed, your service days are scheduled, and everything about your roof lives here.</p>
+        <p class="sub" style="font-size:.98rem" data-en="3990 Silverstream Terrace, Sanford, FL 32771 · Asphalt shingle roof, built 2019 · Approx. 3,114 sq ft" data-es="3990 Silverstream Terrace, Sanford, FL 32771 · Techo de shingles de asfalto, construido en 2019 · Aprox. 3,114 pies cuadrados">3990 Silverstream Terrace, Sanford, FL 32771 · Asphalt shingle roof, built 2019 · Approx. 3,114 sq ft</p>
+      </div>
+      <figure class="hero-photo" style="margin:0">
+        <img src="../justin-goodchild/assets/a01-faa3477d.jpg" alt="Your home at 3990 Silverstream Terrace" />
+        <figcaption data-en="Your home, photographed during your roof evaluation." data-es="Su casa, fotografiada durante la evaluación de su techo.">Your home, photographed during your roof evaluation.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat"><div class="k" data-en="Your treatment" data-es="Su tratamiento">Your treatment</div><div class="v">GoNano Revive + Fortify</div><div class="s" data-en="On approx. 3,114 sq ft" data-es="En aprox. 3,114 pies cuadrados">On approx. 3,114 sq ft</div></div>
+      <div class="stat"><div class="k" data-en="Payment" data-es="Pago">Payment</div><div class="v">$4,204 <span class="tag tag-done" data-en="Paid" data-es="Pagado">Paid</span></div><div class="s" data-en="Balance: $0 · Invoice LFAXGDBU-0001" data-es="Balance: $0 · Factura LFAXGDBU-0001">Balance: $0 · Invoice LFAXGDBU-0001</div></div>
+      <div class="stat"><div class="k" data-en="Next visit" data-es="Próxima visita">Next visit</div><div class="v" data-en="Thu, Dec 10" data-es="Jue, 10 dic">Thu, Dec 10</div><div class="s" data-en="Soft wash, 8:00 to 10:00 AM" data-es="Softwash, 8:00 a 10:00 AM">Soft wash, 8:00 to 10:00 AM</div></div>
+      <div class="stat"><div class="k" data-en="Roof health score" data-es="Puntuación de salud del techo">Roof health score</div><div class="v">74 → 100</div><div class="s" data-en="RH Score today, and projected after your treatment" data-es="RH Score hoy, y proyectado después de su tratamiento">RH Score today, and projected after your treatment</div></div>
+    </div>
+
+    <section style="padding-top:34px">
+      <div class="grid2">
+        <div class="card top-purple">
+          <h3 data-en="Your project summary" data-es="Resumen de su proyecto">Your project summary</h3>
+          <div class="kv">
+            <span class="k" data-en="System" data-es="Sistema">System</span><span class="v">Extreme Weather Protection System (EWPS)</span>
+            <span class="k" data-en="Treatment" data-es="Tratamiento">Treatment</span><span class="v">GoNano Revive + Fortify</span>
+            <span class="k" data-en="Soft wash" data-es="Softwash">Soft wash</span><span class="v" data-en="Included at no charge (value $934.20)" data-es="Incluido sin costo (valor $934.20)">Included at no charge (value $934.20)</span>
+            <span class="k" data-en="Tune-up" data-es="Tune-up">Tune-up</span><span class="v" data-en="Included at no charge (value $899)" data-es="Incluido sin costo (valor $899)">Included at no charge (value $899)</span>
+            <span class="k" data-en="Contractor" data-es="Contratista">Contractor</span><span class="v">La Zima LLC dba Nano-Coverage Roof &amp; Exterior, Lic. CCC1337741</span>
+            <span class="k" data-en="Warranty" data-es="Garantía">Warranty</span><span class="v" data-en="GoNano 12-year written warranty, registration pending" data-es="Garantía escrita GoNano de 12 años, registro pendiente">GoNano 12-year written warranty, registration pending</span>
+          </div>
+          <p class="note" style="margin:8px 0 0" data-en="This is the same summary as the proposal you approved. Your signed documents are in My documents." data-es="Este es el mismo resumen de la propuesta que usted aprobó. Sus documentos firmados están en Mis documentos.">This is the same summary as the proposal you approved. Your signed documents are in My documents.</p>
+        </div>
+        <div class="card top-orange">
+          <h3 data-en="Important findings on your roof" data-es="Hallazgos importantes en su techo">Important findings on your roof</h3>
+          <p data-en="Your independent inspection (TrustLink, LLC, December 5, 2026) and your RH Score report found:" data-es="Su inspección independiente (TrustLink, LLC, 5 de diciembre de 2026) y su reporte RH Score encontraron:">Your independent inspection (TrustLink, LLC, December 5, 2026) and your RH Score report found:</p>
+          <ul class="ticks">
+            <li data-en="Moderate granule loss on the shingles" data-es="Pérdida moderada de gránulos en los shingles">Moderate granule loss on the shingles</li>
+            <li data-en="Areas of minor granule loss exposing the asphalt mat" data-es="Áreas con pérdida menor de gránulos que exponen la capa de asfalto">Areas of minor granule loss exposing the asphalt mat</li>
+            <li data-en="Lifted and unsealed shingles that need attention" data-es="Shingles levantados y sin sellar que necesitan atención">Lifted and unsealed shingles that need attention</li>
+            <li data-en="RH Score 74 of 100, Grade B, condition: Aging" data-es="RH Score 74 de 100, Grado B, condición: Aging">RH Score 74 of 100, Grade B, condition: Aging</li>
+          </ul>
+          <p class="note" style="margin-bottom:0" data-en="Your tune-up addresses the lifted shingles and vent seals, and your Revive + Fortify treatment is projected to bring your score to 100 of 100." data-es="Su tune-up atiende los shingles levantados y los sellos de los vents, y su tratamiento Revive + Fortify proyecta llevar su puntuación a 100 de 100.">Your tune-up addresses the lifted shingles and vent seals, and your Revive + Fortify treatment is projected to bring your score to 100 of 100.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. DOCUMENTS ================= -->
+    <section id="documents">
+      <div class="sec-head"><span class="sec-num">02</span><h2 data-en="My documents" data-es="Mis documentos">My documents</h2></div>
+      <p class="sec-intro" data-en="Everything you signed and every report about your roof, ready to download or to send to your insurance company." data-es="Todo lo que usted firmó y cada reporte de su techo, listo para descargar o para enviar a su compañía de seguro.">Everything you signed and every report about your roof, ready to download or to send to your insurance company.</p>
+      <div class="card">
+        <div class="doc-row"><div><div class="doc-name" data-en="Your proposal" data-es="Su propuesta">Your proposal</div><div class="doc-sub" data-en="The full proposal you reviewed and approved" data-es="La propuesta completa que usted revisó y aprobó">The full proposal you reviewed and approved</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="../justin-goodchild/" target="_blank" rel="noopener" data-en="Open" data-es="Abrir">Open</a></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="Engagement letter" data-es="Carta de compromiso">Engagement letter</div><div class="doc-sub" data-en="Your signed engagement letter" data-es="Su carta de compromiso firmada">Your signed engagement letter</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="../justin-goodchild/engagement-letter/" target="_blank" rel="noopener" data-en="Open" data-es="Abrir">Open</a></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="Softwash and Roof Tune-Up Agreement" data-es="Contrato de Softwash y Tune-Up">Softwash and Roof Tune-Up Agreement</div><div class="doc-sub" data-en="Your agreement with Roof Logix FL, LLC" data-es="Su contrato con Roof Logix FL, LLC">Your agreement with Roof Logix FL, LLC</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="../justin-goodchild/softwash-contract/" target="_blank" rel="noopener" data-en="Open" data-es="Abrir">Open</a></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="GoNano Treatment Agreement" data-es="Contrato de tratamiento GoNano">GoNano Treatment Agreement</div><div class="doc-sub" data-en="Your agreement with the licensed contractor, La Zima LLC, Lic. CCC1337741" data-es="Su contrato con el contratista licenciado, La Zima LLC, Lic. CCC1337741">Your agreement with the licensed contractor, La Zima LLC, Lic. CCC1337741</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="../justin-goodchild/gonano-contract/" target="_blank" rel="noopener" data-en="Open" data-es="Abrir">Open</a></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="Independent roof inspection report" data-es="Reporte de inspección independiente del techo">Independent roof inspection report</div><div class="doc-sub" data-en="TrustLink, LLC, InterNACHI Certified inspector, December 5, 2026" data-es="TrustLink, LLC, inspector certificado InterNACHI, 5 de diciembre de 2026">TrustLink, LLC, InterNACHI Certified inspector, December 5, 2026</div></div><span class="sp"></span><span class="tag tag-done" data-en="In your file" data-es="En su expediente">In your file</span></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="RH Score report" data-es="Reporte RH Score">RH Score report</div><div class="doc-sub" data-en="Score 74 of 100, Grade B · GoNano report, December 8, 2026" data-es="Puntuación 74 de 100, Grado B · Reporte GoNano, 8 de diciembre de 2026">Score 74 of 100, Grade B · GoNano report, December 8, 2026</div></div><span class="sp"></span><span class="tag tag-done" data-en="In your file" data-es="En su expediente">In your file</span></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="Wind mitigation report" data-es="Reporte de wind mitigation">Wind mitigation report</div><div class="doc-sub" data-en="Form OIR-B1-1802, for your insurance company" data-es="Formulario OIR-B1-1802, para su compañía de seguro">Form OIR-B1-1802, for your insurance company</div></div><span class="sp"></span><span class="tag tag-pend" data-en="After your inspection" data-es="Tras su inspección">After your inspection</span></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="GoNano Warranty Terms (US), PDF" data-es="Términos de garantía GoNano (US), PDF">GoNano Warranty Terms (US), PDF</div><div class="doc-sub" data-en="The official manufacturer warranty terms" data-es="Los términos oficiales de garantía del fabricante">The official manufacturer warranty terms</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="../justin-goodchild/docs/gonano-warranty-terms-us.pdf" target="_blank" rel="noopener" data-en="Download" data-es="Descargar">Download</a></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="GoNano Shingle Warranty Quick Reference, PDF" data-es="Referencia rápida de garantía GoNano, PDF">GoNano Shingle Warranty Quick Reference, PDF</div><div class="doc-sub" data-en="A one page summary of the warranty" data-es="Un resumen de una página de la garantía">A one page summary of the warranty</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="../justin-goodchild/docs/gonano-shingle-warranty-quick-reference-us.pdf" target="_blank" rel="noopener" data-en="Download" data-es="Descargar">Download</a></div>
+        <div class="doc-row"><div><div class="doc-name" data-en="Perma-Boot spec sheet, PDF" data-es="Ficha técnica de Perma-Boot, PDF">Perma-Boot spec sheet, PDF</div><div class="doc-sub" data-en="Manufacturer specifications for your vent pipe boots" data-es="Especificaciones del fabricante para sus Perma-Boots">Manufacturer specifications for your vent pipe boots</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="../justin-goodchild/docs/perma-boot-spec-sheet.pdf" target="_blank" rel="noopener" data-en="Download" data-es="Descargar">Download</a></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SOFT WASH ================= -->
+    <section id="softwash">
+      <div class="sec-head"><span class="sec-num">03</span><h2 data-en="Soft wash" data-es="Softwash">Soft wash</h2></div>
+      <p class="sec-intro" data-en="A deep, gentle cleaning of your roof. No high pressure, and nothing that can harm your shingles." data-es="Una limpieza profunda y suave de su techo. Sin alta presión, y sin nada que pueda dañar sus shingles.">A deep, gentle cleaning of your roof. No high pressure, and nothing that can harm your shingles.</p>
+      <div class="grid2">
+        <div class="card top-purple">
+          <h3 data-en="Why roofs get those dark stains" data-es="Por qué los techos se manchan">Why roofs get those dark stains</h3>
+          <p data-en="The dark streaks on Florida roofs are algae. The algae feeds on the limestone inside asphalt shingles, holds moisture against the roof, and makes the roof look old long before it is. Removing it is the first step of your system, because your GoNano treatment is applied on a clean roof." data-es="Las manchas oscuras en los techos de Florida son algas. El alga se alimenta de la piedra caliza dentro de los shingles de asfalto, retiene humedad contra el techo, y hace que el techo se vea viejo mucho antes de tiempo. Removerla es el primer paso de su sistema, porque su tratamiento GoNano se aplica sobre un techo limpio.">The dark streaks on Florida roofs are algae. The algae feeds on the limestone inside asphalt shingles, holds moisture against the roof, and makes the roof look old long before it is. Removing it is the first step of your system, because your GoNano treatment is applied on a clean roof.</p>
+          <h3 data-en="How we do it" data-es="Cómo lo hacemos">How we do it</h3>
+          <ol class="steps">
+            <li data-en="<b>We protect your plants first.</b> Your landscaping and grass are covered and treated with Plant Wash, a product made to protect plants and grass during the wash." data-es="<b>Primero protegemos sus plantas.</b> Sus plantas y su grama se cubren y se tratan con Plant Wash, un producto hecho para proteger las plantas y la grama durante el lavado."><b>We protect your plants first.</b> Your landscaping and grass are covered and treated with Plant Wash, a product made to protect plants and grass during the wash.</li>
+            <li data-en="<b>Low pressure application.</b> The cleaning treatment is applied at low pressure, never with a pressure washer on your shingles." data-es="<b>Aplicación a baja presión.</b> El tratamiento de limpieza se aplica a baja presión, nunca con máquina de presión sobre sus shingles."><b>Low pressure application.</b> The cleaning treatment is applied at low pressure, never with a pressure washer on your shingles.</li>
+            <li data-en="<b>No detergent on your roof.</b> We do not use detergent, because detergent damages asphalt shingles. The treatment we use is made to protect the shingles while it cleans." data-es="<b>Sin detergente en su techo.</b> No usamos detergente, porque el detergente daña los shingles de asfalto. El tratamiento que usamos está hecho para proteger los shingles mientras limpia."><b>No detergent on your roof.</b> We do not use detergent, because detergent damages asphalt shingles. The treatment we use is made to protect the shingles while it cleans.</li>
+            <li data-en="<b>Rinse and Final Wash.</b> After the cleaning, the roof is rinsed and finished with Final Wash." data-es="<b>Enjuague y Final Wash.</b> Después de la limpieza, el techo se enjuaga y se termina con Final Wash."><b>Rinse and Final Wash.</b> After the cleaning, the roof is rinsed and finished with Final Wash.</li>
+            <li data-en="<b>Gutters cleaned.</b> Your gutters are cleaned as part of the service, so water leaves your roof the way it should." data-es="<b>Gutters limpios.</b> Sus gutters se limpian como parte del servicio, para que el agua salga de su techo como debe."><b>Gutters cleaned.</b> Your gutters are cleaned as part of the service, so water leaves your roof the way it should.</li>
+          </ol>
+        </div>
+        <div class="card top-orange">
+          <h3 data-en="Your soft wash" data-es="Su softwash">Your soft wash</h3>
+          <div class="kv">
+            <span class="k" data-en="Date" data-es="Fecha">Date</span><span class="v" data-en="Thursday, December 10, 2026" data-es="Jueves, 10 de diciembre de 2026">Thursday, December 10, 2026</span>
+            <span class="k" data-en="Time" data-es="Hora">Time</span><span class="v">8:00 to 10:00 AM</span>
+            <span class="k" data-en="Area" data-es="Área">Area</span><span class="v" data-en="Approx. 3,114 sq ft" data-es="Aprox. 3,114 pies cuadrados">Approx. 3,114 sq ft</span>
+            <span class="k" data-en="Price" data-es="Precio">Price</span><span class="v" data-en="Included at no charge (value $934.20)" data-es="Incluido sin costo (valor $934.20)">Included at no charge (value $934.20)</span>
+            <span class="k" data-en="Status" data-es="Estado">Status</span><span class="v"><span class="tag tag-sched" data-en="Scheduled" data-es="Programado">Scheduled</span></span>
+          </div>
+          <p class="note" data-en="Your before and after photos will appear here as soon as your service is done, so you can see exactly what changed." data-es="Sus fotos de antes y después aparecerán aquí en cuanto se haga su servicio, para que vea exactamente qué cambió.">Your before and after photos will appear here as soon as your service is done, so you can see exactly what changed.</p>
+          <p class="note" style="margin-bottom:0" data-en="Service warranty: if you are not satisfied with the cleaning, tell us in writing within 30 days and we will re-clean at no charge." data-es="Garantía del servicio: si no está satisfecho con la limpieza, avísenos por escrito dentro de 30 días y volvemos a limpiar sin costo.">Service warranty: if you are not satisfied with the cleaning, tell us in writing within 30 days and we will re-clean at no charge.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. TUNE-UP ================= -->
+    <section id="tuneup">
+      <div class="sec-head"><span class="sec-num">04</span><h2 data-en="Roof tune-up" data-es="Tune-up del techo">Roof tune-up</h2></div>
+      <p class="sec-intro" data-en="Preventive maintenance for the parts of a roof that fail first: seals, vents and loose shingles. Most leaks do not start in the middle of the roof. They start at a vent pipe or a lifted shingle." data-es="Mantenimiento preventivo para las partes del techo que fallan primero: sellos, vents y shingles sueltos. La mayoría de las goteras no empiezan en el medio del techo. Empiezan en un vent pipe o en un shingle levantado.">Preventive maintenance for the parts of a roof that fail first: seals, vents and loose shingles. Most leaks do not start in the middle of the roof. They start at a vent pipe or a lifted shingle.</p>
+      <div class="grid2">
+        <div class="card top-purple">
+          <h3 data-en="What we do in your tune-up" data-es="Qué hacemos en su tune-up">What we do in your tune-up</h3>
+          <ul class="ticks">
+            <li data-en="Check for loose shingles and secure any that are lifted" data-es="Verificamos si hay shingles sueltos y aseguramos los que estén levantados">Check for loose shingles and secure any that are lifted</li>
+            <li data-en="Seal the vents and penetrations with caulking" data-es="Sellamos los vents y las penetraciones con caulking">Seal the vents and penetrations with caulking</li>
+            <li data-en="Install Perma-Boots on the vent pipes, replacing the worn rubber gaskets that are the most common cause of roof leaks" data-es="Instalamos Perma-Boots en los vent pipes, reemplazando las gomas desgastadas que son la causa más común de goteras">Install Perma-Boots on the vent pipes, replacing the worn rubber gaskets that are the most common cause of roof leaks</li>
+            <li data-en="Clean the gutters" data-es="Limpiamos los gutters">Clean the gutters</li>
+          </ul>
+          <p class="note" style="margin-bottom:0" data-en="Why it matters: your inspection found lifted and unsealed shingles. Fixing them before the treatment goes on is what makes the whole system work as one." data-es="Por qué importa: su inspección encontró shingles levantados y sin sellar. Corregirlos antes de aplicar el tratamiento es lo que hace que todo el sistema funcione como uno solo.">Why it matters: your inspection found lifted and unsealed shingles. Fixing them before the treatment goes on is what makes the whole system work as one.</p>
+        </div>
+        <div class="card top-orange">
+          <h3 data-en="Your tune-up" data-es="Su tune-up">Your tune-up</h3>
+          <div class="kv">
+            <span class="k" data-en="Date" data-es="Fecha">Date</span><span class="v" data-en="Saturday, December 12, 2026, in the morning" data-es="Sábado, 12 de diciembre de 2026, en la mañana">Saturday, December 12, 2026, in the morning</span>
+            <span class="k" data-en="Visit" data-es="Visita">Visit</span><span class="v" data-en="Same visit as your GoNano application, tune-up first" data-es="La misma visita de su aplicación GoNano, el tune-up primero">Same visit as your GoNano application, tune-up first</span>
+            <span class="k" data-en="Price" data-es="Precio">Price</span><span class="v" data-en="Included at no charge (value $899)" data-es="Incluido sin costo (valor $899)">Included at no charge (value $899)</span>
+            <span class="k" data-en="Status" data-es="Estado">Status</span><span class="v"><span class="tag tag-sched" data-en="Scheduled" data-es="Programado">Scheduled</span></span>
+          </div>
+          <p class="note" style="margin-bottom:0" data-en="The checklist of what was done on your roof, with photos, will be recorded here after the visit." data-es="El checklist de lo que se hizo en su techo, con fotos, quedará registrado aquí después de la visita.">The checklist of what was done on your roof, with photos, will be recorded here after the visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. GONANO ================= -->
+    <section id="gonano">
+      <div class="sec-head"><span class="sec-num">05</span><h2 data-en="Your GoNano treatment" data-es="Su tratamiento GoNano">Your GoNano treatment</h2></div>
+      <p class="sec-intro" data-en="Revive + Fortify is the treatment you contracted, applied by a GoNano certified installer on about 3,114 sq ft of your roof." data-es="Revive + Fortify es el tratamiento que usted contrató, aplicado por un instalador certificado de GoNano en unos 3,114 pies cuadrados de su techo.">Revive + Fortify is the treatment you contracted, applied by a GoNano certified installer on about 3,114 sq ft of your roof.</p>
+      <div class="grid2">
+        <div class="card top-purple">
+          <h3 data-en="What GoNano is" data-es="Qué es GoNano">What GoNano is</h3>
+          <p data-en="GoNano is a treatment for asphalt shingles that works at the nanoscale. It is applied on the shingles you already have, after your soft wash and your tune-up, and it is backed by GoNano with a written manufacturer warranty." data-es="GoNano es un tratamiento para shingles de asfalto que trabaja a escala nanométrica. Se aplica sobre los shingles que usted ya tiene, después de su softwash y su tune-up, y GoNano lo respalda con una garantía escrita del fabricante.">GoNano is a treatment for asphalt shingles that works at the nanoscale. It is applied on the shingles you already have, after your soft wash and your tune-up, and it is backed by GoNano with a written manufacturer warranty.</p>
+          <h3 data-en="Laboratory testing" data-es="Pruebas de laboratorio">Laboratory testing</h3>
+          <ul class="ticks">
+            <li data-en="UL 790: Class A fire rating in independent laboratory testing" data-es="UL 790: clasificación de fuego Clase A en pruebas de laboratorio independientes">UL 790: Class A fire rating in independent laboratory testing</li>
+            <li data-en="ASTM D3161: Class F wind resistance, tested to 110 mph" data-es="ASTM D3161: resistencia al viento Clase F, probado hasta 110 mph">ASTM D3161: Class F wind resistance, tested to 110 mph</li>
+            <li data-en="UL 2218 impact testing, documented in the GoNano white paper: aged shingles improved from Class 1 to Class 3 with one application, and to Class 4 with two" data-es="Pruebas de impacto UL 2218, documentadas en el white paper de GoNano: los shingles envejecidos mejoraron de Clase 1 a Clase 3 con una aplicación, y a Clase 4 con dos">UL 2218 impact testing, documented in the GoNano white paper: aged shingles improved from Class 1 to Class 3 with one application, and to Class 4 with two</li>
+          </ul>
+          <p style="margin-bottom:0"><a href="#warranty" data-en="See your warranty, in one place, in the Warranty section →" data-es="Vea su garantía, en un solo lugar, en la sección de Garantía →">See your warranty, in one place, in the Warranty section →</a></p>
+        </div>
+        <div class="card top-orange">
+          <h3 data-en="Watch and learn" data-es="Vea y aprenda">Watch and learn</h3>
+          <div class="doc-row"><div><div class="doc-name" data-en="How your roof score works" data-es="Cómo funciona la puntuación de su techo">How your roof score works</div><div class="doc-sub" data-en="The RH Score presentation, video, 8 minutes" data-es="La presentación de RH Score, video, 8 minutos">The RH Score presentation, video, 8 minutes</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="https://rhscore.com/v/F7R7GXGGDY" target="_blank" rel="noopener" data-en="Watch" data-es="Ver">Watch</a></div>
+          <div class="doc-row"><div><div class="doc-name" data-en="The Extreme Weather Protection System" data-es="El Extreme Weather Protection System">The Extreme Weather Protection System</div><div class="doc-sub" data-en="Video: the system your roof is getting, step by step" data-es="Video: el sistema que recibe su techo, paso a paso">Video: the system your roof is getting, step by step</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="https://youtu.be/NxEYQ8QA_QU" target="_blank" rel="noopener" data-en="Watch" data-es="Ver">Watch</a></div>
+          <div class="doc-row"><div><div class="doc-name" data-en="Florida roof laws every homeowner should know" data-es="Leyes de techos de Florida que todo dueño debe conocer">Florida roof laws every homeowner should know</div><div class="doc-sub" data-en="Video: the rules that affect your roof and your insurance" data-es="Video: las reglas que afectan su techo y su seguro">Video: the rules that affect your roof and your insurance</div></div><span class="sp"></span><a class="btn btn-ghost btn-sm" href="https://youtu.be/VQRmdhyfPZ8" target="_blank" rel="noopener" data-en="Watch" data-es="Ver">Watch</a></div>
+          <div class="kv" style="margin-top:14px">
+            <span class="k" data-en="Your application" data-es="Su aplicación">Your application</span><span class="v" data-en="Saturday, December 12, 2026, morning, right after your tune-up" data-es="Sábado, 12 de diciembre de 2026, en la mañana, justo después de su tune-up">Saturday, December 12, 2026, morning, right after your tune-up</span>
+            <span class="k" data-en="Applied by" data-es="Aplicado por">Applied by</span><span class="v">La Zima LLC dba Nano-Coverage Roof &amp; Exterior, Lic. CCC1337741</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. WARRANTY ================= -->
+    <section id="warranty">
+      <div class="sec-head"><span class="sec-num">06</span><h2 data-en="Your warranties, in one place" data-es="Sus garantías, en un solo lugar">Your warranties, in one place</h2></div>
+      <p class="sec-intro" data-en="Every warranty that protects your roof, separated by who stands behind it, with the exact terms of what you contracted." data-es="Cada garantía que protege su techo, separada por quién la respalda, con los términos exactos de lo que usted contrató.">Every warranty that protects your roof, separated by who stands behind it, with the exact terms of what you contracted.</p>
+      <div class="card top-purple">
+        <h3>GoNano <span class="tag tag-pend" data-en="Registration pending" data-es="Registro pendiente">Registration pending</span></h3>
+        <p data-en="Your manufacturer warranty, from Les Produits GoNano Inc., for the treatment you contracted:" data-es="Su garantía del fabricante, de Les Produits GoNano Inc., por el tratamiento que usted contrató:">Your manufacturer warranty, from Les Produits GoNano Inc., for the treatment you contracted:</p>
+        <div class="kv">
+          <span class="k" data-en="Product" data-es="Producto">Product</span><span class="v">Revive + Fortify</span>
+          <span class="k" data-en="Term" data-es="Término">Term</span><span class="v" data-en="12 years, hybrid: 100% coverage in years 1 to 7, then prorated" data-es="12 años, híbrida: cobertura del 100% en los años 1 a 7, luego prorrateada">12 years, hybrid: 100% coverage in years 1 to 7, then prorated</span>
+          <span class="k" data-en="If a claim is approved" data-es="Si se aprueba una reclamación">If a claim is approved</span><span class="v" data-en="Inspection by a certified contractor, then a free re-treatment of the affected area; if that does not resolve it, a materials allowance of $1.60 per sq ft, up to $4,982 for your roof" data-es="Inspección por un contratista certificado, luego un re-tratamiento gratis del área afectada; si eso no lo resuelve, una asignación de materiales de $1.60 por pie cuadrado, hasta $4,982 para su techo">Inspection by a certified contractor, then a free re-treatment of the affected area; if that does not resolve it, a materials allowance of $1.60 per sq ft, up to $4,982 for your roof</span>
+          <span class="k" data-en="Registration" data-es="Registro">Registration</span><span class="v" data-en="Your certified installer submits your RH Score assessment and your warranty registration in your name within 30 days of the application. Status: pending, your application is on December 12, 2026" data-es="Su instalador certificado somete su evaluación RH Score y el registro de su garantía a su nombre dentro de los 30 días de la aplicación. Estado: pendiente, su aplicación es el 12 de diciembre de 2026">Your certified installer submits your RH Score assessment and your warranty registration in your name within 30 days of the application. Status: pending, your application is on December 12, 2026</span>
+          <span class="k" data-en="Claims" data-es="Reclamaciones">Claims</span><span class="v" data-en="In writing to warranty@gonano.com, within 60 days of noticing an issue" data-es="Por escrito a warranty@gonano.com, dentro de los 60 días de notar un problema">In writing to warranty@gonano.com, within 60 days of noticing an issue</span>
+        </div>
+        <p class="note" data-en="Good to know: the warranty covers water penetration only through the body of the treated shingle itself. It does not cover vent boots, flashings, valleys or other roof parts, which is exactly why your tune-up and your Perma-Boots matter. Ordinary roof maintenance keeps your coverage in force." data-es="Bueno saber: la garantía cubre la penetración de agua solo a través del cuerpo del shingle tratado. No cubre vent boots, flashings, valles ni otras partes del techo, y por eso mismo su tune-up y sus Perma-Boots importan. El mantenimiento ordinario de su techo mantiene su cobertura vigente.">Good to know: the warranty covers water penetration only through the body of the treated shingle itself. It does not cover vent boots, flashings, valleys or other roof parts, which is exactly why your tune-up and your Perma-Boots matter. Ordinary roof maintenance keeps your coverage in force.</p>
+        <div class="big-cta">
+          <a class="btn btn-ghost btn-sm" href="../justin-goodchild/docs/gonano-warranty-terms-us.pdf" target="_blank" rel="noopener" data-en="Download the official terms (PDF)" data-es="Descargar los términos oficiales (PDF)">Download the official terms (PDF)</a>
+          <a class="btn btn-ghost btn-sm" href="../justin-goodchild/docs/gonano-shingle-warranty-quick-reference-us.pdf" target="_blank" rel="noopener" data-en="Quick reference (PDF)" data-es="Referencia rápida (PDF)">Quick reference (PDF)</a>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3 data-en="Application workmanship, 1 year" data-es="Mano de obra de aplicación, 1 año">Application workmanship, 1 year</h3>
+          <p data-en="Your licensed contractor, La Zima LLC dba Nano-Coverage Roof &amp; Exterior, License No. CCC1337741, warrants the application workmanship for 1 year from your application date." data-es="Su contratista licenciado, La Zima LLC dba Nano-Coverage Roof &amp; Exterior, Licencia No. CCC1337741, garantiza la mano de obra de la aplicación por 1 año desde la fecha de su aplicación." style="margin-bottom:0">Your licensed contractor, La Zima LLC dba Nano-Coverage Roof &amp; Exterior, License No. CCC1337741, warrants the application workmanship for 1 year from your application date.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Perma-Boot and soft wash" data-es="Perma-Boot y softwash">Perma-Boot and soft wash</h3>
+          <p data-en="Perma-Boot: the manufacturer warranties the Perma-Boots installed on your vent pipes for the life of your shingles. Soft wash: Roof Logix will re-clean at no charge if you notify us in writing within 30 days of your service." data-es="Perma-Boot: el fabricante garantiza los Perma-Boots instalados en sus vent pipes por la vida de sus shingles. Softwash: Roof Logix vuelve a limpiar sin costo si nos notifica por escrito dentro de los 30 días de su servicio." style="margin-bottom:0">Perma-Boot: the manufacturer warranties the Perma-Boots installed on your vent pipes for the life of your shingles. Soft wash: Roof Logix will re-clean at no charge if you notify us in writing within 30 days of your service.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. INSURANCE KIT ================= -->
+    <section id="insurance">
+      <div class="sec-head"><span class="sec-num">07</span><h2 data-en="Your insurance kit" data-es="Su kit de seguro">Your insurance kit</h2></div>
+      <p class="sec-intro" data-en="When your work is done, you receive your wind mitigation report. That report is yours to submit to your insurance company to apply for your discount. This kit walks you through it, step by step." data-es="Cuando su trabajo termina, usted recibe su reporte de wind mitigation. Ese reporte es suyo para someterlo a su compañía de seguro y aplicar a su descuento. Este kit lo guía, paso a paso.">When your work is done, you receive your wind mitigation report. That report is yours to submit to your insurance company to apply for your discount. This kit walks you through it, step by step.</p>
+      <div class="grid2">
+        <div class="card top-orange">
+          <h3 data-en="Your step by step checklist" data-es="Su checklist paso a paso">Your step by step checklist</h3>
+          <ol class="steps">
+            <li data-en="<b>Download your wind mitigation form.</b> Once your wind mitigation inspection is done, your signed form OIR-B1-1802 appears in My documents." data-es="<b>Descargue su formulario de wind mitigation.</b> Cuando se haga su inspección de wind mitigation, su formulario OIR-B1-1802 firmado aparece en Mis documentos."><b>Download your wind mitigation form.</b> Once your wind mitigation inspection is done, your signed form OIR-B1-1802 appears in My documents.</li>
+            <li data-en="<b>Complete your package.</b> Add your inspection report and your GoNano warranty certificate. All three are in My documents." data-es="<b>Complete su paquete.</b> Añada su reporte de inspección y su certificado de garantía GoNano. Los tres están en Mis documentos."><b>Complete your package.</b> Add your inspection report and your GoNano warranty certificate. All three are in My documents.</li>
+            <li data-en="<b>Send it to your insurance company.</b> Give the package to your insurance agent, or upload it in your insurer app or website." data-es="<b>Envíelo a su compañía de seguro.</b> Entregue el paquete a su agente de seguros, o súbalo en la app o el sitio web de su aseguradora."><b>Send it to your insurance company.</b> Give the package to your insurance agent, or upload it in your insurer app or website.</li>
+            <li data-en="<b>Ask for the credits, in writing.</b> Ask your insurer to apply the wind mitigation credits to your policy and to confirm your new premium in writing." data-es="<b>Pida los créditos, por escrito.</b> Pida a su aseguradora que aplique los créditos de wind mitigation a su póliza y que confirme su prima nueva por escrito."><b>Ask for the credits, in writing.</b> Ask your insurer to apply the wind mitigation credits to your policy and to confirm your new premium in writing.</li>
+            <li data-en="<b>Follow up.</b> If two to three weeks pass with no answer, follow up with your agent. If you need anything from us, write to us in Messages." data-es="<b>Dé seguimiento.</b> Si pasan dos o tres semanas sin respuesta, dé seguimiento con su agente. Si necesita algo de nosotros, escríbanos en Mensajes."><b>Follow up.</b> If two to three weeks pass with no answer, follow up with your agent. If you need anything from us, write to us in Messages.</li>
+          </ol>
+          <p class="note" style="margin-bottom:0" data-en="One honest note: GoNano issues a warranty certificate you can give your insurer to request a discount. The discount is your insurer decision, and it is not guaranteed." data-es="Una nota honesta: GoNano emite un certificado de garantía que usted puede entregar a su aseguradora para solicitar un descuento. El descuento es decisión de su aseguradora, y no está garantizado.">One honest note: GoNano issues a warranty certificate you can give your insurer to request a discount. The discount is your insurer decision, and it is not guaranteed.</p>
+        </div>
+        <div class="card top-purple">
+          <h3 data-en="Florida law, in plain words" data-es="Las leyes de Florida, en palabras claras">Florida law, in plain words</h3>
+          <ul class="ticks">
+            <li data-en="<b>The 15-year rule.</b> Florida law protects roofs younger than 15 years: an insurer cannot refuse to issue or renew your policy only because of the age of your roof." data-es="<b>La regla de los 15 años.</b> La ley de Florida protege los techos con menos de 15 años: una aseguradora no puede negarse a emitir o renovar su póliza solo por la edad de su techo."><b>The 15-year rule.</b> Florida law protects roofs younger than 15 years: an insurer cannot refuse to issue or renew your policy only because of the age of your roof.</li>
+            <li data-en="<b>Wind mitigation credits.</b> The credits only count with the official form OIR-B1-1802, completed by a qualified inspector. That is the form in your kit." data-es="<b>Créditos de wind mitigation.</b> Los créditos solo cuentan con el formulario oficial OIR-B1-1802, completado por un inspector calificado. Ese es el formulario de su kit."><b>Wind mitigation credits.</b> The credits only count with the official form OIR-B1-1802, completed by a qualified inspector. That is the form in your kit.</li>
+            <li data-en="<b>Hurricane deductible.</b> Your hurricane deductible can be up to 2% of your Coverage A. Knowing your roof condition helps you plan for it." data-es="<b>Deducible de huracán.</b> Su deducible de huracán puede ser hasta el 2% de su Coverage A. Conocer la condición de su techo le ayuda a planificar."><b>Hurricane deductible.</b> Your hurricane deductible can be up to 2% of your Coverage A. Knowing your roof condition helps you plan for it.</li>
+            <li data-en="<b>Claim deadlines.</b> Florida gives you 1 year to file an initial claim after a loss, and 18 months for a supplemental claim. Do not wait after a storm." data-es="<b>Plazos de reclamación.</b> Florida le da 1 año para presentar una reclamación inicial después de una pérdida, y 18 meses para una reclamación suplemental. No espere después de una tormenta."><b>Claim deadlines.</b> Florida gives you 1 year to file an initial claim after a loss, and 18 months for a supplemental claim. Do not wait after a storm.</li>
+            <li data-en="<b>Citizens and flood insurance.</b> From January 1, 2027, every Citizens policy requires flood insurance. If Citizens is your insurer, plan ahead." data-es="<b>Citizens y el seguro de inundación.</b> Desde el 1 de enero de 2027, toda póliza de Citizens requiere seguro de inundación. Si Citizens es su aseguradora, planifique con tiempo."><b>Citizens and flood insurance.</b> From January 1, 2027, every Citizens policy requires flood insurance. If Citizens is your insurer, plan ahead.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. SCHEDULE ================= -->
+    <section id="schedule">
+      <div class="sec-head"><span class="sec-num">08</span><h2 data-en="Your schedule" data-es="Su agenda">Your schedule</h2></div>
+      <p class="sec-intro" data-en="Every visit of your project, in one list. You can reschedule or cancel any visit here; if you cancel, we coordinate a new date with you, because your visits stay pending until they happen." data-es="Cada visita de su proyecto, en una sola lista. Usted puede reprogramar o cancelar cualquier visita aquí; si cancela, coordinamos una fecha nueva con usted, porque sus visitas quedan pendientes hasta que se hacen.">Every visit of your project, in one list. You can reschedule or cancel any visit here; if you cancel, we coordinate a new date with you, because your visits stay pending until they happen.</p>
+      <div class="card">
+        <div class="agenda-row">
+          <div class="agenda-date"><div class="d">10</div><div class="m" data-en="Dec" data-es="Dic">Dec</div></div>
+          <div class="agenda-main"><div class="t" data-en="Soft wash" data-es="Softwash">Soft wash</div><div class="note" data-en="Thursday, December 10, 2026 · 8:00 to 10:00 AM · Your roof cleaning, first step of your system" data-es="Jueves, 10 de diciembre de 2026 · 8:00 a 10:00 AM · La limpieza de su techo, primer paso de su sistema">Thursday, December 10, 2026 · 8:00 to 10:00 AM · Your roof cleaning, first step of your system</div></div>
+          <span class="tag tag-sched" data-en="Scheduled" data-es="Programado">Scheduled</span>
+          <span class="agenda-btns"><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Reschedule" data-es="Reprogramar">Reschedule</button><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Cancel" data-es="Cancelar">Cancel</button></span>
+        </div>
+        <div class="agenda-row">
+          <div class="agenda-date"><div class="d">12</div><div class="m" data-en="Dec" data-es="Dic">Dec</div></div>
+          <div class="agenda-main"><div class="t" data-en="Tune-up and GoNano application" data-es="Tune-up y aplicación GoNano">Tune-up and GoNano application</div><div class="note" data-en="Saturday, December 12, 2026 · Morning · One visit: tune-up first, application right after" data-es="Sábado, 12 de diciembre de 2026 · En la mañana · Una sola visita: el tune-up primero, la aplicación justo después">Saturday, December 12, 2026 · Morning · One visit: tune-up first, application right after</div></div>
+          <span class="tag tag-sched" data-en="Scheduled" data-es="Programado">Scheduled</span>
+          <span class="agenda-btns"><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Reschedule" data-es="Reprogramar">Reschedule</button><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Cancel" data-es="Cancelar">Cancel</button></span>
+        </div>
+        <div class="agenda-row">
+          <div class="agenda-date"><div class="d">19</div><div class="m" data-en="Dec" data-es="Dic">Dec</div></div>
+          <div class="agenda-main"><div class="t" data-en="Post-application inspection" data-es="Inspección post-aplicación">Post-application inspection</div><div class="note" data-en="Saturday, December 19, 2026, estimated · 7 days after your application, we check your treated roof at your home" data-es="Sábado, 19 de diciembre de 2026, estimado · 7 días después de su aplicación, verificamos su techo tratado en su casa">Saturday, December 19, 2026, estimated · 7 days after your application, we check your treated roof at your home</div></div>
+          <span class="tag tag-est" data-en="Estimated" data-es="Estimado">Estimated</span>
+          <span class="agenda-btns"><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Reschedule" data-es="Reprogramar">Reschedule</button><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Cancel" data-es="Cancelar">Cancel</button></span>
+        </div>
+        <div class="agenda-row">
+          <div class="agenda-date"><div class="d">·</div><div class="m" data-en="Soon" data-es="Pronto">Soon</div></div>
+          <div class="agenda-main"><div class="t" data-en="Wind mitigation inspection" data-es="Inspección de wind mitigation">Wind mitigation inspection</div><div class="note" data-en="Date to be scheduled · Produces the OIR-B1-1802 form for your insurance kit" data-es="Fecha por programar · Produce el formulario OIR-B1-1802 para su kit de seguro">Date to be scheduled · Produces the OIR-B1-1802 form for your insurance kit</div></div>
+          <span class="tag tag-pend" data-en="To be scheduled" data-es="Por programar">To be scheduled</span>
+          <span class="agenda-btns"><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Reschedule" data-es="Reprogramar">Reschedule</button><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Cancel" data-es="Cancelar">Cancel</button></span>
+        </div>
+        <div class="agenda-row">
+          <div class="agenda-date"><div class="d">12</div><div class="m" data-en="Dec 2027" data-es="Dic 2027">Dec 2027</div></div>
+          <div class="agenda-main"><div class="t" data-en="Annual courtesy visit" data-es="Visita anual de cortesía">Annual courtesy visit</div><div class="note" data-en="December 2027, estimated · Once a year we visit to verify the condition of your roof, at no charge" data-es="Diciembre de 2027, estimado · Una vez al año visitamos para verificar la condición de su techo, sin costo">December 2027, estimated · Once a year we visit to verify the condition of your roof, at no charge</div></div>
+          <span class="tag tag-est" data-en="Estimated" data-es="Estimado">Estimated</span>
+          <span class="agenda-btns"><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Reschedule" data-es="Reprogramar">Reschedule</button><button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="Cancel" data-es="Cancelar">Cancel</button></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. PAYMENTS ================= -->
+    <section id="payments">
+      <div class="sec-head"><span class="sec-num">09</span><h2 data-en="Payments" data-es="Pagos">Payments</h2></div>
+      <p class="sec-intro" data-en="Your payment record, exactly as it stands." data-es="Su registro de pagos, exactamente como está.">Your payment record, exactly as it stands.</p>
+      <div class="card top-purple">
+        <div class="doc-row"><div><div class="doc-name">Invoice LFAXGDBU-0001</div><div class="doc-sub" data-en="GoNano Revive + Fortify treatment, $4,204 · Soft wash included, $0 · Tune-up included, $0" data-es="Tratamiento GoNano Revive + Fortify, $4,204 · Softwash incluido, $0 · Tune-up incluido, $0">GoNano Revive + Fortify treatment, $4,204 · Soft wash included, $0 · Tune-up included, $0</div></div><span class="sp"></span><span class="tag tag-done" data-en="Paid in full" data-es="Pagado completo">Paid in full</span><a class="btn btn-ghost btn-sm" href="https://invoice.stripe.com/i/acct_1TxCmfCqUA80OBPL/live_YWNjdF8xVHhDbWZDcVVBODBPQlBMLF9WbUoxUHhvSGkxd1h3UkI4TzRtbk0yMWhiME1teVNnLDE4NzM2MjEwMQ0200y9gHzTWe?s=ap" target="_blank" rel="noopener" data-en="View invoice" data-es="Ver factura">View invoice</a></div>
+        <div class="kv" style="margin-top:14px">
+          <span class="k" data-en="Total paid" data-es="Total pagado">Total paid</span><span class="v">$4,204.00</span>
+          <span class="k" data-en="Balance" data-es="Balance">Balance</span><span class="v">$0.00</span>
+          <span class="k" data-en="Paid through" data-es="Pagado vía">Paid through</span><span class="v">Stripe</span>
+        </div>
+        <p class="note" style="margin-bottom:0" data-en="Your year-end offer price is locked in: 50% off the standard treatment price, with your soft wash and your tune-up included." data-es="Su precio de oferta de fin de año está asegurado: 50% de descuento del precio estándar del tratamiento, con su softwash y su tune-up incluidos.">Your year-end offer price is locked in: 50% off the standard treatment price, with your soft wash and your tune-up included.</p>
+      </div>
+    </section>
+
+    <!-- ================= 10. MESSAGES ================= -->
+    <section id="messages">
+      <div class="sec-head"><span class="sec-num">10</span><h2 data-en="Messages and announcements" data-es="Mensajes y avisos">Messages and announcements</h2></div>
+      <p class="sec-intro" data-en="Talk to our team here, and see the announcements we publish for you. Every message we send you also arrives by email, so you never miss one." data-es="Hable con nuestro equipo aquí, y vea los avisos que publicamos para usted. Cada mensaje que le enviamos también le llega por email, para que nunca se pierda uno.">Talk to our team here, and see the announcements we publish for you. Every message we send you also arrives by email, so you never miss one.</p>
+      <div class="alert-sample">
+        <div class="t" data-en="Announcement from Roof Logix" data-es="Aviso de Roof Logix">Announcement from Roof Logix</div>
+        <p style="margin-bottom:0" data-en="Hurricane season runs from June 1 to November 30. Before the season starts, check the Florida weather section of your portal and keep your insurance kit up to date." data-es="La temporada de huracanes corre del 1 de junio al 30 de noviembre. Antes de que empiece la temporada, revise la sección de clima de Florida de su portal y mantenga su kit de seguro al día.">Hurricane season runs from June 1 to November 30. Before the season starts, check the Florida weather section of your portal and keep your insurance kit up to date.</p>
+      </div>
+      <div class="card">
+        <div class="msg"><div class="who" data-en="Roof Logix team" data-es="Equipo de Roof Logix">Roof Logix team</div><span data-en="Hi Justin, your soft wash is confirmed for Thursday, December 10, from 8:00 to 10:00 AM. You do not need to be home the whole time; we only need access to the roof and a water spigot." data-es="Hola Justin, su softwash está confirmado para el jueves 10 de diciembre, de 8:00 a 10:00 AM. No necesita estar en casa todo el tiempo; solo necesitamos acceso al techo y a una llave de agua.">Hi Justin, your soft wash is confirmed for Thursday, December 10, from 8:00 to 10:00 AM. You do not need to be home the whole time; we only need access to the roof and a water spigot.</span></div>
+        <div class="msg me"><div class="who" data-en="You" data-es="Usted">You</div><span data-en="Perfect, thank you. The gate on the side will be open." data-es="Perfecto, gracias. El portón del lado estará abierto.">Perfect, thank you. The gate on the side will be open.</span></div>
+        <div class="msg"><div class="who" data-en="Roof Logix team" data-es="Equipo de Roof Logix">Roof Logix team</div><span data-en="Noted, thank you. See you Thursday." data-es="Anotado, gracias. Nos vemos el jueves.">Noted, thank you. See you Thursday.</span></div>
+        <p class="note" data-en="You can also ask our portal assistant about your warranty, your services or your documents, and it answers from your own file. Anything it cannot answer goes straight to our team here." data-es="También puede preguntar a nuestro asistente del portal sobre su garantía, sus servicios o sus documentos, y le contesta desde su propio expediente. Lo que no pueda contestar pasa directo a nuestro equipo aquí." style="margin-top:14px">You can also ask our portal assistant about your warranty, your services or your documents, and it answers from your own file. Anything it cannot answer goes straight to our team here.</p>
+        <div class="big-cta">
+          <button class="btn btn-sm" type="button" onclick="demoNotice()" data-en="Write a message" data-es="Escribir un mensaje">Write a message</button>
+          <a class="btn btn-ghost btn-sm" href="tel:+18776620111" data-en="Call (877) 662-0111" data-es="Llamar al (877) 662-0111">Call (877) 662-0111</a>
+          <a class="btn btn-ghost btn-sm" href="https://wa.me/13215884666" target="_blank" rel="noopener">WhatsApp (321) 588-4666</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11. FLORIDA WEATHER ================= -->
+    <section id="weather">
+      <div class="sec-head"><span class="sec-num">11</span><h2 data-en="Florida weather and your roof" data-es="El clima de Florida y su techo">Florida weather and your roof</h2></div>
+      <p class="sec-intro" data-en="Your roof works in one of the hardest climates in the country. Here is what each condition does, and how your system is built for it." data-es="Su techo trabaja en uno de los climas más duros del país. Esto es lo que hace cada condición, y cómo su sistema está construido para eso.">Your roof works in one of the hardest climates in the country. Here is what each condition does, and how your system is built for it.</p>
+      <div class="alert-sample">
+        <div class="t" data-en="Example alert" data-es="Aviso de ejemplo">Example alert</div>
+        <p data-en="A strong storm with possible hail moved through the Sanford area. If you would like us to come and check that your roof is fine, tap the button and we will coordinate your courtesy visit." data-es="Una tormenta fuerte con posible granizo pasó por el área de Sanford. Si quiere que vayamos a verificar que su techo está bien, toque el botón y coordinamos su visita de cortesía.">A strong storm with possible hail moved through the Sanford area. If you would like us to come and check that your roof is fine, tap the button and we will coordinate your courtesy visit.</p>
+        <button class="btn btn-o btn-sm" type="button" onclick="demoNotice()" data-en="Request a courtesy visit" data-es="Pedir una visita de cortesía">Request a courtesy visit</button>
+      </div>
+      <div class="grid3">
+        <div class="card"><h3 data-en="Extreme heat and sun" data-es="Calor extremo y sol">Extreme heat and sun</h3><p style="margin-bottom:0" data-en="Florida sun and heat age shingles every single day and feed the algae that stains them. Your treatment and your soft wash are built for exactly this cycle." data-es="El sol y el calor de Florida envejecen los shingles cada día y alimentan el alga que los mancha. Su tratamiento y su softwash están hechos para exactamente este ciclo.">Florida sun and heat age shingles every single day and feed the algae that stains them. Your treatment and your soft wash are built for exactly this cycle.</p></div>
+        <div class="card"><h3 data-en="Heavy rain" data-es="Lluvias fuertes">Heavy rain</h3><p style="margin-bottom:0" data-en="Daily summer rain finds every weak seal. That is why your tune-up seals vents and why your gutters are cleaned as part of your services." data-es="La lluvia diaria del verano encuentra cada sello débil. Por eso su tune-up sella los vents y sus gutters se limpian como parte de sus servicios.">Daily summer rain finds every weak seal. That is why your tune-up seals vents and why your gutters are cleaned as part of your services.</p></div>
+        <div class="card"><h3 data-en="Wind and hurricanes" data-es="Viento y huracanes">Wind and hurricanes</h3><p style="margin-bottom:0" data-en="Lifted or unsealed shingles are the first thing wind takes. Your tune-up secures them, and your treatment carries Class F wind resistance testing to 110 mph." data-es="Los shingles levantados o sin sellar son lo primero que se lleva el viento. Su tune-up los asegura, y su tratamiento tiene pruebas de resistencia al viento Clase F hasta 110 mph.">Lifted or unsealed shingles are the first thing wind takes. Your tune-up secures them, and your treatment carries Class F wind resistance testing to 110 mph.</p></div>
+        <div class="card"><h3 data-en="Hail" data-es="Granizo">Hail</h3><p style="margin-bottom:0" data-en="Hail is less common in Central Florida, but it happens. After any hail storm near your home, ask us for a courtesy check before you talk to your insurer, and remember your claim deadlines in the insurance kit." data-es="El granizo es menos común en Florida Central, pero pasa. Después de cualquier tormenta de granizo cerca de su casa, pídanos una verificación de cortesía antes de hablar con su aseguradora, y recuerde sus plazos de reclamación en el kit de seguro.">Hail is less common in Central Florida, but it happens. After any hail storm near your home, ask us for a courtesy check before you talk to your insurer, and remember your claim deadlines in the insurance kit.</p></div>
+        <div class="card"><h3 data-en="Storm alerts, only for your area" data-es="Alertas de tormenta, solo para su área">Storm alerts, only for your area</h3><p style="margin-bottom:0" data-en="We watch the official National Weather Service and NOAA alerts and match them against your address. If a storm can affect your roof, you hear it from us here and by email. If it is not your area, we do not bother you." data-es="Vigilamos las alertas oficiales del National Weather Service y de NOAA y las cruzamos con su dirección. Si una tormenta puede afectar su techo, se entera por nosotros aquí y por email. Si no es su área, no le molestamos.">We watch the official National Weather Service and NOAA alerts and match them against your address. If a storm can affect your roof, you hear it from us here and by email. If it is not your area, we do not bother you.</p></div>
+        <div class="card"><h3 data-en="After a storm" data-es="Después de una tormenta">After a storm</h3><p style="margin-bottom:0" data-en="You can also send us your own Storm Roof Check from your portal: what you saw, when, and photos. It lands in your file with the date, which matters for any insurance claim." data-es="Usted también puede enviarnos su propio Storm Roof Check desde su portal: qué vio, cuándo, y fotos. Queda en su expediente con la fecha, lo cual importa para cualquier reclamación de seguro.">You can also send us your own Storm Roof Check from your portal: what you saw, when, and photos. It lands in your file with the date, which matters for any insurance claim.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= 12. REVIEWS ================= -->
+    <section id="reviews">
+      <div class="sec-head"><span class="sec-num">12</span><h2 data-en="Your opinion and our community" data-es="Su opinión y nuestra comunidad">Your opinion and our community</h2></div>
+      <p class="sec-intro" data-en="Once your services are done and you have seen the result, your review helps your neighbors find a roof company they can trust. It takes one tap." data-es="Cuando sus servicios estén hechos y usted haya visto el resultado, su review ayuda a sus vecinos a encontrar una compañía de techos en la que puedan confiar. Toma un solo toque.">Once your services are done and you have seen the result, your review helps your neighbors find a roof company they can trust. It takes one tap.</p>
+      <div class="card top-orange">
+        <h3 data-en="Leave us a review" data-es="Déjenos un review">Leave us a review</h3>
+        <div class="big-cta">
+          <a class="btn btn-o" href="https://www.google.com/maps/search/Roof+Logix+FL+Sanford+FL" target="_blank" rel="noopener" data-en="Review us on Google" data-es="Review en Google">Review us on Google</a>
+          <a class="btn" href="https://www.facebook.com/profile.php?id=661093090430469" target="_blank" rel="noopener" data-en="Review us on Facebook" data-es="Review en Facebook">Review us on Facebook</a>
+        </div>
+        <h3 style="margin-top:22px" data-en="Follow Roof Logix" data-es="Siga a Roof Logix">Follow Roof Logix</h3>
+        <div class="big-cta">
+          <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/profile.php?id=661093090430469" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn btn-ghost btn-sm" href="https://youtu.be/NxEYQ8QA_QU" target="_blank" rel="noopener">YouTube</a>
+          <a class="btn btn-ghost btn-sm" href="https://profile.rooflogixfl.com" target="_blank" rel="noopener" data-en="Our company profile" data-es="Nuestro perfil de compañía">Our company profile</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 13. MY CHECKLIST ================= -->
+    <section id="checklist">
+      <div class="sec-head"><span class="sec-num">13</span><h2 data-en="My checklist" data-es="Mi checklist">My checklist</h2></div>
+      <p class="sec-intro" data-en="Your whole project, phase by phase. The insurance kit phase is marked with a star, because it is where your roof starts paying you back." data-es="Su proyecto completo, fase por fase. La fase del kit de seguro está marcada con una estrella, porque ahí es donde su techo empieza a devolverle dinero.">Your whole project, phase by phase. The insurance kit phase is marked with a star, because it is where your roof starts paying you back.</p>
+      <div class="card">
+        <div class="phase-title" data-en="Phase 1 · Your project is set up" data-es="Fase 1 · Su proyecto está creado">Phase 1 · Your project is set up</div>
+        <ul class="check-list">
+          <li><span class="box done">✓</span><span data-en="Proposal reviewed and approved" data-es="Propuesta revisada y aprobada">Proposal reviewed and approved</span></li>
+          <li><span class="box done">✓</span><span data-en="Engagement letter signed" data-es="Carta de compromiso firmada">Engagement letter signed</span></li>
+          <li><span class="box done">✓</span><span data-en="Contracts signed (soft wash and tune-up, and GoNano treatment)" data-es="Contratos firmados (softwash y tune-up, y tratamiento GoNano)">Contracts signed (soft wash and tune-up, and GoNano treatment)</span></li>
+          <li><span class="box done">✓</span><span data-en="Payment confirmed, $4,204, balance $0" data-es="Pago confirmado, $4,204, balance $0">Payment confirmed, $4,204, balance $0</span></li>
+        </ul>
+        <div class="phase-title" data-en="Phase 2 · Your service days" data-es="Fase 2 · Sus días de servicio">Phase 2 · Your service days</div>
+        <ul class="check-list">
+          <li><span class="box"></span><span data-en="Soft wash, Thursday, December 10, 2026" data-es="Softwash, jueves 10 de diciembre de 2026">Soft wash, Thursday, December 10, 2026</span></li>
+          <li><span class="box"></span><span data-en="Tune-up and GoNano application, Saturday, December 12, 2026" data-es="Tune-up y aplicación GoNano, sábado 12 de diciembre de 2026">Tune-up and GoNano application, Saturday, December 12, 2026</span></li>
+        </ul>
+        <div class="phase-title" data-en="Phase 3 · After your treatment" data-es="Fase 3 · Después de su tratamiento">Phase 3 · After your treatment</div>
+        <ul class="check-list">
+          <li><span class="box"></span><span data-en="GoNano warranty registration submitted in your name (within 30 days of the application)" data-es="Registro de garantía GoNano sometido a su nombre (dentro de los 30 días de la aplicación)">GoNano warranty registration submitted in your name (within 30 days of the application)</span></li>
+          <li><span class="box"></span><span data-en="Post-application inspection, 7 days after your application" data-es="Inspección post-aplicación, 7 días después de su aplicación">Post-application inspection, 7 days after your application</span></li>
+          <li><span class="box"></span><span data-en="Wind mitigation inspection and your OIR-B1-1802 form" data-es="Inspección de wind mitigation y su formulario OIR-B1-1802">Wind mitigation inspection and your OIR-B1-1802 form</span></li>
+        </ul>
+        <div class="phase-title" data-en="Phase 4 · Your insurance kit ★" data-es="Fase 4 · Su kit de seguro ★">Phase 4 · Your insurance kit ★</div>
+        <ul class="check-list">
+          <li><span class="box star">★</span><span data-en="Download your insurance kit from My documents" data-es="Descargue su kit de seguro de Mis documentos">Download your insurance kit from My documents</span></li>
+          <li><span class="box star">★</span><span data-en="Send the kit to your insurance company and ask for your credits in writing" data-es="Envíe el kit a su compañía de seguro y pida sus créditos por escrito">Send the kit to your insurance company and ask for your credits in writing</span></li>
+          <li><span class="box star">★</span><span data-en="Confirm your new premium in writing" data-es="Confirme su prima nueva por escrito">Confirm your new premium in writing</span></li>
+        </ul>
+        <div class="phase-title" data-en="Phase 5 · Stay protected" data-es="Fase 5 · Manténgase protegido">Phase 5 · Stay protected</div>
+        <ul class="check-list">
+          <li><span class="box"></span><span data-en="Annual courtesy visit to verify your roof condition" data-es="Visita anual de cortesía para verificar la condición de su techo">Annual courtesy visit to verify your roof condition</span></li>
+          <li><span class="box"></span><span data-en="Leave a review on Google" data-es="Deje un review en Google">Leave a review on Google</span></li>
+          <li><span class="box"></span><span data-en="Refer a neighbor with your referral link" data-es="Refiera a un vecino con su enlace de referidos">Refer a neighbor with your referral link</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 14. REFERRALS ================= -->
+    <section id="referrals">
+      <div class="sec-head"><span class="sec-num">14</span><h2 data-en="Refer a neighbor" data-es="Refiera a un vecino">Refer a neighbor</h2></div>
+      <p class="sec-intro" data-en="Know a neighbor whose roof looks like yours did? Share your personal link. When their project is completed, your referral credit lands on your account." data-es="¿Conoce a un vecino cuyo techo se ve como se veía el suyo? Comparta su enlace personal. Cuando su proyecto se complete, su crédito de referido llega a su cuenta.">Know a neighbor whose roof looks like yours did? Share your personal link. When their project is completed, your referral credit lands on your account.</p>
+      <div class="card top-orange">
+        <div class="kv">
+          <span class="k" data-en="Your code" data-es="Su código">Your code</span><span class="v">JUSTIN2026 <span class="tag tag-est" data-en="Sample" data-es="Ejemplo">Sample</span></span>
+          <span class="k" data-en="Your link" data-es="Su enlace">Your link</span><span class="v">rooflogixfl.com/ref/JUSTIN2026 <span class="tag tag-est" data-en="Sample" data-es="Ejemplo">Sample</span></span>
+          <span class="k" data-en="Referrals so far" data-es="Referidos hasta ahora">Referrals so far</span><span class="v">0</span>
+          <span class="k" data-en="Your credits" data-es="Sus créditos">Your credits</span><span class="v">$0</span>
+        </div>
+        <div class="big-cta">
+          <button class="btn btn-o btn-sm" type="button" onclick="demoNotice()" data-en="Share my link" data-es="Compartir mi enlace">Share my link</button>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="demoNotice()" data-en="How referrals work" data-es="Cómo funcionan los referidos">How referrals work</button>
+        </div>
+      </div>
+    </section>
+  </div><!-- /.wrap -->
+
+  <footer class="footer">
+    <div class="wrap">
+      <img src="../justin-goodchild/assets/a00-5bc71690.png" alt="Roof Logix FL" />
+      <div>
+        <div><a href="tel:+18776620111">(877) 662-0111</a> · <a href="https://wa.me/13215884666">WhatsApp (321) 588-4666</a> · <a href="mailto:info@rooflogixfl.com">info@rooflogixfl.com</a></div>
+        <div class="small" data-en="Roof Logix FL, LLC · Roof care and maintenance company. Licensed roofing work is performed by Florida-licensed roofing contractors." data-es="Roof Logix FL, LLC · Compañía de cuidado y mantenimiento de techos. El trabajo de techado con licencia lo realizan contratistas de techos licenciados de Florida.">Roof Logix FL, LLC · Roof care and maintenance company. Licensed roofing work is performed by Florida-licensed roofing contractors.</div>
+      </div>
+    </div>
+  </footer>
+</div><!-- /#portalView -->
+
+<script>
+  var LANG = 'en';
+  var STR = {
+    en: { notice: 'In the real portal, this button does that right here. In this demo it is only a preview.', err: 'Those details do not match an account. Please check your username and password and try again.' },
+    es: { notice: 'En el portal real, este botón hace eso mismo aquí. En este demo es solo una vista previa.', err: 'Esos datos no coinciden con una cuenta. Verifique su usuario y su contraseña e inténtelo de nuevo.' }
+  };
+  function setLang(l){
+    LANG = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      el.innerHTML = (l === 'es') ? el.getAttribute('data-es') : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(function(el){
+      el.setAttribute('placeholder', (l === 'es') ? el.getAttribute('data-es-ph') : el.getAttribute('data-en-ph'));
+    });
+    ['langEnLogin','langEnPortal'].forEach(function(id){ var b=document.getElementById(id); if(b) b.classList.toggle('is-active', l==='en'); });
+    ['langEsLogin','langEsPortal'].forEach(function(id){ var b=document.getElementById(id); if(b) b.classList.toggle('is-active', l==='es'); });
+  }
+  function demoNotice(){ alert(STR[LANG].notice); }
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPass').value;
+    if (u === 'demo' && p === 'RoofDemo2026') {
+      document.getElementById('loginError').classList.remove('show');
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('portalView').style.display = 'block';
+      window.scrollTo(0,0);
+    } else {
+      document.getElementById('loginError').classList.add('show');
+    }
+  });
+  function logout(){
+    document.getElementById('portalView').style.display = 'none';
+    document.getElementById('loginView').style.display = 'flex';
+    document.getElementById('loginPass').value = '';
+    window.scrollTo(0,0);
+  }
+</script>
+</body>
+</html>
