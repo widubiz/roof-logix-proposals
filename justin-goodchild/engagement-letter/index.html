@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Engagement Letter - Justin Goodchild · Roof Logix FL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f3f0ea;
+        --paper: #fffdf8;
+        --ink: #1d2126;
+        --ink-soft: #4a5058;
+        --ink-faint: #767d87;
+        --line: #ddd5c6;
+        --line-strong: #c9bfa9;
+        --accent: #b4551d;
+        --accent-ink: #8f3f12;
+        --accent-soft: #f7e9dd;
+        --good: #2e6b34;
+        --good-soft: #e6f0e4;
+        --warn-soft: #fdf3d7;
+        --warn-ink: #7a5b12;
+        --field: #ffffff;
+        --shadow: 0 18px 50px rgba(43, 34, 20, 0.14);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181c;
+          --paper: #212228;
+          --ink: #ece9e2;
+          --ink-soft: #b9bcc2;
+          --ink-faint: #8b9098;
+          --line: #3a3c44;
+          --line-strong: #4c4f59;
+          --accent: #e07f3f;
+          --accent-ink: #f0a266;
+          --accent-soft: #3a2a1e;
+          --good: #8fce96;
+          --good-soft: #22301f;
+          --warn-soft: #37301b;
+          --warn-ink: #e3c878;
+          --field: #26272e;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 64px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 6px 2px 18px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .brand svg { flex: none; }
+      .brand-name {
+        font-family: "Spectral", Georgia, serif; font-weight: 700;
+        font-size: 1.12rem; letter-spacing: 0.01em; line-height: 1.1;
+      }
+      .brand-sub { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.08em; text-transform: uppercase; }
+      .langtoggle {
+        display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px;
+        overflow: hidden; background: var(--paper);
+      }
+      .langtoggle button {
+        appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: 0.85rem; font-weight: 600; padding: 7px 14px; cursor: pointer;
+      }
+      .langtoggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+      /* ---------- paper ---------- */
+      .paper {
+        background: var(--paper); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: clamp(22px, 5vw, 52px);
+      }
+      .doc-kicker {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--accent-ink);
+      }
+      h1 {
+        font-family: "Spectral", Georgia, serif; font-weight: 700;
+        font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.12;
+        margin: 8px 0 6px;
+      }
+      .doc-sub { color: var(--ink-soft); font-size: 1.02rem; margin: 0 0 4px; }
+      .meta-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px 22px; margin: 22px 0 6px; padding: 16px 0;
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      }
+      .meta-item .k { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+      .meta-item .v { font-weight: 600; margin-top: 2px; }
+
+      h2 {
+        font-family: "Spectral", Georgia, serif; font-weight: 700;
+        font-size: 1.32rem; margin: 38px 0 10px; line-height: 1.2;
+      }
+      h2 .no { color: var(--accent); font-size: 0.95rem; vertical-align: 0.28em; margin-right: 8px; letter-spacing: 0.06em; }
+      p { margin: 0 0 12px; }
+      .lede { font-size: 1.03rem; }
+      .muted { color: var(--ink-soft); }
+      .small { font-size: 0.86rem; color: var(--ink-faint); }
+
+      /* ---------- score strip ---------- */
+      .score-strip {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px; margin: 16px 0 6px;
+      }
+      .stat {
+        border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+        background: color-mix(in srgb, var(--paper) 88%, var(--bg));
+      }
+      .stat .k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-faint); }
+      .stat .v { font-family: "Spectral", Georgia, serif; font-size: 1.45rem; font-weight: 700; margin-top: 2px; line-height: 1.15; }
+      .stat .v .unit { font-size: 0.85rem; color: var(--ink-soft); font-family: "Public Sans", sans-serif; font-weight: 600; }
+      .stat.critical .v { color: var(--accent-ink); }
+
+      /* ---------- numbers table ---------- */
+      .table-scroll { margin: 14px 0 8px; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+      caption { text-align: left; font-weight: 700; padding-bottom: 8px; font-size: 0.95rem; }
+      th, td { padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      thead th { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; border-bottom: 2px solid var(--line-strong); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      tr.total td { border-top: 2px solid var(--line-strong); border-bottom: none; font-weight: 700; font-size: 1.04rem; }
+      tr.subtotal td { font-weight: 600; }
+      .opt-tag {
+        display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+        padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink);
+        text-transform: uppercase; margin-bottom: 3px;
+      }
+      .was { color: var(--ink-faint); font-size: 0.85rem; font-weight: 500; }
+      .compare {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px; margin: 16px 0 4px;
+      }
+      .compare .cell { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line); }
+      .compare .cell.replace { background: color-mix(in srgb, var(--paper) 90%, var(--bg)); }
+      .compare .cell.treat { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
+      .compare .k { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+      .compare .v { font-family: "Spectral", Georgia, serif; font-size: 1.6rem; font-weight: 700; margin-top: 2px; }
+      .compare .d { font-size: 0.88rem; color: var(--ink-soft); }
+
+      /* ---------- meaning boxes ---------- */
+      .meaning { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 4px; }
+      @media (min-width: 640px) { .meaning { grid-template-columns: 1fr 1fr; } }
+      .meaning .box { border-radius: 10px; padding: 16px 18px; }
+      .meaning .box.yes { background: var(--good-soft); border: 1px solid color-mix(in srgb, var(--good) 35%, var(--line)); }
+      .meaning .box.no { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn-ink) 35%, var(--line)); }
+      .meaning h3 { margin: 0 0 8px; font-size: 0.95rem; letter-spacing: 0.02em; }
+      .meaning ul { margin: 0; padding-left: 18px; }
+      .meaning li { margin-bottom: 6px; }
+
+      /* ---------- steps ---------- */
+      ol.steps { list-style: none; counter-reset: step; margin: 14px 0 4px; padding: 0; }
+      ol.steps li {
+        counter-increment: step; position: relative; padding: 0 0 18px 52px;
+      }
+      ol.steps li::before {
+        content: counter(step); position: absolute; left: 0; top: -2px;
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--accent); color: #fff; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+      }
+      ol.steps li::after {
+        content: ""; position: absolute; left: 16px; top: 38px; bottom: 2px;
+        width: 2px; background: var(--line);
+      }
+      ol.steps li:last-child::after { display: none; }
+      ol.steps .t { font-weight: 700; }
+      ol.steps p { margin: 2px 0 0; color: var(--ink-soft); }
+
+      /* ---------- signature ---------- */
+      .sign-zone { border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 20px; margin-top: 16px; }
+      .ack { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 18px; }
+      .ack button {
+        appearance: none; text-align: left; font: inherit; cursor: pointer;
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--field); color: var(--ink);
+        border: 1px solid var(--line-strong); border-radius: 10px; padding: 13px 15px;
+      }
+      .ack button .box {
+        flex: none; width: 22px; height: 22px; border-radius: 6px; margin-top: 1px;
+        border: 2px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 0.85rem; font-weight: 700;
+      }
+      .ack button[aria-pressed="true"] { border-color: var(--good); background: var(--good-soft); }
+      .ack button[aria-pressed="true"] .box { background: var(--good); border-color: var(--good); }
+      .ack button .box::after { content: ""; }
+      .ack button[aria-pressed="true"] .box::after { content: "✓"; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+      .field input[type="text"] {
+        width: 100%; font: inherit; padding: 11px 13px; border-radius: 9px;
+        border: 1px solid var(--line-strong); background: var(--field); color: var(--ink);
+      }
+      .sig-tabs { display: inline-flex; gap: 6px; margin-bottom: 10px; }
+      .sig-tabs button {
+        appearance: none; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+        border: 1px solid var(--line-strong); background: var(--field); color: var(--ink-soft);
+        padding: 7px 14px; border-radius: 999px;
+      }
+      .sig-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .sig-pad-box { position: relative; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--field); overflow: hidden; }
+      canvas#sigPad { display: block; width: 100%; height: 170px; touch-action: none; cursor: crosshair; }
+      .sig-line { position: absolute; left: 16px; right: 16px; bottom: 38px; border-bottom: 1.5px solid var(--line-strong); pointer-events: none; }
+      .sig-x { position: absolute; left: 18px; bottom: 42px; color: var(--ink-faint); font-family: "Spectral", serif; pointer-events: none; }
+      .typed-sig {
+        display: none; width: 100%; min-height: 170px; padding: 30px 20px;
+        font-family: "Caveat", cursive; font-size: 2.6rem; color: var(--ink);
+        align-items: center;
+      }
+      .sig-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+      .btn {
+        appearance: none; font: inherit; font-weight: 700; cursor: pointer;
+        border-radius: 10px; padding: 13px 22px; border: 1px solid transparent;
+        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      }
+      .btn.primary { background: var(--accent); color: #fff; font-size: 1.02rem; }
+      .btn.primary:disabled { background: var(--line-strong); color: var(--paper); cursor: not-allowed; opacity: 0.75; }
+      .btn.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); font-weight: 600; }
+      .btn.small { padding: 9px 16px; font-size: 0.92rem; }
+      .sign-error { display: none; color: #b3261e; font-weight: 600; font-size: 0.92rem; margin-top: 10px; }
+      @media (prefers-color-scheme: dark) { .sign-error { color: #f2b8b5; } }
+
+      /* ---------- done panel ---------- */
+      .done {
+        display: none; margin-top: 18px; border-radius: var(--radius);
+        border: 1.5px solid color-mix(in srgb, var(--good) 45%, var(--line));
+        background: var(--good-soft); padding: 22px;
+      }
+      .done.show { display: block; }
+      .done h3 { font-family: "Spectral", Georgia, serif; margin: 0 0 8px; font-size: 1.3rem; }
+      .done dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0; font-size: 0.95rem; }
+      .done dt { font-weight: 700; }
+      .done dd { margin: 0; }
+      .done .sig-img { max-width: 320px; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; }
+
+      /* ---------- questions ---------- */
+      .questions { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 22px; }
+      .contact-panel { display: none; margin-top: 14px; }
+      .contact-panel.show { display: block; }
+      .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+      .contact-card {
+        border: 1px solid var(--line-strong); border-radius: 10px; padding: 16px;
+        text-decoration: none; color: var(--ink); background: var(--field); display: block;
+      }
+      .contact-card .k { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+      .contact-card .v { font-weight: 700; font-size: 1.08rem; margin-top: 3px; color: var(--accent-ink); }
+      .contact-card .d { font-size: 0.88rem; color: var(--ink-soft); margin-top: 2px; }
+
+      footer.doc-foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+      /* ================================================================
+         TEMPLATE RESTORE - Roof Logix FL master template
+         (same identity as the approved proposal / signing-test letter:
+          purple #6b1fb5 · deep #43097a · ink #2a0650 · orange #f98d00,
+          Barlow + Barlow Condensed, official logo files)
+         ================================================================ */
+      :root {
+        --purple: #6b1fb5; --purple-deep: #43097a; --purple-ink: #2a0650; --purple-soft: #f1eaf9;
+        --orange: #f98d00; --orange-deep: #d97700;
+        --bg: #faf8fc;
+        --paper: #ffffff;
+        --ink: #1b1522;
+        --ink-soft: #37303f;
+        --ink-faint: #6f6780;
+        --line: #e3dcee;
+        --line-strong: #c9bce0;
+        --accent: #6b1fb5;
+        --accent-ink: #2a0650;
+        --accent-soft: #f1eaf9;
+        --good: #1d7a4f;
+        --good-soft: #e6f4ec;
+        --warn-soft: #fdf3e0;
+        --warn-ink: #8a5a00;
+        --field: #faf8fc;
+        --shadow: 0 10px 34px rgba(42, 6, 80, 0.10);
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --purple: #a678e8; --purple-deep: #1d0b38; --purple-ink: #e9defc; --purple-soft: #241543;
+          --bg: #130c1f;
+          --paper: #1d1430;
+          --ink: #f4effc;
+          --ink-soft: #ddd5ec;
+          --ink-faint: #a79cc0;
+          --line: #372a52;
+          --line-strong: #4c3a73;
+          --accent: #a678e8;
+          --accent-ink: #e9defc;
+          --accent-soft: #241543;
+          --good: #5cc98d;
+          --good-soft: #123324;
+          --warn-soft: #33270e;
+          --warn-ink: #f2b04e;
+          --field: #130c1f;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        }
+      }
+      body { font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; }
+      .wrap { max-width: 1060px; padding: 28px 20px 56px; }
+      h1, h2, .done h3 { font-family: "Barlow", sans-serif; }
+      h2 { font-weight: 800; color: var(--ink); }
+      h2 .no {
+        font-family: "Barlow Condensed", sans-serif; color: var(--orange-deep);
+        letter-spacing: 0.14em; font-size: 0.92rem; vertical-align: 0.32em;
+      }
+      @media (prefers-color-scheme: dark) { h2 .no { color: var(--orange); } }
+      .doc-kicker { color: var(--accent-ink); }
+
+      /* ---------- brand header (template) ---------- */
+      .brand-header { background: var(--purple-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .brand-header { background: #241040; } }
+      .brand-header .bar-in {
+        display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+        padding-top: 18px; padding-bottom: 18px;
+      }
+      .brand-header img { width: 118px; height: auto; display: block; }
+      .brand-contact { margin-left: auto; display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 0.95rem; }
+      .brand-contact a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+      .brand-contact a:hover { color: var(--orange); }
+      .brand-contact svg { width: 16px; height: 16px; flex: none; }
+      .brand-contact .lbl { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #cdb2f2; }
+      .langtoggle { border-color: rgba(255,255,255,0.45); background: transparent; flex: none; }
+      .langtoggle button { color: #e9defc; }
+      .langtoggle button[aria-pressed="true"] { background: var(--orange); color: #241300; }
+
+      /* ---------- hero (template purple band, photo right) ---------- */
+      .hero { background: var(--purple); color: #fff; position: relative; overflow: hidden; }
+      @media (prefers-color-scheme: dark) { .hero { background: #3a1170; } }
+      .hero .hero-in {
+        display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 34px;
+        padding-top: 42px; padding-bottom: 46px; align-items: center;
+      }
+      .hero-kicker {
+        display: inline-block; background: var(--orange); color: #241300; font-weight: 800;
+        font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
+        padding: 6px 12px; border-radius: 4px; margin-bottom: 16px;
+      }
+      .hero h1 { color: #fff; font-weight: 900; letter-spacing: -0.01em; margin: 0 0 6px; }
+      .hero .sub { font-size: 1.1rem; color: #eee4fd; max-width: 36em; margin: 12px 0 0; }
+      .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; margin-top: 24px; max-width: 580px; }
+      .hero-meta > div { border-top: 2px solid rgba(255,255,255,0.28); padding-top: 8px; }
+      .hero-meta .k { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d9c6f7; }
+      .hero-meta .v { font-weight: 700; font-size: 1rem; color: #fff; margin-top: 2px; }
+      .hero-photo { border-radius: 10px; overflow: hidden; border: 4px solid rgba(255,255,255,0.22); line-height: 0; margin: 0; }
+      .hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1/1; display: block; }
+      .hero-photo figcaption { line-height: 1.4; font-size: 0.78rem; color: #e7dbfb; background: rgba(0,0,0,0.28); padding: 8px 12px; }
+
+      /* ---------- letter paper (template .letter) ---------- */
+      .paper { border-top: 5px solid var(--purple); border-radius: 12px; }
+      .l-head {
+        display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;
+        border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 4px;
+      }
+      .l-head img { width: 104px; height: auto; display: block; }
+      .l-head .addr { margin-left: auto; text-align: right; font-size: 0.88rem; color: var(--ink-faint); }
+
+      /* ---------- components recolored to template ---------- */
+      .stat .v { font-family: "Barlow", sans-serif; font-weight: 800; color: var(--ink); }
+      .stat .v .unit { font-family: "Barlow", sans-serif; }
+      .stat.critical .v { color: #b3261e; }
+      @media (prefers-color-scheme: dark) { .stat.critical .v { color: #ff9d94; } }
+      .opt-tag { background: var(--purple-soft); color: var(--accent-ink); }
+      tr.total td:last-child { color: var(--purple); }
+      @media (prefers-color-scheme: dark) { tr.total td:last-child { color: #cfa9f5; } }
+      .compare .cell.treat { background: var(--purple-soft); border: 2px solid var(--purple); }
+      .compare .cell.treat .v { color: var(--purple); }
+      @media (prefers-color-scheme: dark) { .compare .cell.treat .v { color: #cfa9f5; } }
+      .compare .v { font-family: "Barlow", sans-serif; font-weight: 800; }
+      .meaning .box.yes { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
+      .meaning .box.no { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn-ink) 35%, var(--line)); }
+      ol.steps li::before { background: var(--purple); }
+      @media (prefers-color-scheme: dark) { ol.steps li::before { color: #1d0b38; } }
+      .sign-zone { border: 2px solid var(--purple); border-radius: 14px; border-style: solid; }
+      .ack button[aria-pressed="true"] { border-color: var(--purple); background: var(--purple-soft); }
+      .ack button[aria-pressed="true"] .box { background: var(--purple); border-color: var(--purple); }
+      .field input[type="text"]:focus { outline: 2px solid var(--purple); outline-offset: 1px; border-color: var(--purple); }
+      .sig-tabs button[aria-pressed="true"] { background: var(--purple); color: #fff; border-color: var(--purple); }
+      @media (prefers-color-scheme: dark) { .sig-tabs button[aria-pressed="true"] { color: #1d0b38; } }
+      .sig-x { font-family: "Barlow", sans-serif; }
+      .btn.primary { background: var(--purple); }
+      .btn.primary:hover { background: var(--purple-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #1d0b38; } .btn.primary:hover { color: #fff; } }
+      .btn.primary:disabled { background: var(--purple); opacity: 0.45; color: #fff; }
+      .btn.ghost:hover { border-color: var(--purple); color: var(--purple); }
+      .contact-card .v { color: var(--purple); }
+      @media (prefers-color-scheme: dark) { .contact-card .v { color: #cfa9f5; } }
+      .sign-error { color: #b3261e; }
+      @media (prefers-color-scheme: dark) { .sign-error { color: #ff9d94; } }
+
+      /* ---------- footer (template) ---------- */
+      .site-foot { background: var(--purple-ink); color: #cfc2e8; margin-top: 8px; padding: 36px 0 30px; }
+      @media (prefers-color-scheme: dark) { .site-foot { background: #0d0616; } }
+      .site-foot .foot-in { padding-top: 0; padding-bottom: 0; }
+      .site-foot img { width: 96px; height: auto; display: block; margin-bottom: 16px; }
+      .site-foot .legal { font-size: 0.86rem; line-height: 1.6; max-width: 62em; margin: 0; color: #cfc2e8; }
+      .site-foot .contact-line { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid #372a52; font-weight: 700; color: #fff; font-size: 0.95rem; }
+      .site-foot .contact-line a { color: var(--orange); text-decoration: none; }
+
+      @media (max-width: 860px) {
+        .hero .hero-in { grid-template-columns: 1fr; }
+        .hero-photo img { aspect-ratio: 16/9; }
+        .brand-contact { margin-left: 0; }
+      }
+      @media (max-width: 520px) {
+        .hero-meta { grid-template-columns: 1fr; }
+        body { font-size: 16px; }
+      }
+      @media (max-width: 600px) {
+        .table-scroll { max-width: 100%; overflow-x: auto; }
+        table { font-size: 0.84rem; }
+        th, td { padding: 8px 5px; overflow-wrap: break-word; }
+        td.num, th.num { white-space: normal; }
+        .opt-tag { letter-spacing: 0.02em; padding: 2px 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="brand-header">
+      <div class="wrap bar-in">
+        <img src="assets/img-01.png" alt="Roof Logix Florida - Affordable Nano Shield Protection" />
+        <nav class="brand-contact" aria-label="Contact Roof Logix FL">
+          <a href="tel:+18776620111">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span><span class="lbl">Office</span>(877) 662-0111</span>
+          </a>
+          <a href="https://wa.me/13215884666" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.78 1.22-.46.04-1.03.24-3.46-.72-2.93-1.16-4.8-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.17.08.17.13.37.03.6-.1.22-.15.36-.3.56-.15.19-.31.43-.45.58-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.08.17-.19.72-.84.92-1.12.19-.27.39-.23.65-.14.27.1 1.7.8 1.99.95.29.14.48.21.55.34.07.12.07.71-.15 1.33z"/></svg>
+            <span><span class="lbl">WhatsApp</span>(321) 588-4666</span>
+          </a>
+          <a href="mailto:info@rooflogixfl.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span><span class="lbl">Email</span>info@rooflogixfl.com</span>
+          </a>
+          <a href="https://rooflogixfl.com" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span><span class="lbl">Web</span>rooflogixfl.com</span>
+          </a>
+        </nav>
+        <div class="langtoggle" role="group" aria-label="Language / Idioma">
+          <button type="button" id="btnEs" aria-pressed="false">Español</button>
+          <button type="button" id="btnEn" aria-pressed="true">English</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="wrap hero-in">
+        <div>
+          <span class="hero-kicker" data-i18n="kicker">Engagement Letter · Carta de compromiso</span>
+          <h1 data-i18n="title">Confirmation of your proposal numbers</h1>
+          <p class="sub" data-i18n="subtitle">Signing this letter only confirms that you agree with the numbers. It does not obligate you to have the work done.</p>
+          <div class="hero-meta">
+            <div><span class="k" data-i18n="m_prepared">Prepared for</span><div class="v">Justin Goodchild</div></div>
+            <div><span class="k" data-i18n="m_property">Property</span><div class="v">3990 Silverstream Terrace, Sanford, FL 32771</div></div>
+            <div><span class="k" data-i18n="m_from">From</span><div class="v">Roof Logix FL</div></div>
+            <div><span class="k" data-i18n="m_date">Date</span><div class="v" data-i18n="m_date_v">December 8, 2026</div></div>
+            <div><span class="k" data-i18n="m_basis">Basis of the numbers</span><div class="v" data-i18n="m_basis_v">RH Score evaluation · December 8, 2026</div></div>
+            <div><span class="k" data-i18n="m_email">Email</span><div class="v">usmcgoodchild@gmail.com</div></div>
+            <div><span class="k" data-i18n="m_offer">Year-end offer valid through</span><div class="v" data-i18n="m_offer_v">December 20, 2026</div></div>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/img-01.jpg" alt="Front of the home of Justin Goodchild at 3990 Silverstream Terrace, Sanford, Florida, photographed during the inspection" />
+          <figcaption data-i18n="hero_caption">Your home in Sanford, photographed during the inspection.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <article class="paper">
+        <div class="l-head">
+          <img src="assets/img-02.png" alt="Roof Logix Florida" />
+          <div class="addr">Roof Logix FL, LLC<br />Extreme Weather Protection System</div>
+        </div>
+
+        <h2><span class="no">01</span><span data-i18n="s1_title">Your roof today</span></h2>
+        <p class="lede" data-i18n="s1_body">Your roof was evaluated and scored in your RH Score report. These are the results of that evaluation, the same numbers in your proposal:</p>
+        <div class="score-strip">
+          <div class="stat"><div class="k" data-i18n="st_score">RH Score</div><div class="v">74<span class="unit">/100 · B · Aging</span></div></div>
+          <div class="stat"><div class="k" data-i18n="st_area">Roof area</div><div class="v">≈3,114 <span class="unit">sq ft</span></div></div>
+          <div class="stat"><div class="k" data-i18n="st_replace">Full replacement cost</div><div class="v">$24,912</div></div>
+          <div class="stat"><div class="k" data-i18n="st_until">Untreated, replacement approx.</div><div class="v">2043</div></div>
+        </div>
+
+        <h2><span class="no">02</span><span data-i18n="s2_title">The numbers you are confirming</span></h2>
+        <p data-i18n="s2_body">Year-End Closeout Offer: Roof Logix FL is liquidating its remaining GoNano inventory, so both treatments below are 50% off, and the soft wash and the roof tune-up are included at no charge in both options. This offer is valid only through December 20, 2026. You choose one treatment option.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_item">Item</th>
+                <th data-i18n="th_detail">Detail</th>
+                <th class="num" data-i18n="th_price">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="opt-tag" data-i18n="opt_a">Option A · Recommended</span><br /><strong>NuRoof Revive + Fortify</strong></td>
+                <td data-i18n="a_detail">50% off year-end closeout (regular $8,408) · GoNano written warranty: 12-year hybrid, 100% coverage years 1 to 7, then prorated · Warranty Terms v2.1 · Material allowance of $1.60 / sq ft, up to $4,982 · Projected score 74 → 100 · Replacement year approx. 2071</td>
+                <td class="num"><s class="was">$8,408.00</s><br />$4,204.00</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="sw_name">Roof soft wash</strong></td>
+                <td data-i18n="sw_detail">Gentle wash of the full roof, included with this offer</td>
+                <td class="num"><span class="was" data-i18n="sw_was">Value $934.20</span><br /><span data-i18n="incl">INCLUDED</span></td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="tu_name">Tune-up: preventive maintenance</strong></td>
+                <td data-i18n="tu_detail">Roof preventive maintenance program, included with this offer</td>
+                <td class="num"><span class="was" data-i18n="tu_was">Value $899.00</span><br /><span data-i18n="incl2">INCLUDED</span></td>
+              </tr>
+              <tr class="total">
+                <td colspan="2" data-i18n="total_a">Package total with Option A</td>
+                <td class="num">$4,204.00</td>
+              </tr>
+              <tr>
+                <td><span class="opt-tag" data-i18n="opt_b">Option B</span><br /><strong>NuRoof Revive</strong></td>
+                <td data-i18n="b_detail">50% off year-end closeout (regular $6,228) · GoNano written warranty: 10-year hybrid · Material allowance of $1.40 / sq ft, up to $4,360 · Projected score 74 → 86 · Replacement year approx. 2058 · Soft wash and tune-up also included at no charge</td>
+                <td class="num"><s class="was">$6,228.00</s><br />$3,114.00</td>
+              </tr>
+              <tr class="total">
+                <td colspan="2" data-i18n="total_b">Package total with Option B</td>
+                <td class="num">$3,114.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="compare">
+          <div class="cell replace">
+            <div class="k" data-i18n="cmp_r_k">Full roof replacement</div>
+            <div class="v">$24,912</div>
+            <div class="d" data-i18n="cmp_r_d">Replacement estimate from the evaluation, at today's prices.</div>
+          </div>
+          <div class="cell treat">
+            <div class="k" data-i18n="cmp_t_k">Your package with Option A</div>
+            <div class="v">$4,204.00</div>
+            <div class="d" data-i18n="cmp_t_d">You save $20,708 versus replacement. With Option B ($3,114.00), you save $21,798 versus replacement.</div>
+          </div>
+        </div>
+        <p class="small" data-i18n="s2_note">Note: this is a year-end closeout offer, valid only through December 20, 2026, while the remaining GoNano inventory lasts. The soft wash (value $934.20) and the roof tune-up (value $899) are included at no charge in both options, so the package total is the treatment price shown. Your chosen option is confirmed in writing before any treatment contract.</p>
+
+        <h2><span class="no">03</span><span data-i18n="s3_title">What signing means, and what it does not</span></h2>
+        <div class="meaning">
+          <div class="box yes">
+            <h3 data-i18n="yes_h">✔ Signing DOES mean</h3>
+            <ul>
+              <li data-i18n="yes_1">That you reviewed this proposal and agree with the numbers.</li>
+              <li data-i18n="yes_2">That the prices above are locked down for your property.</li>
+              <li data-i18n="yes_3">That we can take the next step: preparing your Softwash + Tune-up contract with Roof Logix FL.</li>
+            </ul>
+          </div>
+          <div class="box no">
+            <h3 data-i18n="no_h">Signing does NOT mean</h3>
+            <ul>
+              <li data-i18n="no_1">It does not obligate you to have the work done.</li>
+              <li data-i18n="no_2">It does not authorize any work to begin on your roof.</li>
+              <li data-i18n="no_3">It does not create any payment or deposit.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2><span class="no">04</span><span data-i18n="s4_title">What happens after you sign</span></h2>
+        <ol class="steps">
+          <li>
+            <span class="t" data-i18n="step1_t">You sign this letter</span>
+            <p data-i18n="step1_d">Your signature confirms you agree with the numbers in section 02. It creates no obligation, no payment, and no authorization to start any work.</p>
+          </li>
+          <li>
+            <span class="t" data-i18n="step2_t">Softwash + Tune-up contract with Roof Logix FL</span>
+            <p data-i18n="step2_d">The soft wash and the tune-up are run as a preventive maintenance program, so they do not require a roofing contractor's license. Under this offer both are included at no charge. You sign that contract directly with Roof Logix FL.</p>
+          </li>
+          <li>
+            <span class="t" data-i18n="step3_t">Roof Logix performs the soft wash and the tune-up</span>
+            <p data-i18n="step3_d">Roof Logix coordinates and performs the wash and the preventive maintenance of your roof first.</p>
+          </li>
+          <li>
+            <span class="t" data-i18n="step4_t">Formal roof inspection by the contractor</span>
+            <p data-i18n="step4_d">The licensed roofing contractor we partner with inspects your roof before the application. If that inspection shows repairs are needed, or that the roof needs replacement, the process continues to be handled with the contractor.</p>
+          </li>
+          <li>
+            <span class="t" data-i18n="step5_t">GoNano contract, directly with the contractor</span>
+            <p data-i18n="step5_d">By law, the GoNano treatment contract is signed by you directly with the licensed contractor who performs the application; it cannot be signed with Roof Logix. The contractor applies the treatment and the GoNano written warranty is registered in your name.</p>
+          </li>
+          <li>
+            <span class="t" data-i18n="step6_t">You may withdraw at any time</span>
+            <p data-i18n="step6_d">Even after the inspection, you may decide not to continue. Nothing moves forward without your signed contract at each stage.</p>
+          </li>
+        </ol>
+        <p class="muted" data-i18n="s4_note">Structured this way, the process complies with Florida law: preventive maintenance is handled by Roof Logix, and the treatment, repairs and replacement are handled by the licensed contractor.</p>
+
+        <h2><span class="no">05</span><span data-i18n="s5_title">Your signature</span></h2>
+        <p data-i18n="s5_body">Tap the three confirmations, sign in the box (or type your name), and press the sign button.</p>
+        <div class="sign-zone">
+          <div class="ack" role="group" aria-label="Confirmations">
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="ack1">I confirm that I agree with the numbers in this proposal (section 02).</span></button>
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="ack2">I understand that signing this letter does not obligate me to have the work done, does not authorize any work, and does not create any payment.</span></button>
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="ack3">I understand the GoNano contract will be signed separately, directly with the licensed contractor.</span></button>
+          </div>
+
+          <div class="field">
+            <label for="optSel" data-i18n="f_option">Option I am confirming</label>
+            <div class="sig-tabs" role="group" aria-label="Option">
+              <button type="button" id="optA" aria-pressed="true" data-i18n="opt_a_full">Option A - Revive + Fortify · Total $4,204.00</button>
+              <button type="button" id="optB" aria-pressed="false" data-i18n="opt_b_full">Option B - Revive · Total $3,114.00</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fullName" data-i18n="f_name">Full name</label>
+            <input type="text" id="fullName" value="Justin Goodchild" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label data-i18n="f_sig">Signature</label>
+            <div class="sig-tabs" role="group" aria-label="Signature mode">
+              <button type="button" id="modeDraw" aria-pressed="true" data-i18n="mode_draw">Draw signature</button>
+              <button type="button" id="modeType" aria-pressed="false" data-i18n="mode_type">Type signature</button>
+            </div>
+            <div class="sig-pad-box" id="drawBox">
+              <canvas id="sigPad" width="760" height="340"></canvas>
+              <span class="sig-x">✕</span>
+              <div class="sig-line"></div>
+            </div>
+            <div class="sig-pad-box" id="typeBox" style="display:none;">
+              <div class="typed-sig" id="typedSig">Justin Goodchild</div>
+            </div>
+            <div class="sig-actions">
+              <button type="button" class="btn ghost small" id="clearSig" data-i18n="clear">Clear signature</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn primary" id="signBtn" disabled data-i18n="sign_btn">Sign engagement letter</button>
+          <div class="sign-error" id="signError"></div>
+
+          <div class="done" id="donePanel" role="status">
+            <h3 data-i18n="done_h">✔ Signature completed</h3>
+            <p data-i18n="done_body">Your engagement letter was signed on this page. Download your summary and keep it; Roof Logix FL will contact you to coordinate the next step, your Softwash + Tune-up contract. Remember: this signature only confirms the numbers; it does not authorize any work or create any payment.</p>
+            <dl>
+              <dt data-i18n="d_name">Signed by</dt><dd id="dName">-</dd>
+              <dt data-i18n="d_prop">Property</dt><dd>3990 Silverstream Terrace, Sanford, FL 32771</dd>
+              <dt data-i18n="d_opt">Confirmed option</dt><dd id="dOpt">-</dd>
+              <dt data-i18n="d_when">Date and time</dt><dd id="dWhen">-</dd>
+            </dl>
+            <div id="dSigWrap"></div>
+            <div class="sig-actions">
+              <button type="button" class="btn primary small" id="downloadBtn" data-i18n="download">Download signed summary</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="questions">
+          <h2 style="margin-top:0;"><span class="no">?</span><span data-i18n="q_title">Questions before signing?</span></h2>
+          <p data-i18n="q_body">If you'd rather talk first, we're one call or message away, no obligation.</p>
+          <button type="button" class="btn ghost" id="qBtn" data-i18n="q_btn">I have a question first</button>
+          <div class="contact-panel" id="contactPanel">
+            <div class="contact-grid">
+              <a class="contact-card" href="tel:+18776620111">
+                <div class="k" data-i18n="c_call_k">Call the office</div>
+                <div class="v">(877) 662-0111</div>
+                <div class="d" data-i18n="c_call_d">Roof Logix FL, office</div>
+              </a>
+              <a class="contact-card" href="https://wa.me/13215884666" target="_blank" rel="noopener">
+                <div class="k">WhatsApp</div>
+                <div class="v">(321) 588-4666</div>
+                <div class="d" data-i18n="c_wa_d">Message us on WhatsApp</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </div>
+
+    <footer class="site-foot">
+      <div class="wrap foot-in">
+        <img src="assets/img-03.png" alt="Roof Logix Florida" />
+        <p class="legal" data-i18n="foot">Roof Logix FL · Extreme Weather Protection System. This letter confirms only the agreement with the numbers shown, based on the RH Score evaluation of December 8, 2026 for the property at 3990 Silverstream Terrace, Sanford, FL 32771 (≈3,114 sq ft). The year-end closeout offer is valid only through December 20, 2026. The GoNano treatment, repairs and roof replacement are performed by a Florida-licensed roofing contractor, under a separate contract signed directly with the homeowner.</p>
+        <p class="contact-line">Roof Logix FL, LLC · Office <a href="tel:+18776620111">(877) 662-0111</a> · WhatsApp <a href="https://wa.me/13215884666" target="_blank" rel="noopener">(321) 588-4666</a> · <a href="mailto:info@rooflogixfl.com">info@rooflogixfl.com</a> · <a href="https://rooflogixfl.com" target="_blank" rel="noopener">rooflogixfl.com</a></p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ================= i18n ================= */
+        var I18N = {
+          es: {
+            kicker: "Carta de compromiso · Engagement Letter",
+            hero_caption: "Su casa en Sanford, fotografiada durante la inspección.",
+            title: "Confirmación de los números de su propuesta",
+            subtitle: "Firmar esta carta solo confirma que usted está de acuerdo con los números. No lo obliga a hacer el trabajo.",
+            m_prepared: "Preparada para", m_property: "Propiedad", m_from: "De", m_date: "Fecha",
+            m_date_v: "8 de diciembre de 2026", m_basis: "Base de los números",
+            m_basis_v: "Evaluación RH Score · 8 de diciembre de 2026",
+            m_email: "Correo electrónico", m_offer: "Oferta de cierre de año válida hasta",
+            m_offer_v: "20 de diciembre de 2026",
+            s1_title: "Su techo hoy",
+            s1_body: "Su techo fue evaluado y puntuado en su informe RH Score. Estos son los resultados de esa evaluación, los mismos números de su propuesta:",
+            st_score: "Puntuación RH", st_area: "Área del techo", st_replace: "Costo de reemplazo completo",
+            st_until: "Sin tratamiento, reemplazo aprox.",
+            s2_title: "Los números que usted está confirmando",
+            s2_body: "Oferta de cierre de año: Roof Logix FL está liquidando el inventario de GoNano que le queda, por lo que ambos tratamientos tienen 50% de descuento, y el soft wash y el tune-up del techo están incluidos sin costo en ambas opciones. Esta oferta es válida solo hasta el 20 de diciembre de 2026. Usted elige una opción de tratamiento.",
+            th_item: "Concepto", th_detail: "Detalle", th_price: "Precio",
+            opt_a: "Opción A · Recomendada", opt_b: "Opción B",
+            a_detail: "50% de descuento por cierre de año (regular $8,408) · Garantía escrita de GoNano: 12 años híbrida, cobertura 100% años 1 a 7, luego prorrateada · Warranty Terms v2.1 · Crédito de material (allowance) de $1.60 / sq ft, hasta $4,982 · Puntuación proyectada 74 → 100 · Año de reemplazo aprox. 2071",
+            sw_name: "Soft wash del techo", sw_detail: "Lavado suave del techo completo, incluido con esta oferta",
+            sw_was: "Valor $934.20", incl: "INCLUIDO", incl2: "INCLUIDO",
+            tu_name: "Tune-up: mantenimiento preventivo", tu_detail: "Programa de mantenimiento preventivo del techo, incluido con esta oferta",
+            tu_was: "Valor $899.00",
+            total_a: "Total del paquete con Opción A", total_b: "Total del paquete con Opción B",
+            b_detail: "50% de descuento por cierre de año (regular $6,228) · Garantía escrita de GoNano: 10 años híbrida · Crédito de material (allowance) de $1.40 / sq ft, hasta $4,360 · Puntuación proyectada 74 → 86 · Año de reemplazo aprox. 2058 · Soft wash y tune-up también incluidos sin costo",
+            cmp_r_k: "Reemplazo completo del techo",
+            cmp_r_d: "Estimado de reemplazo según la evaluación, a los precios de hoy.",
+            cmp_t_k: "Su paquete con Opción A",
+            cmp_t_d: "Ahorro de $20,708 frente al reemplazo. Con la Opción B ($3,114.00), el ahorro frente al reemplazo es de $21,798.",
+            s2_note: "Nota: esta es una oferta de cierre de año, válida solo hasta el 20 de diciembre de 2026, mientras dure el inventario restante de GoNano. El soft wash (valor $934.20) y el tune-up del techo (valor $899) están incluidos sin costo en ambas opciones, por lo que el total del paquete es el precio del tratamiento mostrado. La opción elegida se confirma por escrito antes de cualquier contrato de tratamiento.",
+            s3_title: "Qué significa firmar, y qué no significa",
+            yes_h: "✔ Firmar SÍ significa",
+            yes_1: "Que usted revisó esta propuesta y está de acuerdo con los números.",
+            yes_2: "Que los precios de arriba quedan cerrados (lockdown) para su propiedad.",
+            yes_3: "Que podemos dar el próximo paso: preparar su contrato de Softwash + Tune-up con Roof Logix FL.",
+            no_h: "Firmar NO significa",
+            no_1: "No lo obliga a hacer el trabajo.",
+            no_2: "No autoriza que comience ningún trabajo en su techo.",
+            no_3: "No genera ningún pago ni depósito.",
+            s4_title: "Qué pasa después de su firma",
+            step1_t: "Usted firma esta carta",
+            step1_d: "Con su firma queda confirmado que está de acuerdo con los números de la sección 02. No crea ninguna obligación, ningún pago ni autorización para comenzar trabajo alguno.",
+            step2_t: "Contrato de Softwash + Tune-up con Roof Logix FL",
+            step2_d: "El soft wash y el tune-up se trabajan como un programa de mantenimiento preventivo, por lo que no requieren licencia de contratista de techos. Con esta oferta ambos están incluidos sin costo. Ese contrato lo firma usted directamente con Roof Logix FL.",
+            step3_t: "Roof Logix realiza el soft wash y el tune-up",
+            step3_d: "Roof Logix coordina y realiza primero el lavado y el mantenimiento preventivo de su techo.",
+            step4_t: "Inspección formal del techo por el contratista",
+            step4_d: "El contratista de techos licenciado con el que tenemos la alianza inspecciona su techo antes de la aplicación. Si la inspección detecta que se necesitan reparaciones, o que el techo requiere reemplazo, el proceso se sigue manejando con el contratista.",
+            step5_t: "Contrato de GoNano, directo con el contratista",
+            step5_d: "Por ley, el contrato del tratamiento GoNano lo firma usted directamente con el contratista licenciado que realiza la aplicación; no puede firmarse con Roof Logix. El contratista aplica el tratamiento y la garantía escrita de GoNano se registra a su nombre.",
+            step6_t: "Usted puede desistir en cualquier momento",
+            step6_d: "Incluso después de la inspección, usted puede decidir no continuar. Nada avanza sin su contrato firmado en cada etapa.",
+            s4_note: "De esta forma el proceso cumple con lo que establece la ley de Florida: el mantenimiento preventivo lo maneja Roof Logix, y el tratamiento, las reparaciones y el reemplazo los maneja el contratista licenciado.",
+            s5_title: "Su firma",
+            s5_body: "Marque las tres confirmaciones, firme en el recuadro (o escriba su nombre) y presione el botón de firmar.",
+            ack1: "Confirmo que estoy de acuerdo con los números de esta propuesta (sección 02).",
+            ack2: "Entiendo que firmar esta carta no me obliga a hacer el trabajo, no autoriza ningún trabajo y no genera ningún pago.",
+            ack3: "Entiendo que el contrato de GoNano se firmará por separado, directamente con el contratista licenciado.",
+            f_option: "Opción que confirmo",
+            opt_a_full: "Opción A - Revive + Fortify · Total $4,204.00",
+            opt_b_full: "Opción B - Revive · Total $3,114.00",
+            f_name: "Nombre completo", f_sig: "Firma",
+            mode_draw: "Dibujar firma", mode_type: "Escribir firma",
+            clear: "Borrar firma",
+            sign_btn: "Firmar carta de compromiso",
+            done_h: "✔ Firma completada",
+            done_body: "Su carta de compromiso quedó firmada en esta página. Descargue su resumen y consérvelo; Roof Logix FL le contactará para coordinar el próximo paso, su contrato de Softwash + Tune-up. Recuerde: esta firma solo confirma los números; no autoriza ningún trabajo ni genera ningún pago.",
+            d_name: "Firmado por", d_prop: "Propiedad", d_opt: "Opción confirmada", d_when: "Fecha y hora",
+            download: "Descargar resumen firmado",
+            q_title: "¿Preguntas antes de firmar?",
+            q_body: "Si prefiere hablar primero, estamos a una llamada o un mensaje de distancia - sin compromiso.",
+            q_btn: "Tengo una pregunta primero",
+            c_call_k: "Llamar a la oficina", c_call_d: "Roof Logix FL - oficina",
+            c_wa_d: "Escríbanos por WhatsApp",
+            foot: "Roof Logix FL · Extreme Weather Protection System. Esta carta confirma únicamente el acuerdo con los números indicados, basados en la evaluación RH Score del 8 de diciembre de 2026 para la propiedad en 3990 Silverstream Terrace, Sanford, FL 32771 (≈3,114 sq ft). La oferta de cierre de año es válida solo hasta el 20 de diciembre de 2026. El tratamiento GoNano, las reparaciones y el reemplazo de techo son realizados por un contratista de techos con licencia de Florida, mediante contrato separado firmado directamente con el propietario.",
+            err_incomplete: "Para firmar: marque las tres confirmaciones y complete su firma.",
+            sum_title: "CARTA DE COMPROMISO - RESUMEN FIRMADO",
+            sum_note: "Esta firma confirma únicamente el acuerdo con los números. No obliga a realizar el trabajo, no autoriza ningún trabajo y no genera ningún pago."
+          },
+          en: {
+            kicker: "Engagement Letter · Carta de compromiso",
+            hero_caption: "Your home in Sanford, photographed during the inspection.",
+            title: "Confirmation of your proposal numbers",
+            subtitle: "Signing this letter only confirms that you agree with the numbers. It does not obligate you to have the work done.",
+            m_prepared: "Prepared for", m_property: "Property", m_from: "From", m_date: "Date",
+            m_date_v: "December 8, 2026", m_basis: "Basis of the numbers",
+            m_basis_v: "RH Score evaluation · December 8, 2026",
+            m_email: "Email", m_offer: "Year-end offer valid through",
+            m_offer_v: "December 20, 2026",
+            s1_title: "Your roof today",
+            s1_body: "Your roof was evaluated and scored in your RH Score report. These are the results of that evaluation, the same numbers in your proposal:",
+            st_score: "RH Score", st_area: "Roof area", st_replace: "Full replacement cost",
+            st_until: "Untreated, replacement approx.",
+            s2_title: "The numbers you are confirming",
+            s2_body: "Year-End Closeout Offer: Roof Logix FL is liquidating its remaining GoNano inventory, so both treatments below are 50% off, and the soft wash and the roof tune-up are included at no charge in both options. This offer is valid only through December 20, 2026. You choose one treatment option.",
+            th_item: "Item", th_detail: "Detail", th_price: "Price",
+            opt_a: "Option A · Recommended", opt_b: "Option B",
+            a_detail: "50% off year-end closeout (regular $8,408) · GoNano written warranty: 12-year hybrid, 100% coverage years 1 to 7, then prorated · Warranty Terms v2.1 · Material allowance of $1.60 / sq ft, up to $4,982 · Projected score 74 → 100 · Replacement year approx. 2071",
+            sw_name: "Roof soft wash", sw_detail: "Gentle wash of the full roof, included with this offer",
+            sw_was: "Value $934.20", incl: "INCLUDED", incl2: "INCLUDED",
+            tu_name: "Tune-up: preventive maintenance", tu_detail: "Roof preventive maintenance program, included with this offer",
+            tu_was: "Value $899.00",
+            total_a: "Package total with Option A", total_b: "Package total with Option B",
+            b_detail: "50% off year-end closeout (regular $6,228) · GoNano written warranty: 10-year hybrid · Material allowance of $1.40 / sq ft, up to $4,360 · Projected score 74 → 86 · Replacement year approx. 2058 · Soft wash and tune-up also included at no charge",
+            cmp_r_k: "Full roof replacement",
+            cmp_r_d: "Replacement estimate from the evaluation, at today's prices.",
+            cmp_t_k: "Your package with Option A",
+            cmp_t_d: "You save $20,708 versus replacement. With Option B ($3,114.00), you save $21,798 versus replacement.",
+            s2_note: "Note: this is a year-end closeout offer, valid only through December 20, 2026, while the remaining GoNano inventory lasts. The soft wash (value $934.20) and the roof tune-up (value $899) are included at no charge in both options, so the package total is the treatment price shown. Your chosen option is confirmed in writing before any treatment contract.",
+            s3_title: "What signing means, and what it does not",
+            yes_h: "✔ Signing DOES mean",
+            yes_1: "That you reviewed this proposal and agree with the numbers.",
+            yes_2: "That the prices above are locked down for your property.",
+            yes_3: "That we can take the next step: preparing your Softwash + Tune-up contract with Roof Logix FL.",
+            no_h: "Signing does NOT mean",
+            no_1: "It does not obligate you to have the work done.",
+            no_2: "It does not authorize any work to begin on your roof.",
+            no_3: "It does not create any payment or deposit.",
+            s4_title: "What happens after you sign",
+            step1_t: "You sign this letter",
+            step1_d: "Your signature confirms you agree with the numbers in section 02. It creates no obligation, no payment, and no authorization to start any work.",
+            step2_t: "Softwash + Tune-up contract with Roof Logix FL",
+            step2_d: "The soft wash and the tune-up are run as a preventive maintenance program, so they do not require a roofing contractor's license. Under this offer both are included at no charge. You sign that contract directly with Roof Logix FL.",
+            step3_t: "Roof Logix performs the soft wash and the tune-up",
+            step3_d: "Roof Logix coordinates and performs the wash and the preventive maintenance of your roof first.",
+            step4_t: "Formal roof inspection by the contractor",
+            step4_d: "The licensed roofing contractor we partner with inspects your roof before the application. If that inspection shows repairs are needed, or that the roof needs replacement, the process continues to be handled with the contractor.",
+            step5_t: "GoNano contract, directly with the contractor",
+            step5_d: "By law, the GoNano treatment contract is signed by you directly with the licensed contractor who performs the application; it cannot be signed with Roof Logix. The contractor applies the treatment and the GoNano written warranty is registered in your name.",
+            step6_t: "You may withdraw at any time",
+            step6_d: "Even after the inspection, you may decide not to continue. Nothing moves forward without your signed contract at each stage.",
+            s4_note: "Structured this way, the process complies with Florida law: preventive maintenance is handled by Roof Logix, and the treatment, repairs and replacement are handled by the licensed contractor.",
+            s5_title: "Your signature",
+            s5_body: "Tap the three confirmations, sign in the box (or type your name), and press the sign button.",
+            ack1: "I confirm that I agree with the numbers in this proposal (section 02).",
+            ack2: "I understand that signing this letter does not obligate me to have the work done, does not authorize any work, and does not create any payment.",
+            ack3: "I understand the GoNano contract will be signed separately, directly with the licensed contractor.",
+            f_option: "Option I am confirming",
+            opt_a_full: "Option A - Revive + Fortify · Total $4,204.00",
+            opt_b_full: "Option B - Revive · Total $3,114.00",
+            f_name: "Full name", f_sig: "Signature",
+            mode_draw: "Draw signature", mode_type: "Type signature",
+            clear: "Clear signature",
+            sign_btn: "Sign engagement letter",
+            done_h: "✔ Signature completed",
+            done_body: "Your engagement letter was signed on this page. Download your summary and keep it; Roof Logix FL will contact you to coordinate the next step, your Softwash + Tune-up contract. Remember: this signature only confirms the numbers; it does not authorize any work or create any payment.",
+            d_name: "Signed by", d_prop: "Property", d_opt: "Confirmed option", d_when: "Date and time",
+            download: "Download signed summary",
+            q_title: "Questions before signing?",
+            q_body: "If you'd rather talk first, we're one call or message away, no obligation.",
+            q_btn: "I have a question first",
+            c_call_k: "Call the office", c_call_d: "Roof Logix FL - office",
+            c_wa_d: "Message us on WhatsApp",
+            foot: "Roof Logix FL · Extreme Weather Protection System. This letter confirms only the agreement with the numbers shown, based on the RH Score evaluation of December 8, 2026 for the property at 3990 Silverstream Terrace, Sanford, FL 32771 (≈3,114 sq ft). The year-end closeout offer is valid only through December 20, 2026. The GoNano treatment, repairs and roof replacement are performed by a Florida-licensed roofing contractor, under a separate contract signed directly with the homeowner.",
+            err_incomplete: "To sign: tap the three confirmations and complete your signature.",
+            sum_title: "ENGAGEMENT LETTER - SIGNED SUMMARY",
+            sum_note: "This signature confirms only the agreement with the numbers. It does not obligate the homeowner to have the work done, does not authorize any work, and does not create any payment."
+          }
+        };
+        var lang = "en";
+
+        function applyLang(next) {
+          lang = next;
+          document.documentElement.lang = next;
+          var dict = I18N[next];
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute("data-i18n");
+            if (dict[key]) nodes[i].textContent = dict[key];
+          }
+          document.getElementById("btnEs").setAttribute("aria-pressed", next === "es" ? "true" : "false");
+          document.getElementById("btnEn").setAttribute("aria-pressed", next === "en" ? "true" : "false");
+          updateSignState();
+        }
+        document.getElementById("btnEs").addEventListener("click", function () { applyLang("es"); });
+        document.getElementById("btnEn").addEventListener("click", function () { applyLang("en"); });
+
+        /* ================= option selection ================= */
+        var option = "A";
+        var optA = document.getElementById("optA");
+        var optB = document.getElementById("optB");
+        function setOption(o) {
+          option = o;
+          optA.setAttribute("aria-pressed", o === "A" ? "true" : "false");
+          optB.setAttribute("aria-pressed", o === "B" ? "true" : "false");
+        }
+        optA.addEventListener("click", function () { setOption("A"); });
+        optB.addEventListener("click", function () { setOption("B"); });
+
+        /* ================= acknowledgments ================= */
+        var ackBtns = document.querySelectorAll(".ack-btn");
+        ackBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var on = b.getAttribute("aria-pressed") === "true";
+            b.setAttribute("aria-pressed", on ? "false" : "true");
+            updateSignState();
+          });
+        });
+        function allAcked() {
+          var ok = true;
+          ackBtns.forEach(function (b) { if (b.getAttribute("aria-pressed") !== "true") ok = false; });
+          return ok;
+        }
+
+        /* ================= signature pad ================= */
+        var canvas = document.getElementById("sigPad");
+        var ctx = canvas.getContext("2d");
+        var drawing = false, hasDrawn = false, last = null;
+
+        function setupCanvas() {
+          var ratio = window.devicePixelRatio || 1;
+          var rect = canvas.getBoundingClientRect();
+          var saved = hasDrawn ? canvas.toDataURL() : null;
+          canvas.width = Math.round(rect.width * ratio);
+          canvas.height = Math.round(170 * ratio);
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink") || "#1d2126";
+          if (saved) {
+            var img = new Image();
+            img.onload = function () { ctx.drawImage(img, 0, 0, rect.width, 170); };
+            img.src = saved;
+          }
+        }
+        setupCanvas();
+        window.addEventListener("resize", setupCanvas);
+
+        function pos(e) {
+          var r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+        canvas.addEventListener("pointerdown", function (e) {
+          drawing = true; last = pos(e);
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener("pointermove", function (e) {
+          if (!drawing) return;
+          var p = pos(e);
+          ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+          last = p; hasDrawn = true; updateSignState();
+        });
+        ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+          canvas.addEventListener(ev, function () { drawing = false; });
+        });
+
+        /* ================= signature mode ================= */
+        var mode = "draw";
+        var modeDraw = document.getElementById("modeDraw");
+        var modeType = document.getElementById("modeType");
+        var drawBox = document.getElementById("drawBox");
+        var typeBox = document.getElementById("typeBox");
+        var typedSig = document.getElementById("typedSig");
+        var nameInput = document.getElementById("fullName");
+
+        function setMode(m) {
+          mode = m;
+          modeDraw.setAttribute("aria-pressed", m === "draw" ? "true" : "false");
+          modeType.setAttribute("aria-pressed", m === "type" ? "true" : "false");
+          drawBox.style.display = m === "draw" ? "block" : "none";
+          typeBox.style.display = m === "type" ? "block" : "none";
+          if (m === "type") { typedSig.style.display = "flex"; syncTyped(); }
+          if (m === "draw") setupCanvas();
+          updateSignState();
+        }
+        function syncTyped() { typedSig.textContent = nameInput.value.trim() || "-"; }
+        modeDraw.addEventListener("click", function () { setMode("draw"); });
+        modeType.addEventListener("click", function () { setMode("type"); });
+        nameInput.addEventListener("input", function () { syncTyped(); updateSignState(); });
+
+        document.getElementById("clearSig").addEventListener("click", function () {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hasDrawn = false;
+          updateSignState();
+        });
+
+        function hasSignature() {
+          if (mode === "draw") return hasDrawn;
+          return nameInput.value.trim().length > 1;
+        }
+
+        /* ================= sign flow ================= */
+        var signBtn = document.getElementById("signBtn");
+        var signError = document.getElementById("signError");
+        function updateSignState() {
+          var ready = allAcked() && hasSignature() && nameInput.value.trim().length > 1;
+          signBtn.disabled = !ready;
+        }
+        updateSignState();
+
+        var signedSummary = null;
+        signBtn.addEventListener("click", function () {
+          if (!(allAcked() && hasSignature())) {
+            signError.textContent = I18N[lang].err_incomplete;
+            signError.style.display = "block";
+            return;
+          }
+          signError.style.display = "none";
+          var now = new Date();
+          var when = now.toLocaleString(lang === "es" ? "es-US" : "en-US", {
+            year: "numeric", month: "long", day: "numeric",
+            hour: "numeric", minute: "2-digit"
+          });
+          var optLabel = option === "A"
+            ? (lang === "es" ? "Opción A - Revive + Fortify · Total $4,204.00 (soft wash y tune-up incluidos sin costo)" : "Option A - Revive + Fortify · Total $4,204.00 (soft wash and tune-up included at no charge)")
+            : (lang === "es" ? "Opción B - Revive · Total $3,114.00 (soft wash y tune-up incluidos sin costo)" : "Option B - Revive · Total $3,114.00 (soft wash and tune-up included at no charge)");
+          document.getElementById("dName").textContent = nameInput.value.trim();
+          document.getElementById("dOpt").textContent = optLabel;
+          document.getElementById("dWhen").textContent = when;
+
+          var wrap = document.getElementById("dSigWrap");
+          wrap.innerHTML = "";
+          if (mode === "draw") {
+            var img = document.createElement("img");
+            img.className = "sig-img";
+            img.alt = lang === "es" ? "Firma" : "Signature";
+            img.src = canvas.toDataURL("image/png");
+            wrap.appendChild(img);
+            signedSummary = { sigImage: img.src };
+          } else {
+            var p = document.createElement("div");
+            p.style.fontFamily = '"Caveat", cursive';
+            p.style.fontSize = "2.2rem";
+            p.textContent = nameInput.value.trim();
+            wrap.appendChild(p);
+            signedSummary = { sigImage: null };
+          }
+          signedSummary.name = nameInput.value.trim();
+          signedSummary.option = optLabel;
+          signedSummary.when = when;
+
+          var panel = document.getElementById("donePanel");
+          panel.classList.add("show");
+          panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.getElementById("downloadBtn").addEventListener("click", function () {
+          if (!signedSummary) return;
+          var d = I18N[lang];
+          var lines = [
+            d.sum_title,
+            "Roof Logix FL · Extreme Weather Protection System",
+            "--------------------------------------------------",
+            (lang === "es" ? "Firmado por: " : "Signed by: ") + signedSummary.name,
+            (lang === "es" ? "Propiedad: " : "Property: ") + "3990 Silverstream Terrace, Sanford, FL 32771",
+            (lang === "es" ? "Opción confirmada: " : "Confirmed option: ") + signedSummary.option,
+            (lang === "es" ? "Fecha y hora: " : "Date and time: ") + signedSummary.when,
+            "",
+            (lang === "es" ? "Números confirmados:" : "Confirmed numbers:"),
+            "  Oferta de cierre de año / Year-End Closeout Offer: 50% off, valid through December 20, 2026",
+            "  NuRoof Revive + Fortify (Option A / Opción A): $4,204.00 (regular $8,408.00)",
+            "  NuRoof Revive (Option B / Opción B): $3,114.00 (regular $6,228.00)",
+            "  Soft wash: INCLUDED at no charge (value $934.20)",
+            "  Tune-up (mantenimiento preventivo): INCLUDED at no charge (value $899.00)",
+            "  Total paquete Opción A / Package total Option A: $4,204.00",
+            "  Total paquete Opción B / Package total Option B: $3,114.00",
+            "  Reemplazo completo estimado / Full replacement estimate: $24,912.00",
+            "",
+            d.sum_note
+          ];
+          var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "carta-de-compromiso-justin-goodchild.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        });
+
+        /* ================= questions panel ================= */
+        var qBtn = document.getElementById("qBtn");
+        var contactPanel = document.getElementById("contactPanel");
+        qBtn.addEventListener("click", function () {
+          var open = contactPanel.classList.toggle("show");
+          if (open) contactPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      })();
+    </script>
+  </body>
+</html>
