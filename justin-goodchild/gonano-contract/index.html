@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>GoNano Treatment Agreement - Justin Goodchild · Roof Logix FL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f3f0ea;
+        --paper: #fffdf8;
+        --ink: #1d2126;
+        --ink-soft: #4a5058;
+        --ink-faint: #767d87;
+        --line: #ddd5c6;
+        --line-strong: #c9bfa9;
+        --accent: #b4551d;
+        --accent-ink: #8f3f12;
+        --accent-soft: #f7e9dd;
+        --good: #2e6b34;
+        --good-soft: #e6f0e4;
+        --warn-soft: #fdf3d7;
+        --warn-ink: #7a5b12;
+        --field: #ffffff;
+        --shadow: 0 18px 50px rgba(43, 34, 20, 0.14);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17181c;
+          --paper: #212228;
+          --ink: #ece9e2;
+          --ink-soft: #b9bcc2;
+          --ink-faint: #8b9098;
+          --line: #3a3c44;
+          --line-strong: #4c4f59;
+          --accent: #e07f3f;
+          --accent-ink: #f0a266;
+          --accent-soft: #3a2a1e;
+          --good: #8fce96;
+          --good-soft: #22301f;
+          --warn-soft: #37301b;
+          --warn-ink: #e3c878;
+          --field: #26272e;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 64px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 6px 2px 18px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .brand svg { flex: none; }
+      .brand-name {
+        font-family: "Spectral", Georgia, serif; font-weight: 700;
+        font-size: 1.12rem; letter-spacing: 0.01em; line-height: 1.1;
+      }
+      .brand-sub { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.08em; text-transform: uppercase; }
+      .langtoggle {
+        display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px;
+        overflow: hidden; background: var(--paper);
+      }
+      .langtoggle button {
+        appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: 0.85rem; font-weight: 600; padding: 7px 14px; cursor: pointer; min-height: 36px;
+      }
+      .langtoggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+      /* ---------- paper ---------- */
+      .paper {
+        background: var(--paper); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: clamp(22px, 5vw, 52px);
+      }
+      .doc-kicker {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--accent-ink);
+      }
+      h1 {
+        font-family: "Spectral", Georgia, serif; font-weight: 700;
+        font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.12;
+        margin: 8px 0 6px;
+      }
+      .doc-sub { color: var(--ink-soft); font-size: 1.02rem; margin: 0 0 4px; }
+      .meta-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px 22px; margin: 22px 0 6px; padding: 16px 0;
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      }
+      .meta-item .k { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+      .meta-item .v { font-weight: 600; margin-top: 2px; }
+
+      h2 {
+        font-family: "Spectral", Georgia, serif; font-weight: 700;
+        font-size: 1.32rem; margin: 38px 0 10px; line-height: 1.2;
+      }
+      h2 .no { color: var(--accent); font-size: 0.95rem; vertical-align: 0.28em; margin-right: 8px; letter-spacing: 0.06em; }
+      p { margin: 0 0 12px; }
+      .lede { font-size: 1.03rem; }
+      .muted { color: var(--ink-soft); }
+      .small { font-size: 0.86rem; color: var(--ink-faint); }
+      ul.terms { margin: 0 0 12px; padding-left: 20px; }
+      ul.terms li { margin-bottom: 7px; }
+
+      /* ---------- numbers table ---------- */
+      .table-scroll { margin: 14px 0 8px; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+      caption { text-align: left; font-weight: 700; padding-bottom: 8px; font-size: 0.95rem; }
+      th, td { padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      thead th { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); text-align: left; border-bottom: 2px solid var(--line-strong); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      tr.total td { border-top: 2px solid var(--line-strong); border-bottom: none; font-weight: 700; font-size: 1.04rem; }
+      .was { color: var(--ink-faint); font-size: 0.85rem; font-weight: 500; }
+
+      /* ---------- legal notice boxes ---------- */
+      .notice-box {
+        border: 2px solid var(--warn-ink); background: var(--warn-soft);
+        border-radius: 10px; padding: 18px 20px; margin: 18px 0 6px;
+      }
+      .notice-box p { font-weight: 700; margin: 0 0 10px; }
+      .notice-box p:last-child { margin-bottom: 0; }
+      .notice-box .nb-title {
+        display: block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em;
+        text-transform: uppercase; margin-bottom: 10px;
+      }
+      .legal-box {
+        border: 1px solid var(--line-strong); border-radius: 10px;
+        padding: 18px 20px; margin: 14px 0 6px;
+        background: color-mix(in srgb, var(--paper) 88%, var(--bg));
+      }
+      .legal-box p:last-child { margin-bottom: 0; }
+      .dl-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+      .dl-row .btn { min-height: 44px; }
+
+      /* ---------- signature ---------- */
+      .sign-zone { border: 1.5px dashed var(--line-strong); border-radius: var(--radius); padding: 20px; margin-top: 16px; }
+      .ack { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 18px; }
+      .ack button {
+        appearance: none; text-align: left; font: inherit; cursor: pointer;
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--field); color: var(--ink);
+        border: 1px solid var(--line-strong); border-radius: 10px; padding: 13px 15px; min-height: 44px;
+      }
+      .ack button .box {
+        flex: none; width: 22px; height: 22px; border-radius: 6px; margin-top: 1px;
+        border: 2px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 0.85rem; font-weight: 700;
+      }
+      .ack button[aria-pressed="true"] { border-color: var(--good); background: var(--good-soft); }
+      .ack button[aria-pressed="true"] .box { background: var(--good); border-color: var(--good); }
+      .ack button .box::after { content: ""; }
+      .ack button[aria-pressed="true"] .box::after { content: "✓"; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+      .field input[type="text"] {
+        width: 100%; font: inherit; padding: 11px 13px; border-radius: 9px;
+        border: 1px solid var(--line-strong); background: var(--field); color: var(--ink); min-height: 44px;
+      }
+      .sig-tabs { display: inline-flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+      .sig-tabs button {
+        appearance: none; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+        border: 1px solid var(--line-strong); background: var(--field); color: var(--ink-soft);
+        padding: 7px 14px; border-radius: 999px; min-height: 36px;
+      }
+      .sig-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .sig-pad-box { position: relative; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--field); overflow: hidden; }
+      canvas.sigpad { display: block; width: 100%; height: 170px; touch-action: none; cursor: crosshair; }
+      .sig-line { position: absolute; left: 16px; right: 16px; bottom: 38px; border-bottom: 1.5px solid var(--line-strong); pointer-events: none; }
+      .sig-x { position: absolute; left: 18px; bottom: 42px; color: var(--ink-faint); font-family: "Spectral", serif; pointer-events: none; }
+      .typed-sig {
+        display: none; width: 100%; min-height: 170px; padding: 30px 20px;
+        font-family: "Caveat", cursive; font-size: 2.6rem; color: var(--ink);
+        align-items: center;
+      }
+      .sig-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+      .btn {
+        appearance: none; font: inherit; font-weight: 700; cursor: pointer;
+        border-radius: 10px; padding: 13px 22px; border: 1px solid transparent;
+        display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px;
+      }
+      .btn.primary { background: var(--accent); color: #fff; font-size: 1.02rem; }
+      .btn.primary:disabled { background: var(--line-strong); color: var(--paper); cursor: not-allowed; opacity: 0.75; }
+      .btn.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); font-weight: 600; }
+      .btn.small { padding: 9px 16px; font-size: 0.92rem; }
+      .sign-error { display: none; color: #b3261e; font-weight: 600; font-size: 0.92rem; margin-top: 10px; }
+      @media (prefers-color-scheme: dark) { .sign-error { color: #f2b8b5; } }
+
+      /* ---------- done panel ---------- */
+      .done {
+        display: none; margin-top: 18px; border-radius: var(--radius);
+        border: 1.5px solid color-mix(in srgb, var(--good) 45%, var(--line));
+        background: var(--good-soft); padding: 22px;
+      }
+      .done.show { display: block; }
+      .done h3 { font-family: "Spectral", Georgia, serif; margin: 0 0 8px; font-size: 1.3rem; }
+      .done dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0; font-size: 0.95rem; }
+      .done dt { font-weight: 700; }
+      .done dd { margin: 0; }
+      .done .sig-img { max-width: 320px; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; }
+
+      /* ---------- questions ---------- */
+      .questions { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 22px; }
+      .contact-panel { display: none; margin-top: 14px; }
+      .contact-panel.show { display: block; }
+      .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+      .contact-card {
+        border: 1px solid var(--line-strong); border-radius: 10px; padding: 16px;
+        text-decoration: none; color: var(--ink); background: var(--field); display: block;
+      }
+      .contact-card .k { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+      .contact-card .v { font-weight: 700; font-size: 1.08rem; margin-top: 3px; color: var(--accent-ink); }
+      .contact-card .d { font-size: 0.88rem; color: var(--ink-soft); margin-top: 2px; }
+
+      footer.doc-foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+      /* ================================================================
+         TEMPLATE RESTORE - Roof Logix FL master template
+         (same identity as the approved proposal and engagement letter:
+          purple #6b1fb5, deep #43097a, ink #2a0650, orange #f98d00,
+          Barlow + Barlow Condensed, official logo files)
+         ================================================================ */
+      :root {
+        --purple: #6b1fb5; --purple-deep: #43097a; --purple-ink: #2a0650; --purple-soft: #f1eaf9;
+        --orange: #f98d00; --orange-deep: #d97700;
+        --bg: #faf8fc;
+        --paper: #ffffff;
+        --ink: #1b1522;
+        --ink-soft: #37303f;
+        --ink-faint: #6f6780;
+        --line: #e3dcee;
+        --line-strong: #c9bce0;
+        --accent: #6b1fb5;
+        --accent-ink: #2a0650;
+        --accent-soft: #f1eaf9;
+        --good: #1d7a4f;
+        --good-soft: #e6f4ec;
+        --warn-soft: #fdf3e0;
+        --warn-ink: #8a5a00;
+        --field: #faf8fc;
+        --shadow: 0 10px 34px rgba(42, 6, 80, 0.10);
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --purple: #a678e8; --purple-deep: #1d0b38; --purple-ink: #e9defc; --purple-soft: #241543;
+          --bg: #130c1f;
+          --paper: #1d1430;
+          --ink: #f4effc;
+          --ink-soft: #ddd5ec;
+          --ink-faint: #a79cc0;
+          --line: #372a52;
+          --line-strong: #4c3a73;
+          --accent: #a678e8;
+          --accent-ink: #e9defc;
+          --accent-soft: #241543;
+          --good: #5cc98d;
+          --good-soft: #123324;
+          --warn-soft: #33270e;
+          --warn-ink: #f2b04e;
+          --field: #130c1f;
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        }
+      }
+      body { font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; }
+      .wrap { max-width: 1060px; padding: 28px 20px 56px; }
+      h1, h2, .done h3 { font-family: "Barlow", sans-serif; }
+      h2 { font-weight: 800; color: var(--ink); }
+      h2 .no {
+        font-family: "Barlow Condensed", sans-serif; color: var(--orange-deep);
+        letter-spacing: 0.14em; font-size: 0.92rem; vertical-align: 0.32em;
+      }
+      @media (prefers-color-scheme: dark) { h2 .no { color: var(--orange); } }
+      .doc-kicker { color: var(--accent-ink); }
+
+      /* ---------- brand header (template) ---------- */
+      .brand-header { background: var(--purple-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .brand-header { background: #241040; } }
+      .brand-header .bar-in {
+        display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+        padding-top: 18px; padding-bottom: 18px;
+      }
+      .brand-header img { width: 118px; height: auto; display: block; }
+      .brand-contact { margin-left: auto; display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 0.95rem; }
+      .brand-contact a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; }
+      .brand-contact a:hover { color: var(--orange); }
+      .brand-contact svg { width: 16px; height: 16px; flex: none; }
+      .brand-contact .lbl { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #cdb2f2; }
+      .langtoggle { border-color: rgba(255,255,255,0.45); background: transparent; flex: none; }
+      .langtoggle button { color: #e9defc; }
+      .langtoggle button[aria-pressed="true"] { background: var(--orange); color: #241300; }
+
+      /* ---------- hero (template purple band, photo right) ---------- */
+      .hero { background: var(--purple); color: #fff; position: relative; overflow: hidden; }
+      @media (prefers-color-scheme: dark) { .hero { background: #3a1170; } }
+      .hero .hero-in {
+        display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 34px;
+        padding-top: 42px; padding-bottom: 46px; align-items: center;
+      }
+      .hero-kicker {
+        display: inline-block; background: var(--orange); color: #241300; font-weight: 800;
+        font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
+        padding: 6px 12px; border-radius: 4px; margin-bottom: 16px;
+      }
+      .hero h1 { color: #fff; font-weight: 900; letter-spacing: -0.01em; margin: 0 0 6px; }
+      .hero .sub { font-size: 1.1rem; color: #eee4fd; max-width: 36em; margin: 12px 0 0; }
+      .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; margin-top: 24px; max-width: 580px; }
+      .hero-meta > div { border-top: 2px solid rgba(255,255,255,0.28); padding-top: 8px; }
+      .hero-meta .k { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d9c6f7; }
+      .hero-meta .v { font-weight: 700; font-size: 1rem; color: #fff; margin-top: 2px; }
+      .hero-photo { border-radius: 10px; overflow: hidden; border: 4px solid rgba(255,255,255,0.22); line-height: 0; margin: 0; }
+      .hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1/1; display: block; }
+      .hero-photo figcaption { line-height: 1.4; font-size: 0.78rem; color: #e7dbfb; background: rgba(0,0,0,0.28); padding: 8px 12px; }
+
+      /* ---------- letter paper (template .letter) ---------- */
+      .paper { border-top: 5px solid var(--purple); border-radius: 12px; }
+      .l-head {
+        display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;
+        border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 4px;
+      }
+      .l-head img { width: 104px; height: auto; display: block; }
+      .l-head .addr { margin-left: auto; text-align: right; font-size: 0.88rem; color: var(--ink-faint); }
+
+      /* ---------- components recolored to template ---------- */
+      tr.total td:last-child { color: var(--purple); }
+      @media (prefers-color-scheme: dark) { tr.total td:last-child { color: #cfa9f5; } }
+      .notice-box { border-color: var(--orange-deep); }
+      @media (prefers-color-scheme: dark) { .notice-box { border-color: var(--orange); } }
+      .sign-zone { border: 2px solid var(--purple); border-radius: 14px; border-style: solid; }
+      .ack button[aria-pressed="true"] { border-color: var(--purple); background: var(--purple-soft); }
+      .ack button[aria-pressed="true"] .box { background: var(--purple); border-color: var(--purple); }
+      .field input[type="text"]:focus { outline: 2px solid var(--purple); outline-offset: 1px; border-color: var(--purple); }
+      .sig-tabs button[aria-pressed="true"] { background: var(--purple); color: #fff; border-color: var(--purple); }
+      @media (prefers-color-scheme: dark) { .sig-tabs button[aria-pressed="true"] { color: #1d0b38; } }
+      .sig-x { font-family: "Barlow", sans-serif; }
+      .btn.primary { background: var(--purple); }
+      .btn.primary:hover { background: var(--purple-deep); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #1d0b38; } .btn.primary:hover { color: #fff; } }
+      .btn.primary:disabled { background: var(--purple); opacity: 0.45; color: #fff; }
+      .btn.ghost:hover { border-color: var(--purple); color: var(--purple); }
+      .contact-card .v { color: var(--purple); }
+      @media (prefers-color-scheme: dark) { .contact-card .v { color: #cfa9f5; } }
+      .sign-error { color: #b3261e; }
+      @media (prefers-color-scheme: dark) { .sign-error { color: #ff9d94; } }
+
+      /* ---------- footer (template) ---------- */
+      .site-foot { background: var(--purple-ink); color: #cfc2e8; margin-top: 8px; padding: 36px 0 30px; }
+      @media (prefers-color-scheme: dark) { .site-foot { background: #0d0616; } }
+      .site-foot .foot-in { padding-top: 0; padding-bottom: 0; }
+      .site-foot img { width: 96px; height: auto; display: block; margin-bottom: 16px; }
+      .site-foot .legal { font-size: 0.86rem; line-height: 1.6; max-width: 62em; margin: 0; color: #cfc2e8; }
+      .site-foot .contact-line { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid #372a52; font-weight: 700; color: #fff; font-size: 0.95rem; }
+      .site-foot .contact-line a { color: var(--orange); text-decoration: none; }
+
+      @media (max-width: 860px) {
+        .hero .hero-in { grid-template-columns: 1fr; }
+        .hero-photo img { aspect-ratio: 16/9; }
+        .brand-contact { margin-left: 0; }
+      }
+      @media (max-width: 520px) {
+        .hero-meta { grid-template-columns: 1fr; }
+        body { font-size: 16px; }
+      }
+      @media (max-width: 600px) {
+        .table-scroll { max-width: 100%; overflow-x: auto; }
+        table { font-size: 0.84rem; }
+        th, td { padding: 8px 5px; overflow-wrap: break-word; }
+        td.num, th.num { white-space: normal; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="brand-header">
+      <div class="wrap bar-in">
+        <img src="assets/a00-5bc71690.png" alt="Roof Logix Florida - Affordable Nano Shield Protection" />
+        <nav class="brand-contact" aria-label="Contact Roof Logix FL">
+          <a href="tel:+18776620111">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span><span class="lbl">Office</span>(877) 662-0111</span>
+          </a>
+          <a href="https://wa.me/13215884666" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.78 1.22-.46.04-1.03.24-3.46-.72-2.93-1.16-4.8-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.17.08.17.13.37.03.6-.1.22-.15.36-.3.56-.15.19-.31.43-.45.58-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.08.17-.19.72-.84.92-1.12.19-.27.39-.23.65-.14.27.1 1.7.8 1.99.95.29.14.48.21.55.34.07.12.07.71-.15 1.33z"/></svg>
+            <span><span class="lbl">WhatsApp</span>(321) 588-4666</span>
+          </a>
+          <a href="mailto:info@rooflogixfl.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span><span class="lbl">Email</span>info@rooflogixfl.com</span>
+          </a>
+          <a href="https://rooflogixfl.com" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span><span class="lbl">Web</span>rooflogixfl.com</span>
+          </a>
+        </nav>
+        <div class="langtoggle" role="group" aria-label="Language / Idioma">
+          <button type="button" id="btnEs" aria-pressed="false">Español</button>
+          <button type="button" id="btnEn" aria-pressed="true">English</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="wrap hero-in">
+        <div>
+          <span class="hero-kicker" data-i18n="kicker">GoNano Treatment Agreement · Contrato de tratamiento GoNano</span>
+          <h1 data-i18n="title">GoNano Treatment Agreement</h1>
+          <p class="sub" data-i18n="subtitle">Application of GoNano Revive + Fortify by La Zima LLC dba Nano-Coverage Roof &amp; Exterior, Florida License No. CCC1337741. Both the client and the contractor sign this agreement on this page.</p>
+          <div class="hero-meta">
+            <div><span class="k" data-i18n="m_client">Client</span><div class="v">Justin Goodchild</div></div>
+            <div><span class="k" data-i18n="m_property">Property</span><div class="v">3990 Silverstream Terrace, Sanford, FL 32771</div></div>
+            <div><span class="k" data-i18n="m_contractor">Contractor</span><div class="v">La Zima LLC dba Nano-Coverage Roof &amp; Exterior</div></div>
+            <div><span class="k" data-i18n="m_license">Florida License</span><div class="v">CCC1337741</div></div>
+            <div><span class="k" data-i18n="m_date">Date</span><div class="v" data-i18n="m_date_v">December 9, 2026</div></div>
+            <div><span class="k" data-i18n="m_email">Client email</span><div class="v">usmcgoodchild@gmail.com</div></div>
+            <div><span class="k" data-i18n="m_sched">Scheduled application</span><div class="v" data-i18n="m_sched_v">Saturday, December 12, 2026, in the morning, after the tune-up</div></div>
+            <div><span class="k" data-i18n="m_total">Agreement total</span><div class="v">$4,204.00</div></div>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/a01-faa3477d.jpg" alt="Front of the home of Justin Goodchild at 3990 Silverstream Terrace, Sanford, Florida, photographed during the inspection" />
+          <figcaption data-i18n="hero_caption">Your home in Sanford, photographed during the inspection.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <article class="paper">
+        <div class="l-head">
+          <img src="assets/a02-a84fec36.png" alt="Roof Logix Florida" />
+          <div class="addr">Roof Logix FL, LLC<br /><span data-i18n="lhead_role">Project coordinator</span></div>
+        </div>
+
+        <h2><span class="no">01</span><span data-i18n="s1_title">The parties</span></h2>
+        <p data-i18n="s1_body">This GoNano Treatment Agreement (the "Agreement") is entered into on December 9, 2026, between the Client and the Contractor identified below. The Contractor is the applicator of the GoNano treatment and the only party responsible for the application. Roof Logix FL, LLC acts solely as project coordinator for this project: it is not the applicator and it is not a party to this application contract.</p>
+        <div class="meta-grid">
+          <div class="meta-item"><div class="k" data-i18n="p_client">Client</div><div class="v">Justin Goodchild</div></div>
+          <div class="meta-item"><div class="k" data-i18n="p_prop">Property address</div><div class="v">3990 Silverstream Terrace, Sanford, FL 32771</div></div>
+          <div class="meta-item"><div class="k" data-i18n="p_email">Client email</div><div class="v">usmcgoodchild@gmail.com</div></div>
+          <div class="meta-item"><div class="k" data-i18n="p_phone">Client phone</div><div class="v">____________________</div></div>
+          <div class="meta-item"><div class="k" data-i18n="p_contractor">Contractor (applicator)</div><div class="v">La Zima LLC dba Nano-Coverage Roof &amp; Exterior</div></div>
+          <div class="meta-item"><div class="k" data-i18n="p_lic">Contractor license</div><div class="v" data-i18n="p_lic_v">Florida Certified Roofing Contractor, License No. CCC1337741</div></div>
+          <div class="meta-item"><div class="k" data-i18n="p_rep">Contractor representative</div><div class="v">Jay Ospina</div></div>
+          <div class="meta-item"><div class="k" data-i18n="p_coord">Project coordinator</div><div class="v">Roof Logix FL, LLC</div></div>
+        </div>
+
+        <h2><span class="no">02</span><span data-i18n="s2_title">Service, price and schedule</span></h2>
+        <p data-i18n="s2_body">The Contractor will apply the GoNano Revive + Fortify treatment to the asphalt shingle roof of the property, approximately 3,114 sq ft. The application is scheduled for Saturday, December 12, 2026, in the morning, after the roof tune-up scheduled for the same visit.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_item">Item</th>
+                <th data-i18n="th_detail">Detail</th>
+                <th class="num" data-i18n="th_price">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GoNano Revive + Fortify</strong></td>
+                <td data-i18n="svc_detail">Application on approx. 3,114 sq ft of asphalt shingles · Regular price $8,408 · Year-end closeout offer, 50% off</td>
+                <td class="num"><s class="was">$8,408.00</s><br />$4,204.00</td>
+              </tr>
+              <tr class="total">
+                <td colspan="2" data-i18n="total_row">Total due to the Contractor</td>
+                <td class="num">$4,204.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="s2_pay">The total of $4,204.00 is payable to the Contractor upon completion of the application. A late payment charge of 1.5% per month applies to any past-due balance.</p>
+
+        <div class="notice-box">
+          <span class="nb-title" data-i18n="nb489_title">Important notice · Section 489.147, Florida Statutes</span>
+          <p data-i18n="nb489_body">Before signing this Agreement, the Client is advised to verify the Contractor's insurance coverage and license status. You may confirm the Contractor's license and obtain information about a contractor by contacting the Florida Department of Business and Professional Regulation. Do not sign this Agreement if any blank spaces remain to be filled in.</p>
+        </div>
+
+        <h2><span class="no">03</span><span data-i18n="s3_title">Scope of work and exclusions</span></h2>
+        <p data-i18n="s3_body">The Contractor will perform the application strictly in accordance with the manufacturer's specifications, including:</p>
+        <ul class="terms">
+          <li data-i18n="s3_1">Surface preparation of the roof areas to be treated, as required by the manufacturer.</li>
+          <li data-i18n="s3_2">Application of GoNano Revive + Fortify to the asphalt shingle roof surface, approx. 3,114 sq ft.</li>
+          <li data-i18n="s3_3">Post-application inspection of the treated areas.</li>
+        </ul>
+        <p data-i18n="s3_excl_h">This Agreement does not include, and the Contractor is not responsible for:</p>
+        <ul class="terms">
+          <li data-i18n="s3_e1">Repairs of any kind, or replacement of roofing materials.</li>
+          <li data-i18n="s3_e2">Waterproofing work beyond the applied treatment itself.</li>
+          <li data-i18n="s3_e3">Structural correction or repair.</li>
+          <li data-i18n="s3_e4">Pre-existing conditions of the roof or the property, which are not the Contractor's responsibility.</li>
+        </ul>
+
+        <h2><span class="no">04</span><span data-i18n="s4_title">What the treatment is, and what it is not</span></h2>
+        <p data-i18n="s4_body">The GoNano treatment is a surface preservation treatment: it protects the surface of the existing shingles. The treatment is not a repair, it is not a replacement of any roofing material, and it is not a guarantee against future leaks. The Contractor does not warrant that the roof will not leak, and no leak warranty of any kind is given under this Agreement. Any leak, damage or deterioration arising from pre-existing conditions, wear, storm events or causes unrelated to the application itself is not covered by this Agreement.</p>
+
+        <h2><span class="no">05</span><span data-i18n="s5_title">Contractor workmanship warranty</span></h2>
+        <p data-i18n="s5_body">The Contractor warrants its workmanship for one (1) year from completion of the application. This warranty covers defects in the application itself. If a defect in the application is found during that year, the Contractor's sole obligation is to re-apply or correct the defective area at no cost to the Client. This workmanship warranty does not cover the product itself, which is warranted separately by GoNano as described in section 06.</p>
+
+        <h2><span class="no">06</span><span data-i18n="s6_title">GoNano manufacturer warranty</span></h2>
+        <p data-i18n="s6_body">The GoNano product warranty is separate from this Agreement and is provided by GoNano under its US Warranty Terms. The warranty documents were delivered with the proposal and can be downloaded below. Product claims are made directly to GoNano at warranty@gonano.com. The Contractor does not administer the GoNano product warranty. As the certified installer, the Contractor will submit the RH Score evaluation and the warranty registration in the homeowner's name within thirty (30) days of the application.</p>
+        <div class="dl-row">
+          <a class="btn ghost" href="assets/a03-1c330a30.bin" download><span data-i18n="dl_terms">Download: GoNano Warranty Terms (US)</span></a>
+          <a class="btn ghost" href="assets/a04-eef88030.bin" download><span data-i18n="dl_quick">Download: Shingle Warranty Quick Reference (US)</span></a>
+        </div>
+
+        <h2><span class="no">07</span><span data-i18n="s7_title">Notice of Cancellation</span></h2>
+        <div class="legal-box">
+          <p data-i18n="s7_1">NOTICE OF CANCELLATION: You, the Client, may cancel this transaction, without any penalty or obligation, within three (3) business days from the date of this transaction (December 9, 2026). If you cancel, any property traded in, any payments made by you under this Agreement, and any negotiable instrument executed by you will be returned within twenty (20) business days following receipt by the Contractor of your cancellation notice, and any security interest arising out of the transaction will be cancelled.</p>
+          <p data-i18n="s7_2">To cancel this transaction, mail or deliver a signed and dated copy of this cancellation notice, or any other written notice, to La Zima LLC dba Nano-Coverage Roof &amp; Exterior, with a copy to Roof Logix FL, LLC at joe@rooflogixfl.com, not later than midnight of the third business day after the date of this transaction.</p>
+          <p data-i18n="s7_3">If you cancel, you must make available to the Contractor, in substantially as good condition as when received, any goods delivered to you under this Agreement; or you may, if you wish, comply with the instructions of the Contractor regarding the return shipment of the goods at the Contractor's expense and risk. If you fail to make the goods available, or if you agree to return the goods and fail to do so, then you remain liable for performance of all obligations under this Agreement.</p>
+        </div>
+
+        <h2><span class="no">08</span><span data-i18n="s8_title">Florida construction lien law</span></h2>
+        <div class="legal-box">
+          <p data-i18n="s8_1">NOTICE TO OWNER: According to Florida's Construction Lien Law (Chapter 713, Florida Statutes), those who work on your property or provide materials and are not paid in full have a right to enforce their claim for payment against your property. This claim is known as a construction lien.</p>
+          <p data-i18n="s8_2">If your contractor or a subcontractor fails to pay subcontractors, suppliers or laborers who provide services or materials for the work, or neglects to make other legally required payments, the people who are owed money may look to your property for payment, even if you have paid your contractor in full.</p>
+          <p data-i18n="s8_3">If you fail to pay your contractor, your contractor may also have a lien on your property. This means if a lien is filed, your property could be sold against your will to pay for labor, materials or other services that your contractor or a subcontractor may have failed to pay.</p>
+          <p data-i18n="s8_4">To protect yourself, you should stipulate in this contract that before any payment is made, your contractor is required to provide you with a written release of lien from any person or company that has provided services or materials for the work, request lien releases as payments are made, and record a Notice of Commencement as required by Chapter 713, Florida Statutes.</p>
+        </div>
+
+        <h2><span class="no">09</span><span data-i18n="s9_title">Change orders, claims and acceptance</span></h2>
+        <ul class="terms">
+          <li data-i18n="s9_1">Change orders: any change to the scope, materials or price of this Agreement must be approved in writing. A written approval may be given by electronic signature, text message or email, and is binding once given.</li>
+          <li data-i18n="s9_2">No setoff: the Client may not withhold or offset any amount that is not in dispute under this Agreement against amounts owed.</li>
+          <li data-i18n="s9_3">Contractor cancellation: if the Contractor determines that the work cannot be completed, the Contractor may cancel this Agreement and will refund all amounts paid by the Client within fifteen (15) business days of the cancellation.</li>
+          <li data-i18n="s9_4">Defect claims: if the Client claims a defect in the work, the claim must be made within one (1) month after completion of the work. The Contractor will inspect the claimed defect and, if the defect is in the application, correct it at no cost.</li>
+          <li data-i18n="s9_5">Acceptance of the work: the Client will notify the Contractor in writing of any deficiency in the completed work within seventy-two (72) hours after completion. If no written notice of deficiency is given within that period, the work is deemed accepted.</li>
+        </ul>
+
+        <h2><span class="no">10</span><span data-i18n="s10_title">Client representations and photo authorization</span></h2>
+        <ul class="terms">
+          <li data-i18n="s10_1">Ownership: the Client represents that he is the owner of the property, or is duly authorized by the owner to enter into this Agreement and to authorize the application.</li>
+          <li data-i18n="s10_2">Photography and documentation: the Client authorizes the Contractor and the project coordinator to photograph and document the property and the work before, during and after the application, for project records. The Client may exclude the use of those images for marketing purposes by giving written notice before the service is performed.</li>
+          <li data-i18n="s10_3">No insurability warranty: neither the Contractor nor the project coordinator warrants that the treatment will make the roof insurable, or that any insurer will accept, renew or price any policy based on the treatment.</li>
+        </ul>
+
+        <h2><span class="no">11</span><span data-i18n="s11_title">General terms</span></h2>
+        <ul class="terms">
+          <li data-i18n="s11_1">Force majeure: neither party is liable for delays or failure to perform caused by events beyond its reasonable control, including severe weather, natural events, government action or supply interruptions.</li>
+          <li data-i18n="s11_2">Indemnification: each party agrees to indemnify and hold the other harmless from claims, damages and expenses arising from its own acts, omissions or breach of this Agreement.</li>
+          <li data-i18n="s11_3">Limitation of liability: the Contractor's total liability under this Agreement is limited to the total contract price of $4,204.00. In no event will either party be liable for indirect, incidental or consequential damages.</li>
+          <li data-i18n="s11_4">Dispute resolution: any dispute under this Agreement will first be submitted to mediation in Florida, in the county where the property is located. If mediation does not resolve the dispute, it will be resolved by binding arbitration administered by the American Arbitration Association (AAA) under its Construction Industry Arbitration Rules. The prevailing party in any mediation, arbitration or related proceeding will be entitled to recover its reasonable attorneys' fees and costs.</li>
+          <li data-i18n="s11_5">No assignment: neither party may assign this Agreement, in whole or in part, without the prior written consent of the other party.</li>
+          <li data-i18n="s11_6">Governing law: this Agreement is governed by the laws of the State of Florida.</li>
+          <li data-i18n="s11_7">Electronic signatures: the parties agree that electronic signatures on this page, including drawn and typed signatures, are valid and binding, and that this Agreement may be signed in counterparts.</li>
+        </ul>
+
+        <h2><span class="no">12</span><span data-i18n="s12_title">Client signature</span></h2>
+        <p data-i18n="s12_body">Client: tap the three confirmations, sign in the box (or type your name), and press the sign button.</p>
+        <div class="sign-zone" id="clientZone">
+          <div class="ack" role="group" aria-label="Client confirmations">
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="c_ack1">I have read and agree to all the terms of this Agreement, including the scope of work, the exclusions, and the warranties described in sections 05 and 06.</span></button>
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="c_ack2">I understand that the GoNano product warranty is provided by GoNano under its own US Warranty Terms, that the Contractor does not administer it, and that product claims go directly to GoNano at warranty@gonano.com.</span></button>
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="c_ack3">I understand that I may cancel this transaction, without penalty, within three (3) business days, as described in the Notice of Cancellation in section 07.</span></button>
+          </div>
+
+          <div class="field">
+            <label for="cName" data-i18n="f_name">Full name</label>
+            <input type="text" id="cName" value="Justin Goodchild" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label data-i18n="f_sig">Signature</label>
+            <div class="sig-tabs" role="group" aria-label="Signature mode">
+              <button type="button" id="cModeDraw" aria-pressed="true" data-i18n="mode_draw">Draw signature</button>
+              <button type="button" id="cModeType" aria-pressed="false" data-i18n="mode_type">Type signature</button>
+            </div>
+            <div class="sig-pad-box" id="cDrawBox">
+              <canvas class="sigpad" id="cPad" width="760" height="340"></canvas>
+              <span class="sig-x">✕</span>
+              <div class="sig-line"></div>
+            </div>
+            <div class="sig-pad-box" id="cTypeBox" style="display:none;">
+              <div class="typed-sig" id="cTypedSig">Justin Goodchild</div>
+            </div>
+            <div class="sig-actions">
+              <button type="button" class="btn ghost small" id="cClear" data-i18n="clear">Clear signature</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn primary" id="cSignBtn" disabled data-i18n="c_sign_btn">Sign as Client</button>
+          <div class="sign-error" id="cError"></div>
+
+          <div class="done" id="cDone" role="status">
+            <h3 data-i18n="done_h">✔ Signature completed</h3>
+            <p data-i18n="c_done_body">The Client signature is recorded on this page. Download the signed summary and keep it for your records.</p>
+            <dl>
+              <dt data-i18n="d_name">Signed by</dt><dd id="cDName">-</dd>
+              <dt data-i18n="d_role">Role</dt><dd data-i18n="d_role_client">Client</dd>
+              <dt data-i18n="d_prop">Property</dt><dd>3990 Silverstream Terrace, Sanford, FL 32771</dd>
+              <dt data-i18n="d_when">Date and time</dt><dd id="cDWhen">-</dd>
+            </dl>
+            <div id="cDSigWrap"></div>
+            <div class="sig-actions">
+              <button type="button" class="btn primary small" id="cDownload" data-i18n="download">Download signed summary</button>
+            </div>
+          </div>
+        </div>
+
+        <h2><span class="no">13</span><span data-i18n="s13_title">Contractor signature</span></h2>
+        <p data-i18n="s13_body">Contractor: La Zima LLC dba Nano-Coverage Roof &amp; Exterior, License No. CCC1337741. Tap the two confirmations, sign in the box (or type your name), and press the sign button.</p>
+        <div class="sign-zone" id="contractorZone">
+          <div class="ack" role="group" aria-label="Contractor confirmations">
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="k_ack1">I am authorized to sign this Agreement on behalf of La Zima LLC dba Nano-Coverage Roof &amp; Exterior, Florida Certified Roofing Contractor, License No. CCC1337741.</span></button>
+            <button type="button" class="ack-btn" aria-pressed="false"><span class="box"></span><span data-i18n="k_ack2">I agree to perform the application strictly according to the manufacturer's specifications, and to submit the RH Score evaluation and the GoNano warranty registration in the homeowner's name within thirty (30) days of the application.</span></button>
+          </div>
+
+          <div class="field">
+            <label for="kName" data-i18n="f_name">Full name</label>
+            <input type="text" id="kName" value="Jay Ospina" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="kTitle" data-i18n="f_title">Title</label>
+            <input type="text" id="kTitle" value="Representative, La Zima LLC dba Nano-Coverage Roof & Exterior" />
+          </div>
+
+          <div class="field">
+            <label data-i18n="f_sig">Signature</label>
+            <div class="sig-tabs" role="group" aria-label="Signature mode">
+              <button type="button" id="kModeDraw" aria-pressed="true" data-i18n="mode_draw">Draw signature</button>
+              <button type="button" id="kModeType" aria-pressed="false" data-i18n="mode_type">Type signature</button>
+            </div>
+            <div class="sig-pad-box" id="kDrawBox">
+              <canvas class="sigpad" id="kPad" width="760" height="340"></canvas>
+              <span class="sig-x">✕</span>
+              <div class="sig-line"></div>
+            </div>
+            <div class="sig-pad-box" id="kTypeBox" style="display:none;">
+              <div class="typed-sig" id="kTypedSig">Jay Ospina</div>
+            </div>
+            <div class="sig-actions">
+              <button type="button" class="btn ghost small" id="kClear" data-i18n="clear">Clear signature</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn primary" id="kSignBtn" disabled data-i18n="k_sign_btn">Sign as Contractor</button>
+          <div class="sign-error" id="kError"></div>
+
+          <div class="done" id="kDone" role="status">
+            <h3 data-i18n="done_h">✔ Signature completed</h3>
+            <p data-i18n="k_done_body">The Contractor signature is recorded on this page. Download the signed summary and keep it for your records.</p>
+            <dl>
+              <dt data-i18n="d_name">Signed by</dt><dd id="kDName">-</dd>
+              <dt data-i18n="d_role">Role</dt><dd data-i18n="d_role_contractor">Contractor · La Zima LLC dba Nano-Coverage Roof &amp; Exterior · Lic. CCC1337741</dd>
+              <dt data-i18n="d_prop">Property</dt><dd>3990 Silverstream Terrace, Sanford, FL 32771</dd>
+              <dt data-i18n="d_when">Date and time</dt><dd id="kDWhen">-</dd>
+            </dl>
+            <div id="kDSigWrap"></div>
+            <div class="sig-actions">
+              <button type="button" class="btn primary small" id="kDownload" data-i18n="download">Download signed summary</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="questions">
+          <h2 style="margin-top:0;"><span class="no">?</span><span data-i18n="q_title">Questions before signing?</span></h2>
+          <p data-i18n="q_body">If you'd rather talk first, we're one call or message away, no obligation. Roof Logix FL coordinates this project.</p>
+          <button type="button" class="btn ghost" id="qBtn" data-i18n="q_btn">I have a question first</button>
+          <div class="contact-panel" id="contactPanel">
+            <div class="contact-grid">
+              <a class="contact-card" href="tel:+18776620111">
+                <div class="k" data-i18n="c_call_k">Call the office</div>
+                <div class="v">(877) 662-0111</div>
+                <div class="d" data-i18n="c_call_d">Roof Logix FL, office</div>
+              </a>
+              <a class="contact-card" href="https://wa.me/13215884666" target="_blank" rel="noopener">
+                <div class="k">WhatsApp</div>
+                <div class="v">(321) 588-4666</div>
+                <div class="d" data-i18n="c_wa_d">Message us on WhatsApp</div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </div>
+
+    <footer class="site-foot">
+      <div class="wrap foot-in">
+        <img src="assets/a05-5bc71690.png" alt="Roof Logix Florida" />
+        <p class="legal" data-i18n="foot">GoNano Treatment Agreement dated December 9, 2026, between Justin Goodchild (3990 Silverstream Terrace, Sanford, FL 32771) and La Zima LLC dba Nano-Coverage Roof &amp; Exterior, Florida Certified Roofing Contractor, License No. CCC1337741. Total: $4,204.00, payable to the Contractor upon completion of the application scheduled for Saturday, December 12, 2026. Roof Logix FL, LLC acts solely as project coordinator and is not the applicator. The GoNano product warranty is provided by GoNano under its US Warranty Terms; product claims go directly to GoNano at warranty@gonano.com.</p>
+        <p class="contact-line">Roof Logix FL, LLC · Office <a href="tel:+18776620111">(877) 662-0111</a> · WhatsApp <a href="https://wa.me/13215884666" target="_blank" rel="noopener">(321) 588-4666</a> · <a href="mailto:info@rooflogixfl.com">info@rooflogixfl.com</a> · <a href="https://rooflogixfl.com" target="_blank" rel="noopener">rooflogixfl.com</a></p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ================= i18n ================= */
+        var I18N = {
+          es: {
+            kicker: "Contrato de tratamiento GoNano · GoNano Treatment Agreement",
+            title: "Contrato de tratamiento GoNano",
+            subtitle: "Aplicación de GoNano Revive + Fortify por La Zima LLC dba Nano-Coverage Roof & Exterior, Licencia de Florida N.º CCC1337741. Tanto el cliente como el contratista firman este contrato en esta página.",
+            m_client: "Cliente", m_property: "Propiedad", m_contractor: "Contratista", m_license: "Licencia de Florida",
+            m_date: "Fecha", m_date_v: "9 de diciembre de 2026", m_email: "Correo del cliente",
+            m_sched: "Aplicación programada", m_sched_v: "Sábado 12 de diciembre de 2026, en la mañana, después del tune-up",
+            m_total: "Total del contrato",
+            hero_caption: "Su casa en Sanford, fotografiada durante la inspección.",
+            lhead_role: "Coordinador del proyecto",
+            s1_title: "Las partes",
+            s1_body: "Este Contrato de Tratamiento GoNano (el \"Contrato\") se celebra el 9 de diciembre de 2026, entre el Cliente y el Contratista identificados abajo. El Contratista es el aplicador del tratamiento GoNano y la única parte responsable de la aplicación. Roof Logix FL, LLC actúa únicamente como coordinador del proyecto: no es el aplicador ni es parte de este contrato de aplicación.",
+            p_client: "Cliente", p_prop: "Dirección de la propiedad", p_email: "Correo del cliente", p_phone: "Teléfono del cliente",
+            p_contractor: "Contratista (aplicador)", p_lic: "Licencia del contratista",
+            p_lic_v: "Contratista de techos certificado de Florida, Licencia N.º CCC1337741",
+            p_rep: "Representante del contratista", p_coord: "Coordinador del proyecto",
+            s2_title: "Servicio, precio y programación",
+            s2_body: "El Contratista aplicará el tratamiento GoNano Revive + Fortify al techo de tejas asfálticas de la propiedad, aproximadamente 3,114 sq ft. La aplicación está programada para el sábado 12 de diciembre de 2026, en la mañana, después del tune-up del techo programado para la misma visita.",
+            th_item: "Concepto", th_detail: "Detalle", th_price: "Precio",
+            svc_detail: "Aplicación sobre aprox. 3,114 sq ft de tejas asfálticas · Precio regular $8,408 · Oferta de cierre de año, 50% de descuento",
+            total_row: "Total a pagar al Contratista",
+            s2_pay: "El total de $4,204.00 se paga al Contratista al completarse la aplicación. A todo balance vencido se le aplica un cargo por pago tardío de 1.5% mensual.",
+            nb489_title: "Aviso importante · Sección 489.147, Estatutos de Florida",
+            nb489_body: "Antes de firmar este Contrato, se aconseja al Cliente verificar la cobertura de seguro y el estado de la licencia del Contratista. Puede confirmar la licencia del Contratista y obtener información sobre un contratista comunicándose con el Florida Department of Business and Professional Regulation. No firme este Contrato si queda algún espacio en blanco por completar.",
+            s3_title: "Alcance del trabajo y exclusiones",
+            s3_body: "El Contratista realizará la aplicación estrictamente según las especificaciones del fabricante, incluyendo:",
+            s3_1: "Preparación de la superficie de las áreas del techo a tratar, según lo requiera el fabricante.",
+            s3_2: "Aplicación de GoNano Revive + Fortify a la superficie del techo de tejas asfálticas, aprox. 3,114 sq ft.",
+            s3_3: "Inspección post-aplicación de las áreas tratadas.",
+            s3_excl_h: "Este Contrato no incluye, y el Contratista no es responsable de:",
+            s3_e1: "Reparaciones de ningún tipo, ni reemplazo de materiales de techo.",
+            s3_e2: "Trabajos de impermeabilización (waterproofing) más allá del tratamiento aplicado en sí.",
+            s3_e3: "Corrección o reparación estructural.",
+            s3_e4: "Condiciones preexistentes del techo o de la propiedad, que no son responsabilidad del Contratista.",
+            s4_title: "Qué es el tratamiento, y qué no es",
+            s4_body: "El tratamiento GoNano es un tratamiento de preservación de superficie: protege la superficie de las tejas existentes. El tratamiento no es una reparación, no es un reemplazo de ningún material de techo y no es una garantía contra filtraciones futuras. El Contratista no garantiza que el techo no tendrá filtraciones, y bajo este Contrato no se otorga garantía alguna contra filtraciones (leaks). Ninguna filtración, daño o deterioro que surja de condiciones preexistentes, desgaste, eventos de tormenta o causas ajenas a la aplicación en sí está cubierto por este Contrato.",
+            s5_title: "Garantía de mano de obra del Contratista",
+            s5_body: "El Contratista garantiza su mano de obra por un (1) año desde la terminación de la aplicación. Esta garantía cubre defectos de la aplicación en sí. Si durante ese año se encuentra un defecto de aplicación, la única obligación del Contratista es re-aplicar o corregir el área defectuosa sin costo para el Cliente. Esta garantía de mano de obra no cubre el producto en sí, que GoNano garantiza por separado según se describe en la sección 06.",
+            s6_title: "Garantía del fabricante GoNano",
+            s6_body: "La garantía del producto GoNano es separada de este Contrato y la provee GoNano bajo sus US Warranty Terms. Los documentos de garantía se entregaron con la propuesta y pueden descargarse abajo. Los reclamos de producto se hacen directamente a GoNano en warranty@gonano.com. El Contratista no administra la garantía del producto GoNano. Como instalador certificado, el Contratista someterá la evaluación RH Score y el registro de la garantía a nombre del dueño de la casa dentro de los treinta (30) días siguientes a la aplicación.",
+            dl_terms: "Descargar: GoNano Warranty Terms (US)",
+            dl_quick: "Descargar: Shingle Warranty Quick Reference (US)",
+            s7_title: "Aviso de cancelación (Notice of Cancellation)",
+            s7_1: "AVISO DE CANCELACIÓN: Usted, el Cliente, puede cancelar esta transacción, sin penalidad ni obligación alguna, dentro de los tres (3) días laborables siguientes a la fecha de esta transacción (9 de diciembre de 2026). Si cancela, todo bien entregado en parte de pago, todo pago hecho por usted bajo este Contrato y todo instrumento negociable ejecutado por usted le serán devueltos dentro de los veinte (20) días laborables siguientes a la recepción por el Contratista de su aviso de cancelación, y todo interés de garantía (security interest) que surja de la transacción quedará cancelado.",
+            s7_2: "Para cancelar esta transacción, envíe por correo o entregue una copia firmada y fechada de este aviso de cancelación, o cualquier otro aviso por escrito, a La Zima LLC dba Nano-Coverage Roof & Exterior, con copia a Roof Logix FL, LLC en joe@rooflogixfl.com, no más tarde de la medianoche del tercer día laborable siguiente a la fecha de esta transacción.",
+            s7_3: "Si cancela, debe poner a disposición del Contratista, en condiciones sustancialmente tan buenas como cuando los recibió, todos los bienes que se le hayan entregado bajo este Contrato; o puede, si lo desea, cumplir las instrucciones del Contratista sobre la devolución de los bienes por cuenta y riesgo del Contratista. Si no pone los bienes a disposición, o si acepta devolverlos y no lo hace, usted sigue siendo responsable del cumplimiento de todas las obligaciones bajo este Contrato.",
+            s8_title: "Ley de gravámenes de construcción de Florida",
+            s8_1: "AVISO AL PROPIETARIO (NOTICE TO OWNER): Según la Ley de Gravámenes de Construcción de Florida (Capítulo 713, Estatutos de Florida), quienes trabajan en su propiedad o suministran materiales y no reciben el pago completo tienen derecho a hacer valer su reclamación de pago contra su propiedad. Esta reclamación se conoce como gravamen de construcción (construction lien).",
+            s8_2: "Si su contratista o un subcontratista no paga a los subcontratistas, suplidores o trabajadores que proveen servicios o materiales para el trabajo, o deja de hacer otros pagos requeridos por ley, las personas a quienes se les debe dinero pueden reclamar el pago contra su propiedad, aunque usted haya pagado a su contratista en su totalidad.",
+            s8_3: "Si usted no paga a su contratista, su contratista también puede tener un gravamen sobre su propiedad. Esto significa que, si se presenta un gravamen, su propiedad podría venderse contra su voluntad para pagar la mano de obra, los materiales u otros servicios que su contratista o un subcontratista haya dejado de pagar.",
+            s8_4: "Para protegerse, debe estipular en este contrato que, antes de hacerse cualquier pago, su contratista está obligado a entregarle una liberación escrita de gravamen (release of lien) de toda persona o compañía que haya provisto servicios o materiales para el trabajo, solicitar liberaciones de gravamen a medida que se hacen los pagos, y registrar un Aviso de Comienzo (Notice of Commencement) según lo requiere el Capítulo 713, Estatutos de Florida.",
+            s9_title: "Órdenes de cambio, reclamos y aceptación",
+            s9_1: "Órdenes de cambio: todo cambio al alcance, los materiales o el precio de este Contrato debe aprobarse por escrito. Una aprobación escrita puede darse por firma electrónica, mensaje de texto o correo electrónico, y es vinculante una vez dada.",
+            s9_2: "Sin compensación (no setoff): el Cliente no puede retener ni compensar contra las cantidades adeudadas ninguna cantidad que no esté en disputa bajo este Contrato.",
+            s9_3: "Cancelación por el Contratista: si el Contratista determina que el trabajo no puede completarse, el Contratista puede cancelar este Contrato y reembolsará todas las cantidades pagadas por el Cliente dentro de los quince (15) días laborables siguientes a la cancelación.",
+            s9_4: "Reclamos de defectos: si el Cliente reclama un defecto en el trabajo, el reclamo debe hacerse dentro de un (1) mes después de completado el trabajo. El Contratista inspeccionará el defecto reclamado y, si el defecto está en la aplicación, lo corregirá sin costo.",
+            s9_5: "Aceptación del trabajo: el Cliente notificará al Contratista por escrito cualquier deficiencia en el trabajo completado dentro de las setenta y dos (72) horas siguientes a su terminación. Si no se da aviso escrito de deficiencia dentro de ese período, el trabajo se entiende aceptado.",
+            s10_title: "Representaciones del cliente y autorización de fotografía",
+            s10_1: "Titularidad: el Cliente representa que es el dueño de la propiedad, o que está debidamente autorizado por el dueño para celebrar este Contrato y autorizar la aplicación.",
+            s10_2: "Fotografía y documentación: el Cliente autoriza al Contratista y al coordinador del proyecto a fotografiar y documentar la propiedad y el trabajo antes, durante y después de la aplicación, para los registros del proyecto. El Cliente puede excluir el uso de esas imágenes para fines de mercadeo dando aviso por escrito antes de que se realice el servicio.",
+            s10_3: "Sin garantía de asegurabilidad: ni el Contratista ni el coordinador del proyecto garantizan que el tratamiento hará el techo asegurable, ni que alguna aseguradora aceptará, renovará o fijará el precio de alguna póliza basándose en el tratamiento.",
+            s11_title: "Términos generales",
+            s11_1: "Fuerza mayor: ninguna parte es responsable por retrasos o incumplimiento causados por eventos fuera de su control razonable, incluyendo clima severo, eventos naturales, acción gubernamental o interrupciones de suministro.",
+            s11_2: "Indemnización: cada parte acuerda indemnizar y eximir a la otra de reclamos, daños y gastos que surjan de sus propios actos, omisiones o incumplimiento de este Contrato.",
+            s11_3: "Límite de responsabilidad: la responsabilidad total del Contratista bajo este Contrato se limita al precio total del contrato de $4,204.00. En ningún caso será alguna de las partes responsable por daños indirectos, incidentales o consecuentes.",
+            s11_4: "Resolución de disputas: toda disputa bajo este Contrato se someterá primero a mediación en Florida, en el condado donde se ubica la propiedad. Si la mediación no resuelve la disputa, esta se resolverá mediante arbitraje vinculante administrado por la American Arbitration Association (AAA) bajo sus Construction Industry Arbitration Rules. La parte prevaleciente en cualquier mediación, arbitraje o procedimiento relacionado tendrá derecho a recuperar sus honorarios razonables de abogado y costos.",
+            s11_5: "Sin cesión: ninguna parte puede ceder este Contrato, en todo o en parte, sin el consentimiento previo por escrito de la otra parte.",
+            s11_6: "Ley aplicable: este Contrato se rige por las leyes del Estado de Florida.",
+            s11_7: "Firmas electrónicas: las partes acuerdan que las firmas electrónicas en esta página, incluyendo firmas dibujadas y escritas, son válidas y vinculantes, y que este Contrato puede firmarse en contrapartes.",
+            s12_title: "Firma del cliente",
+            s12_body: "Cliente: marque las tres confirmaciones, firme en el recuadro (o escriba su nombre) y presione el botón de firmar.",
+            c_ack1: "He leído y acepto todos los términos de este Contrato, incluyendo el alcance del trabajo, las exclusiones y las garantías descritas en las secciones 05 y 06.",
+            c_ack2: "Entiendo que la garantía del producto GoNano la provee GoNano bajo sus propios US Warranty Terms, que el Contratista no la administra, y que los reclamos de producto van directamente a GoNano en warranty@gonano.com.",
+            c_ack3: "Entiendo que puedo cancelar esta transacción, sin penalidad, dentro de los tres (3) días laborables, según se describe en el Aviso de Cancelación de la sección 07.",
+            f_name: "Nombre completo", f_sig: "Firma", f_title: "Título",
+            mode_draw: "Dibujar firma", mode_type: "Escribir firma", clear: "Borrar firma",
+            c_sign_btn: "Firmar como Cliente",
+            done_h: "✔ Firma completada",
+            c_done_body: "La firma del Cliente quedó registrada en esta página. Descargue el resumen firmado y consérvelo para sus récords.",
+            d_name: "Firmado por", d_role: "Rol", d_role_client: "Cliente", d_prop: "Propiedad", d_when: "Fecha y hora",
+            download: "Descargar resumen firmado",
+            s13_title: "Firma del contratista",
+            s13_body: "Contratista: La Zima LLC dba Nano-Coverage Roof & Exterior, Licencia N.º CCC1337741. Marque las dos confirmaciones, firme en el recuadro (o escriba su nombre) y presione el botón de firmar.",
+            k_ack1: "Estoy autorizado para firmar este Contrato a nombre de La Zima LLC dba Nano-Coverage Roof & Exterior, Contratista de Techos Certificado de Florida, Licencia N.º CCC1337741.",
+            k_ack2: "Acepto realizar la aplicación estrictamente según las especificaciones del fabricante, y someter la evaluación RH Score y el registro de la garantía GoNano a nombre del dueño de la casa dentro de los treinta (30) días siguientes a la aplicación.",
+            k_sign_btn: "Firmar como Contratista",
+            k_done_body: "La firma del Contratista quedó registrada en esta página. Descargue el resumen firmado y consérvelo para sus récords.",
+            d_role_contractor: "Contratista · La Zima LLC dba Nano-Coverage Roof & Exterior · Lic. CCC1337741",
+            q_title: "¿Preguntas antes de firmar?",
+            q_body: "Si prefiere hablar primero, estamos a una llamada o un mensaje de distancia, sin compromiso. Roof Logix FL coordina este proyecto.",
+            q_btn: "Tengo una pregunta primero",
+            c_call_k: "Llamar a la oficina", c_call_d: "Roof Logix FL, oficina",
+            c_wa_d: "Escríbanos por WhatsApp",
+            foot: "Contrato de Tratamiento GoNano fechado el 9 de diciembre de 2026, entre Justin Goodchild (3990 Silverstream Terrace, Sanford, FL 32771) y La Zima LLC dba Nano-Coverage Roof & Exterior, Contratista de Techos Certificado de Florida, Licencia N.º CCC1337741. Total: $4,204.00, pagadero al Contratista al completarse la aplicación programada para el sábado 12 de diciembre de 2026. Roof Logix FL, LLC actúa únicamente como coordinador del proyecto y no es el aplicador. La garantía del producto GoNano la provee GoNano bajo sus US Warranty Terms; los reclamos de producto van directamente a GoNano en warranty@gonano.com.",
+            err_client: "Para firmar: marque las tres confirmaciones y complete su firma.",
+            err_contractor: "Para firmar: marque las dos confirmaciones y complete su firma.",
+            sum_title: "CONTRATO DE TRATAMIENTO GONANO - RESUMEN FIRMADO",
+            sum_signed_by: "Firmado por: ", sum_role: "Rol: ", sum_title_f: "Título: ",
+            sum_when: "Fecha y hora: ", sum_prop: "Propiedad: ",
+            sum_role_client: "Cliente", sum_role_contractor: "Contratista - La Zima LLC dba Nano-Coverage Roof & Exterior, Lic. CCC1337741",
+            sum_note: "Este resumen registra una de las dos firmas del Contrato. El Contrato completo, con ambas áreas de firma, está en esta misma página."
+          },
+          en: {
+            kicker: "GoNano Treatment Agreement · Contrato de tratamiento GoNano",
+            title: "GoNano Treatment Agreement",
+            subtitle: "Application of GoNano Revive + Fortify by La Zima LLC dba Nano-Coverage Roof & Exterior, Florida License No. CCC1337741. Both the client and the contractor sign this agreement on this page.",
+            m_client: "Client", m_property: "Property", m_contractor: "Contractor", m_license: "Florida License",
+            m_date: "Date", m_date_v: "December 9, 2026", m_email: "Client email",
+            m_sched: "Scheduled application", m_sched_v: "Saturday, December 12, 2026, in the morning, after the tune-up",
+            m_total: "Agreement total",
+            hero_caption: "Your home in Sanford, photographed during the inspection.",
+            lhead_role: "Project coordinator",
+            s1_title: "The parties",
+            s1_body: "This GoNano Treatment Agreement (the \"Agreement\") is entered into on December 9, 2026, between the Client and the Contractor identified below. The Contractor is the applicator of the GoNano treatment and the only party responsible for the application. Roof Logix FL, LLC acts solely as project coordinator for this project: it is not the applicator and it is not a party to this application contract.",
+            p_client: "Client", p_prop: "Property address", p_email: "Client email", p_phone: "Client phone",
+            p_contractor: "Contractor (applicator)", p_lic: "Contractor license",
+            p_lic_v: "Florida Certified Roofing Contractor, License No. CCC1337741",
+            p_rep: "Contractor representative", p_coord: "Project coordinator",
+            s2_title: "Service, price and schedule",
+            s2_body: "The Contractor will apply the GoNano Revive + Fortify treatment to the asphalt shingle roof of the property, approximately 3,114 sq ft. The application is scheduled for Saturday, December 12, 2026, in the morning, after the roof tune-up scheduled for the same visit.",
+            th_item: "Item", th_detail: "Detail", th_price: "Price",
+            svc_detail: "Application on approx. 3,114 sq ft of asphalt shingles · Regular price $8,408 · Year-end closeout offer, 50% off",
+            total_row: "Total due to the Contractor",
+            s2_pay: "The total of $4,204.00 is payable to the Contractor upon completion of the application. A late payment charge of 1.5% per month applies to any past-due balance.",
+            nb489_title: "Important notice · Section 489.147, Florida Statutes",
+            nb489_body: "Before signing this Agreement, the Client is advised to verify the Contractor's insurance coverage and license status. You may confirm the Contractor's license and obtain information about a contractor by contacting the Florida Department of Business and Professional Regulation. Do not sign this Agreement if any blank spaces remain to be filled in.",
+            s3_title: "Scope of work and exclusions",
+            s3_body: "The Contractor will perform the application strictly in accordance with the manufacturer's specifications, including:",
+            s3_1: "Surface preparation of the roof areas to be treated, as required by the manufacturer.",
+            s3_2: "Application of GoNano Revive + Fortify to the asphalt shingle roof surface, approx. 3,114 sq ft.",
+            s3_3: "Post-application inspection of the treated areas.",
+            s3_excl_h: "This Agreement does not include, and the Contractor is not responsible for:",
+            s3_e1: "Repairs of any kind, or replacement of roofing materials.",
+            s3_e2: "Waterproofing work beyond the applied treatment itself.",
+            s3_e3: "Structural correction or repair.",
+            s3_e4: "Pre-existing conditions of the roof or the property, which are not the Contractor's responsibility.",
+            s4_title: "What the treatment is, and what it is not",
+            s4_body: "The GoNano treatment is a surface preservation treatment: it protects the surface of the existing shingles. The treatment is not a repair, it is not a replacement of any roofing material, and it is not a guarantee against future leaks. The Contractor does not warrant that the roof will not leak, and no leak warranty of any kind is given under this Agreement. Any leak, damage or deterioration arising from pre-existing conditions, wear, storm events or causes unrelated to the application itself is not covered by this Agreement.",
+            s5_title: "Contractor workmanship warranty",
+            s5_body: "The Contractor warrants its workmanship for one (1) year from completion of the application. This warranty covers defects in the application itself. If a defect in the application is found during that year, the Contractor's sole obligation is to re-apply or correct the defective area at no cost to the Client. This workmanship warranty does not cover the product itself, which is warranted separately by GoNano as described in section 06.",
+            s6_title: "GoNano manufacturer warranty",
+            s6_body: "The GoNano product warranty is separate from this Agreement and is provided by GoNano under its US Warranty Terms. The warranty documents were delivered with the proposal and can be downloaded below. Product claims are made directly to GoNano at warranty@gonano.com. The Contractor does not administer the GoNano product warranty. As the certified installer, the Contractor will submit the RH Score evaluation and the warranty registration in the homeowner's name within thirty (30) days of the application.",
+            dl_terms: "Download: GoNano Warranty Terms (US)",
+            dl_quick: "Download: Shingle Warranty Quick Reference (US)",
+            s7_title: "Notice of Cancellation",
+            s7_1: "NOTICE OF CANCELLATION: You, the Client, may cancel this transaction, without any penalty or obligation, within three (3) business days from the date of this transaction (December 9, 2026). If you cancel, any property traded in, any payments made by you under this Agreement, and any negotiable instrument executed by you will be returned within twenty (20) business days following receipt by the Contractor of your cancellation notice, and any security interest arising out of the transaction will be cancelled.",
+            s7_2: "To cancel this transaction, mail or deliver a signed and dated copy of this cancellation notice, or any other written notice, to La Zima LLC dba Nano-Coverage Roof & Exterior, with a copy to Roof Logix FL, LLC at joe@rooflogixfl.com, not later than midnight of the third business day after the date of this transaction.",
+            s7_3: "If you cancel, you must make available to the Contractor, in substantially as good condition as when received, any goods delivered to you under this Agreement; or you may, if you wish, comply with the instructions of the Contractor regarding the return shipment of the goods at the Contractor's expense and risk. If you fail to make the goods available, or if you agree to return the goods and fail to do so, then you remain liable for performance of all obligations under this Agreement.",
+            s8_title: "Florida construction lien law",
+            s8_1: "NOTICE TO OWNER: According to Florida's Construction Lien Law (Chapter 713, Florida Statutes), those who work on your property or provide materials and are not paid in full have a right to enforce their claim for payment against your property. This claim is known as a construction lien.",
+            s8_2: "If your contractor or a subcontractor fails to pay subcontractors, suppliers or laborers who provide services or materials for the work, or neglects to make other legally required payments, the people who are owed money may look to your property for payment, even if you have paid your contractor in full.",
+            s8_3: "If you fail to pay your contractor, your contractor may also have a lien on your property. This means if a lien is filed, your property could be sold against your will to pay for labor, materials or other services that your contractor or a subcontractor may have failed to pay.",
+            s8_4: "To protect yourself, you should stipulate in this contract that before any payment is made, your contractor is required to provide you with a written release of lien from any person or company that has provided services or materials for the work, request lien releases as payments are made, and record a Notice of Commencement as required by Chapter 713, Florida Statutes.",
+            s9_title: "Change orders, claims and acceptance",
+            s9_1: "Change orders: any change to the scope, materials or price of this Agreement must be approved in writing. A written approval may be given by electronic signature, text message or email, and is binding once given.",
+            s9_2: "No setoff: the Client may not withhold or offset any amount that is not in dispute under this Agreement against amounts owed.",
+            s9_3: "Contractor cancellation: if the Contractor determines that the work cannot be completed, the Contractor may cancel this Agreement and will refund all amounts paid by the Client within fifteen (15) business days of the cancellation.",
+            s9_4: "Defect claims: if the Client claims a defect in the work, the claim must be made within one (1) month after completion of the work. The Contractor will inspect the claimed defect and, if the defect is in the application, correct it at no cost.",
+            s9_5: "Acceptance of the work: the Client will notify the Contractor in writing of any deficiency in the completed work within seventy-two (72) hours after completion. If no written notice of deficiency is given within that period, the work is deemed accepted.",
+            s10_title: "Client representations and photo authorization",
+            s10_1: "Ownership: the Client represents that he is the owner of the property, or is duly authorized by the owner to enter into this Agreement and to authorize the application.",
+            s10_2: "Photography and documentation: the Client authorizes the Contractor and the project coordinator to photograph and document the property and the work before, during and after the application, for project records. The Client may exclude the use of those images for marketing purposes by giving written notice before the service is performed.",
+            s10_3: "No insurability warranty: neither the Contractor nor the project coordinator warrants that the treatment will make the roof insurable, or that any insurer will accept, renew or price any policy based on the treatment.",
+            s11_title: "General terms",
+            s11_1: "Force majeure: neither party is liable for delays or failure to perform caused by events beyond its reasonable control, including severe weather, natural events, government action or supply interruptions.",
+            s11_2: "Indemnification: each party agrees to indemnify and hold the other harmless from claims, damages and expenses arising from its own acts, omissions or breach of this Agreement.",
+            s11_3: "Limitation of liability: the Contractor's total liability under this Agreement is limited to the total contract price of $4,204.00. In no event will either party be liable for indirect, incidental or consequential damages.",
+            s11_4: "Dispute resolution: any dispute under this Agreement will first be submitted to mediation in Florida, in the county where the property is located. If mediation does not resolve the dispute, it will be resolved by binding arbitration administered by the American Arbitration Association (AAA) under its Construction Industry Arbitration Rules. The prevailing party in any mediation, arbitration or related proceeding will be entitled to recover its reasonable attorneys' fees and costs.",
+            s11_5: "No assignment: neither party may assign this Agreement, in whole or in part, without the prior written consent of the other party.",
+            s11_6: "Governing law: this Agreement is governed by the laws of the State of Florida.",
+            s11_7: "Electronic signatures: the parties agree that electronic signatures on this page, including drawn and typed signatures, are valid and binding, and that this Agreement may be signed in counterparts.",
+            s12_title: "Client signature",
+            s12_body: "Client: tap the three confirmations, sign in the box (or type your name), and press the sign button.",
+            c_ack1: "I have read and agree to all the terms of this Agreement, including the scope of work, the exclusions, and the warranties described in sections 05 and 06.",
+            c_ack2: "I understand that the GoNano product warranty is provided by GoNano under its own US Warranty Terms, that the Contractor does not administer it, and that product claims go directly to GoNano at warranty@gonano.com.",
+            c_ack3: "I understand that I may cancel this transaction, without penalty, within three (3) business days, as described in the Notice of Cancellation in section 07.",
+            f_name: "Full name", f_sig: "Signature", f_title: "Title",
+            mode_draw: "Draw signature", mode_type: "Type signature", clear: "Clear signature",
+            c_sign_btn: "Sign as Client",
+            done_h: "✔ Signature completed",
+            c_done_body: "The Client signature is recorded on this page. Download the signed summary and keep it for your records.",
+            d_name: "Signed by", d_role: "Role", d_role_client: "Client", d_prop: "Property", d_when: "Date and time",
+            download: "Download signed summary",
+            s13_title: "Contractor signature",
+            s13_body: "Contractor: La Zima LLC dba Nano-Coverage Roof & Exterior, License No. CCC1337741. Tap the two confirmations, sign in the box (or type your name), and press the sign button.",
+            k_ack1: "I am authorized to sign this Agreement on behalf of La Zima LLC dba Nano-Coverage Roof & Exterior, Florida Certified Roofing Contractor, License No. CCC1337741.",
+            k_ack2: "I agree to perform the application strictly according to the manufacturer's specifications, and to submit the RH Score evaluation and the GoNano warranty registration in the homeowner's name within thirty (30) days of the application.",
+            k_sign_btn: "Sign as Contractor",
+            k_done_body: "The Contractor signature is recorded on this page. Download the signed summary and keep it for your records.",
+            d_role_contractor: "Contractor · La Zima LLC dba Nano-Coverage Roof & Exterior · Lic. CCC1337741",
+            q_title: "Questions before signing?",
+            q_body: "If you'd rather talk first, we're one call or message away, no obligation. Roof Logix FL coordinates this project.",
+            q_btn: "I have a question first",
+            c_call_k: "Call the office", c_call_d: "Roof Logix FL, office",
+            c_wa_d: "Message us on WhatsApp",
+            foot: "GoNano Treatment Agreement dated December 9, 2026, between Justin Goodchild (3990 Silverstream Terrace, Sanford, FL 32771) and La Zima LLC dba Nano-Coverage Roof & Exterior, Florida Certified Roofing Contractor, License No. CCC1337741. Total: $4,204.00, payable to the Contractor upon completion of the application scheduled for Saturday, December 12, 2026. Roof Logix FL, LLC acts solely as project coordinator and is not the applicator. The GoNano product warranty is provided by GoNano under its US Warranty Terms; product claims go directly to GoNano at warranty@gonano.com.",
+            err_client: "To sign: tap the three confirmations and complete your signature.",
+            err_contractor: "To sign: tap the two confirmations and complete your signature.",
+            sum_title: "GONANO TREATMENT AGREEMENT - SIGNED SUMMARY",
+            sum_signed_by: "Signed by: ", sum_role: "Role: ", sum_title_f: "Title: ",
+            sum_when: "Date and time: ", sum_prop: "Property: ",
+            sum_role_client: "Client", sum_role_contractor: "Contractor - La Zima LLC dba Nano-Coverage Roof & Exterior, Lic. CCC1337741",
+            sum_note: "This summary records one of the two signatures of the Agreement. The full Agreement, with both signature areas, is on this same page."
+          }
+        };
+        var lang = "en";
+        var signers = [];
+
+        function applyLang(next) {
+          lang = next;
+          document.documentElement.lang = next;
+          var dict = I18N[next];
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) {
+            var key = nodes[i].getAttribute("data-i18n");
+            if (dict[key]) nodes[i].textContent = dict[key];
+          }
+          document.getElementById("btnEs").setAttribute("aria-pressed", next === "es" ? "true" : "false");
+          document.getElementById("btnEn").setAttribute("aria-pressed", next === "en" ? "true" : "false");
+          signers.forEach(function (s) { s.update(); });
+        }
+        document.getElementById("btnEs").addEventListener("click", function () { applyLang("es"); });
+        document.getElementById("btnEn").addEventListener("click", function () { applyLang("en"); });
+
+        /* ================= signature block factory ================= */
+        function makeSigner(cfg) {
+          var zone = document.getElementById(cfg.zoneId);
+          var ackBtns = zone.querySelectorAll(".ack-btn");
+          var nameInput = document.getElementById(cfg.prefix + "Name");
+          var titleInput = cfg.prefix === "k" ? document.getElementById("kTitle") : null;
+          var canvas = document.getElementById(cfg.prefix + "Pad");
+          var ctx = canvas.getContext("2d");
+          var modeDraw = document.getElementById(cfg.prefix + "ModeDraw");
+          var modeType = document.getElementById(cfg.prefix + "ModeType");
+          var drawBox = document.getElementById(cfg.prefix + "DrawBox");
+          var typeBox = document.getElementById(cfg.prefix + "TypeBox");
+          var typedSig = document.getElementById(cfg.prefix + "TypedSig");
+          var signBtn = document.getElementById(cfg.prefix + "SignBtn");
+          var signError = document.getElementById(cfg.prefix + "Error");
+          var mode = "draw", drawing = false, hasDrawn = false, last = null;
+          var summary = null;
+
+          function setupCanvas() {
+            var ratio = window.devicePixelRatio || 1;
+            var rect = canvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            var saved = hasDrawn ? canvas.toDataURL() : null;
+            canvas.width = Math.round(rect.width * ratio);
+            canvas.height = Math.round(170 * ratio);
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink") || "#1d2126";
+            if (saved) {
+              var img = new Image();
+              img.onload = function () { ctx.drawImage(img, 0, 0, rect.width, 170); };
+              img.src = saved;
+            }
+          }
+          setupCanvas();
+          window.addEventListener("resize", setupCanvas);
+
+          function pos(e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: e.clientX - r.left, y: e.clientY - r.top };
+          }
+          canvas.addEventListener("pointerdown", function (e) {
+            drawing = true; last = pos(e);
+            canvas.setPointerCapture(e.pointerId);
+          });
+          canvas.addEventListener("pointermove", function (e) {
+            if (!drawing) return;
+            var p = pos(e);
+            ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+            last = p; hasDrawn = true; update();
+          });
+          ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+            canvas.addEventListener(ev, function () { drawing = false; });
+          });
+
+          ackBtns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              var on = b.getAttribute("aria-pressed") === "true";
+              b.setAttribute("aria-pressed", on ? "false" : "true");
+              update();
+            });
+          });
+          function allAcked() {
+            var ok = true;
+            ackBtns.forEach(function (b) { if (b.getAttribute("aria-pressed") !== "true") ok = false; });
+            return ok;
+          }
+          function hasSignature() {
+            if (mode === "draw") return hasDrawn;
+            return nameInput.value.trim().length > 1;
+          }
+          function syncTyped() { typedSig.textContent = nameInput.value.trim() || "-"; }
+          function setMode(m) {
+            mode = m;
+            modeDraw.setAttribute("aria-pressed", m === "draw" ? "true" : "false");
+            modeType.setAttribute("aria-pressed", m === "type" ? "true" : "false");
+            drawBox.style.display = m === "draw" ? "block" : "none";
+            typeBox.style.display = m === "type" ? "block" : "none";
+            if (m === "type") { typedSig.style.display = "flex"; syncTyped(); }
+            if (m === "draw") setupCanvas();
+            update();
+          }
+          modeDraw.addEventListener("click", function () { setMode("draw"); });
+          modeType.addEventListener("click", function () { setMode("type"); });
+          nameInput.addEventListener("input", function () { syncTyped(); update(); });
+          document.getElementById(cfg.prefix + "Clear").addEventListener("click", function () {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasDrawn = false; update();
+          });
+
+          function update() {
+            signBtn.disabled = !(allAcked() && hasSignature() && nameInput.value.trim().length > 1);
+          }
+
+          signBtn.addEventListener("click", function () {
+            if (!(allAcked() && hasSignature())) {
+              signError.textContent = I18N[lang][cfg.errKey];
+              signError.style.display = "block";
+              return;
+            }
+            signError.style.display = "none";
+            var now = new Date();
+            var when = now.toLocaleString(lang === "es" ? "es-US" : "en-US", {
+              year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit"
+            });
+            document.getElementById(cfg.prefix + "DName").textContent = nameInput.value.trim();
+            document.getElementById(cfg.prefix + "DWhen").textContent = when;
+            var wrap = document.getElementById(cfg.prefix + "DSigWrap");
+            wrap.innerHTML = "";
+            var sigImage = null;
+            if (mode === "draw") {
+              var img = document.createElement("img");
+              img.className = "sig-img";
+              img.alt = lang === "es" ? "Firma" : "Signature";
+              img.src = canvas.toDataURL("image/png");
+              wrap.appendChild(img);
+              sigImage = img.src;
+            } else {
+              var p = document.createElement("div");
+              p.style.fontFamily = '"Caveat", cursive';
+              p.style.fontSize = "2.2rem";
+              p.textContent = nameInput.value.trim();
+              wrap.appendChild(p);
+            }
+            summary = {
+              name: nameInput.value.trim(),
+              title: titleInput ? titleInput.value.trim() : "",
+              when: when, sigImage: sigImage
+            };
+            var panel = document.getElementById(cfg.prefix + "Done");
+            panel.classList.add("show");
+            panel.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+
+          document.getElementById(cfg.prefix + "Download").addEventListener("click", function () {
+            if (!summary) return;
+            var d = I18N[lang];
+            var lines = [
+              d.sum_title,
+              "GoNano Revive + Fortify · La Zima LLC dba Nano-Coverage Roof & Exterior · Lic. CCC1337741",
+              "Roof Logix FL, LLC - project coordinator / coordinador del proyecto",
+              "--------------------------------------------------",
+              d.sum_signed_by + summary.name,
+              d.sum_role + d[cfg.roleKey]
+            ];
+            if (summary.title) lines.push(d.sum_title_f + summary.title);
+            lines.push(d.sum_prop + "3990 Silverstream Terrace, Sanford, FL 32771");
+            lines.push(d.sum_when + summary.when);
+            lines.push("");
+            lines.push("Total: $4,204.00 (regular $8,408.00, year-end closeout 50% off)");
+            lines.push("Payable to the Contractor upon completion / Pagadero al Contratista al completarse la aplicación");
+            lines.push("Scheduled / Programado: Saturday, December 12, 2026, morning / sábado 12 de diciembre de 2026, en la mañana");
+            lines.push("");
+            lines.push(d.sum_note);
+            var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = cfg.fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          });
+
+          update();
+          return { update: update };
+        }
+
+        signers.push(makeSigner({
+          zoneId: "clientZone", prefix: "c", errKey: "err_client",
+          roleKey: "sum_role_client", fileName: "gonano-agreement-client-signature-justin-goodchild.txt"
+        }));
+        signers.push(makeSigner({
+          zoneId: "contractorZone", prefix: "k", errKey: "err_contractor",
+          roleKey: "sum_role_contractor", fileName: "gonano-agreement-contractor-signature-la-zima-llc.txt"
+        }));
+
+        /* ================= questions panel ================= */
+        var qBtn = document.getElementById("qBtn");
+        var contactPanel = document.getElementById("contactPanel");
+        qBtn.addEventListener("click", function () {
+          var open = contactPanel.classList.toggle("show");
+          if (open) contactPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      })();
+    </script>
+  </body>
+</html>
