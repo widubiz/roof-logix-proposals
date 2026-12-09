@@ -553,6 +553,13 @@
   .sol-steps li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.97rem;align-items:flex-start}
   .sol-steps svg{width:18px;height:18px;flex:none;margin-top:3px}
   @media (max-width:860px){ .sol-steps{grid-template-columns:1fr} }
+  .pb-media{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}
+  .pb-media .sol-lede{margin-bottom:14px}
+  .pb-media p:last-child{margin-bottom:0}
+  @media (max-width:860px){ .pb-media{grid-template-columns:1fr} }
+  .pb-photo{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card);line-height:0}
+  .pb-photo img{width:100%;display:block}
+  .pb-photo figcaption{line-height:1.45;font-size:.88rem;color:var(--muted);padding:10px 16px;border-top:1px solid var(--line)}
   .pb-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
   @media (max-width:860px){ .pb-parts{grid-template-columns:1fr} }
   .pb-part{background:var(--purple-soft);border-radius:8px;padding:16px 18px}
@@ -1253,9 +1260,17 @@
     </div>
     <div class="sol-detail">
       <h3 data-i18n="pb_h">Where leaks usually start: the vent pipes, and Perma-Boot</h3>
-      <p class="sol-lede" data-i18n="pb_lede">Ask roofers where most leaks begin and one answer comes up again and again: the rubber gasket around the vent pipes. It is a small part doing an important job, and it is usually the first part of the roof to wear out.</p>
-      <p data-i18n="pb_p1">A standard pipe boot seals the vent pipe with a rubber gasket. Sun and heat dry that rubber out until it cracks and splits, and once it does, every rain has a direct path down the pipe and into the roof. Your own inspection photos show how penetrations age, and the part by part section above shows a split boot up close.</p>
-      <p data-i18n="pb_p2">The Perma-Boot was designed to remove that weak point. It is a patented, gasketless system with no rubber gasket to dry out or crack, built from a UV-stabilized polymer, and it installs in minutes, with no tools and without removing any shingles. According to the manufacturer, it is guaranteed for the life of your shingles.</p>
+      <div class="pb-media">
+        <div>
+          <p class="sol-lede" data-i18n="pb_lede">Ask roofers where most leaks begin and one answer comes up again and again: the rubber gasket around the vent pipes. It is a small part doing an important job, and it is usually the first part of the roof to wear out.</p>
+          <p data-i18n="pb_p1">A standard pipe boot seals the vent pipe with a rubber gasket. Sun and heat dry that rubber out until it cracks and splits, and once it does, every rain has a direct path down the pipe and into the roof. Your own inspection photos show how penetrations age, and the part by part section above shows a split boot up close.</p>
+          <p data-i18n="pb_p2">The Perma-Boot was designed to remove that weak point. It is a patented, gasketless system with no rubber gasket to dry out or crack, built from a UV-stabilized polymer, and it installs in minutes, with no tools and without removing any shingles. According to the manufacturer, it is guaranteed for the life of your shingles.</p>
+        </div>
+        <figure class="pb-photo">
+          <img src="assets/a31-1691f484.jpg" alt="Perma-Boot installed on an asphalt shingle roof, with a circular inset showing the old vent pipe and the worn, cracked rubber gasket at its base" />
+          <figcaption data-i18n="pb_caption">A Perma-Boot installed on a shingle roof. In the circle: the old vent pipe underneath, with the rubber gasket at its base dried out and split, the exact spot where these leaks begin.</figcaption>
+        </figure>
+      </div>
       <div class="pb-parts">
         <div class="pb-part"><h4 data-i18n="pb1_t">1. The cap</h4><p data-i18n="pb1_p">The top piece that sheds water over the pipe opening and shields the joint below from sun and rain.</p></div>
         <div class="pb-part"><h4 data-i18n="pb2_t">2. The pivot</h4><p data-i18n="pb2_p">The middle piece, which adjusts to the pitch of your roof so the system sits correctly on the slope.</p></div>
@@ -1274,7 +1289,7 @@
     <div class="card gonano-card">
       <div class="gonano-split">
         <figure class="gonano-photo">
-          <img src="assets/a31-e9aeabbf.png" alt="Illustration of a two-story home at dusk surrounded by a glowing purple protective dome, representing the GoNano penetrating shield around the house" />
+          <img src="assets/a32-e9aeabbf.png" alt="Illustration of a two-story home at dusk surrounded by a glowing purple protective dome, representing the GoNano penetrating shield around the house" />
           <figcaption data-i18n="gonano_caption">Protection from within: the GoNano treatment works inside the shingle, an invisible shield around your home, not a coating on top of it.</figcaption>
         </figure>
         <div>
@@ -1446,27 +1461,27 @@
       <div class="ba-viewport" id="baViewport" tabindex="0" role="group" aria-roledescription="carousel" data-i18n-aria="ba_carousel_label" aria-label="Before and after photo carousel, use the arrow keys or the buttons to browse">
         <div class="ba-track" id="baTrack">
           <figure class="ba-slide">
-            <img src="assets/a32-62a7476f.jpg" alt="Before and after soft wash, close-up of a shingle roof: dark algae-stained shingles on the left, the same roof clean and bright on the right" />
+            <img src="assets/a33-62a7476f.jpg" alt="Before and after soft wash, close-up of a shingle roof: dark algae-stained shingles on the left, the same roof clean and bright on the right" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/a33-ad30a537.jpg" alt="Before and after soft wash along a roof ridge: stained, streaked shingles on the left, clean uniform shingles on the right" loading="lazy" />
+            <img src="assets/a34-ad30a537.jpg" alt="Before and after soft wash along a roof ridge: stained, streaked shingles on the left, clean uniform shingles on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/a34-b1a7a6fe.jpg" alt="Before and after, aerial view of a large commercial shingle roof treated with GoNano NuRoof: dull stained roof on the left, refreshed roof on the right" loading="lazy" />
+            <img src="assets/a35-b1a7a6fe.jpg" alt="Before and after, aerial view of a large commercial shingle roof treated with GoNano NuRoof: dull stained roof on the left, refreshed roof on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/a35-e4b67daf.jpg" alt="Before and after, aerial view of a home: dark algae-stained shingle roof on the left, the same roof clean on the right" loading="lazy" />
+            <img src="assets/a36-e4b67daf.jpg" alt="Before and after, aerial view of a home: dark algae-stained shingle roof on the left, the same roof clean on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/a36-66d0030e.jpg" alt="Before and after, top-down aerial view of a large home roof: weathered dark shingles on the left, restored even-toned shingles on the right" loading="lazy" />
+            <img src="assets/a37-66d0030e.jpg" alt="Before and after, top-down aerial view of a large home roof: weathered dark shingles on the left, restored even-toned shingles on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
@@ -1704,7 +1719,7 @@
 <!-- ===== Footer / legal ===== -->
 <footer>
   <div class="wrap">
-    <img src="assets/a37-5bc71690.png" alt="Roof Logix Florida" />
+    <img src="assets/a38-5bc71690.png" alt="Roof Logix Florida" />
     <p class="legal" data-i18n="footer_legal">Roof Logix FL is a marketing and lead-generation agency. Roof Logix FL is NOT a roofing contractor and does not perform, supervise, or warrant any roofing work. All inspections, diagnoses, estimates, contracts, permits, and roofing work are provided solely by independent, Florida-licensed roofing contractors.</p>
     <p class="contact-line">Roof Logix FL, LLC · <span data-i18n="foot_office">Office</span> <a href="tel:+18776620111">(877) 662-0111</a> · WhatsApp <a href="https://wa.me/13215884666" target="_blank" rel="noopener">(321) 588-4666</a> · <a href="mailto:info@rooflogixfl.com">info@rooflogixfl.com</a> · <a href="https://rooflogixfl.com" target="_blank" rel="noopener">rooflogixfl.com</a></p>
   </div>
@@ -2094,6 +2109,7 @@
     pb_lede: "Pregunte a los techadores dónde empiezan la mayoría de las goteras y una respuesta se repite: la goma alrededor de los tubos de ventilación. Es una pieza pequeña con un trabajo importante, y suele ser la primera parte del techo en desgastarse.",
     pb_p1: "Una bota de tubería estándar sella el tubo de ventilación con una junta de goma. El sol y el calor resecan esa goma hasta que se agrieta y se parte, y cuando eso pasa, cada lluvia tiene un camino directo por el tubo hacia dentro del techo. Las fotos de su propia inspección muestran cómo envejecen las penetraciones, y la sección parte por parte, arriba, muestra una bota partida de cerca.",
     pb_p2: "El Perma-Boot fue diseñado para eliminar ese punto débil. Es un sistema patentado sin goma (gasketless), sin ninguna junta de goma que se reseque o se agriete, construido en un polímero estabilizado contra rayos UV, y se instala en minutos, sin herramientas y sin remover ninguna teja. Según el fabricante, está garantizado por la vida de sus tejas.",
+    pb_caption: "Un Perma-Boot instalado sobre un techo de tejas. En el círculo: el tubo de ventilación viejo debajo, con la goma de su base reseca y partida, el punto exacto por donde empiezan estas filtraciones.",
     pb1_t: "1. La tapa (cap)", pb1_p: "La pieza superior que corre el agua sobre la abertura del tubo y protege la unión de abajo del sol y la lluvia.",
     pb2_t: "2. El pivote (pivot)", pb2_p: "La pieza del medio, que se ajusta a la inclinación de su techo para que el sistema asiente correctamente en la pendiente.",
     pb3_t: "3. La base", pb3_p: "La pieza inferior que asienta sobre el tapajuntas (flashing) y el tubo existentes, completando el sello sin tocar las tejas alrededor.",
