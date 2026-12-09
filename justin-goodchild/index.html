@@ -508,6 +508,65 @@
   @media (max-width:520px){ .rh-stats{grid-template-columns:1fr} }
 
 
+
+  /* condition charts */
+  .chart-block{margin-top:16px}
+  .chart-block h3{font-size:1.2rem;margin-bottom:6px}
+  .chart-block .chart-lede{color:var(--muted);margin-bottom:14px}
+  .bar-row{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;padding:7px 0}
+  .bar-row .bar-lbl{font-weight:700;color:var(--ink);font-size:.97rem}
+  .bar-row .bar-lbl small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+  .bar-track{background:var(--purple-soft);border-radius:6px;height:26px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;background:var(--purple)}
+  .bar-fill.now{background:#9a7bc8}
+  .bar-fill.optb{background:#7e4fc4}
+  .bar-fill.opta{background:var(--orange)}
+  .bar-val{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:700;color:var(--ink);text-align:right}
+  .tl{margin-top:6px}
+  .tl-row{display:grid;grid-template-columns:190px 1fr 64px;gap:12px;align-items:center;padding:7px 0}
+  .tl-row .bar-lbl{font-weight:700;color:var(--ink);font-size:.97rem}
+  .tl-row .bar-lbl small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+  .tl-track{position:relative;height:26px;background:var(--purple-soft);border-radius:6px}
+  .tl-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);background:var(--purple);border:2.5px solid var(--card)}
+  .tl-dot.now{background:#9a7bc8}
+  .tl-dot.opta{background:var(--orange)}
+  .tl-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-weight:700;margin-top:2px;padding-left:202px}
+  @media (max-width:640px){
+    .bar-row,.tl-row{grid-template-columns:1fr 52px}
+    .bar-track,.tl-track{grid-column:1/-1;order:3}
+    .tl-scale{padding-left:0}
+  }
+  /* problem section */
+  .prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:860px){ .prob-grid{grid-template-columns:1fr} }
+  .prob-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px}
+  .prob-card h3{font-size:1.14rem;margin-bottom:8px}
+  .prob-card p:last-child{margin-bottom:0}
+  .prob-card ul{margin:0;padding-left:18px}
+  .prob-card li{margin-bottom:7px}
+  .prob-card li:last-child{margin-bottom:0}
+  /* solution detail blocks */
+  .sol-detail{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px}
+  .sol-detail h3{font-size:1.28rem;margin-bottom:6px}
+  .sol-detail .sol-lede{color:var(--muted);margin-bottom:14px}
+  .sol-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+  .sol-steps li{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.97rem;align-items:flex-start}
+  .sol-steps svg{width:18px;height:18px;flex:none;margin-top:3px}
+  @media (max-width:860px){ .sol-steps{grid-template-columns:1fr} }
+  .pb-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  @media (max-width:860px){ .pb-parts{grid-template-columns:1fr} }
+  .pb-part{background:var(--purple-soft);border-radius:8px;padding:16px 18px}
+  .pb-part h4{margin:0 0 5px;font-size:1rem;color:var(--ink)}
+  .pb-part p{margin:0;font-size:.94rem}
+  /* warranties */
+  .gw-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .gw-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px}
+  .gw-card h3{font-size:1.22rem;margin-bottom:8px}
+  .gw-card p:last-of-type{margin-bottom:0}
+  .gw-card .gw-tag{display:inline-block;background:var(--purple-soft);color:var(--purple-ink);font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){ .gw-card .gw-tag{color:var(--orange)} }
+  .dl-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
   /* florida stats */
   .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .stat-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--purple);border-radius:10px;padding:24px}
@@ -640,12 +699,7 @@
     section{padding-top:26px}
   }
 </style>
-
-<style>
-/* Client copy: internal bar content and personalization panel hidden */
-.internal-bar b, .internal-bar span[data-i18n="internal_text"], #togglePersonalize, form.personalize { display:none !important; }
-</style>
-</head>
+<style>.internal-bar{display:none!important}form.personalize{display:none!important}</style></head>
 <body>
 
 <!-- ===== Internal bar (Joe's view) ===== -->
@@ -661,7 +715,7 @@
 <!-- ===== Brand header ===== -->
 <header class="brand-header">
   <div class="wrap">
-    <img src="assets/img-01.png" alt="Roof Logix Florida: Affordable Nano Shield Protection" />
+    <img src="assets/a00-5bc71690.png" alt="Roof Logix Florida: Affordable Nano Shield Protection" />
     <nav class="brand-contact" aria-label="Contact Roof Logix FL">
       <a href="tel:+18776620111">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
@@ -698,7 +752,7 @@
       </div>
     </div>
     <figure class="hero-photo" style="margin:0">
-      <img src="assets/img-01.jpg" alt="Front of the home of Justin Goodchild at 3990 Silverstream Terrace, Sanford, Florida, photographed during the inspection" />
+      <img src="assets/a01-faa3477d.jpg" alt="Front of the home of Justin Goodchild at 3990 Silverstream Terrace, Sanford, Florida, photographed during the inspection" />
       <figcaption data-i18n="hero_caption">Your home at 3990 Silverstream Terrace, Sanford, FL, photographed during the roof inspection.</figcaption>
     </figure>
   </div>
@@ -743,7 +797,7 @@
     <div class="form-grid">
       <label style="grid-column:1/-1"><span data-i18n="pf_sign">Engagement letter signing link (URL for this prospect)</span><input name="signUrl" value="https://widubiz.github.io/roof-logix-proposals/justin-goodchild/engagement-letter/" autocomplete="off" placeholder="https://…" /></label>
     </div>
-    <p class="hint" style="margin-top:8px" data-i18n="pf_sign_hint">Leave this empty and online signing stays off, as in this copy. If a personal signing link is issued for this prospect, paste it here and the &ldquo;Review &amp; sign&rdquo; button in section 19 will open it.</p>
+    <p class="hint" style="margin-top:8px" data-i18n="pf_sign_hint">Leave this empty and online signing stays off, as in this copy. If a personal signing link is issued for this prospect, paste it here and the &ldquo;Review &amp; sign&rdquo; button in section 21 will open it.</p>
     <div class="form-actions">
       <button type="button" class="btn btn-ghost" id="resetExample" data-i18n="form_reset">Restore this example</button>
     </div>
@@ -756,18 +810,16 @@
     <a href="#nota" data-i18n="nav1">Note from Joe</a>
     <a href="#quienes" data-i18n="nav2">Who we are</a>
     <a href="#florida-numeros" data-i18n="nav_fl">Florida in numbers</a>
-    <a href="#diferencia" data-i18n="nav3">Why us</a>
-    <a href="#ewps" data-i18n="nav4">The System</a>
-    <a href="#why-gonano" data-i18n="nav_gonano">Why GoNano</a>
-    <a href="#videos" data-i18n="nav5">Videos</a>
-    <a href="#ley-florida" data-i18n="nav_law">Florida law</a>
-    <a href="#inspeccion" data-i18n="nav_insp">Inspection findings</a>
     <a href="#techo" data-i18n="nav6">Your roof</a>
+    <a href="#resultados" data-i18n="nav_rh">Your condition</a>
+    <a href="#inspeccion" data-i18n="nav_insp">Inspection findings</a>
+    <a href="#problema" data-i18n="nav_prob">The problem</a>
+    <a href="#ewps" data-i18n="nav4">The solution</a>
+    <a href="#why-gonano" data-i18n="nav_gonano">Why GoNano</a>
     <a href="#antes-despues" data-i18n="nav7">Before &amp; after</a>
-    <a href="#esperar" data-i18n="nav8">What to expect</a>
     <a href="#testimonios" data-i18n="nav9">Homeowners</a>
+    <a href="#garantias" data-i18n="nav_warr">Warranties</a>
     <a href="#costos" data-i18n="nav10">The math</a>
-    <a href="#resultados" data-i18n="nav_rh">Your results</a>
     <a href="#financiamiento" data-i18n="nav11">Financing</a>
     <a href="#propuesta" data-i18n="nav12">Your proposal</a>
     <a href="#aceptar" data-i18n="nav13">Accept &amp; sign</a>
@@ -794,7 +846,6 @@
       <p class="sig">Joe Maldonado, Roof Logix FL</p>
     </div>
   </section>
-
   <!-- ===== 2. Who we are ===== -->
   <section id="quienes">
     <div class="sec-head">
@@ -811,49 +862,14 @@
         <span class="svc"><b>◆</b> <span data-i18n="svc5">Free roof evaluation</span></span>
       </div>
       <figure class="who-photo">
-        <img src="assets/img-02.jpg" alt="Aerial view of two Roof Logix FL technicians in purple shirts wearing safety harnesses, applying the GoNano treatment to a shingle roof with hoses; their lifelines run up and out of frame with no anchor hardware on the roof surface, and the company truck is parked in the driveway below" />
+        <img src="assets/a02-30458cf3.jpg" alt="Aerial view of two Roof Logix FL technicians in purple shirts wearing safety harnesses, applying the GoNano treatment to a shingle roof with hoses; their lifelines run up and out of frame with no anchor hardware on the roof surface, and the company truck is parked in the driveway below" />
       </figure>
     </div>
   </section>
-
-  <!-- ===== 3. Florida, by the numbers (from Roof Saver magazine) ===== -->
-  <section id="florida-numeros">
-    <div class="sec-head">
-      <span class="num" data-i18n="fl_num">03: Florida, by the numbers</span>
-      <h2 data-i18n="fl_h2">Why Florida roofs need attention sooner</h2>
-      <p class="lede" data-i18n="fl_lede">Hurricanes, torrential rain, intense UV and high humidity punish Florida roofs like nowhere else. These are the published numbers behind that reality.</p>
-    </div>
-    <figure class="fl-photo">
-      <img src="assets/img-03.jpg" alt="Split view of a Florida home: bright sun and a clean, sound roof on the left; a dark storm with wind-driven rain, lifted and damaged shingles and algae growth on the right" />
-      <figcaption data-i18n="fl_caption">One roof, every Florida force at work: extreme heat, hail, wind that lifts shingles, driving rain, debris and algae, this is what your roof faces all year.</figcaption>
-    </figure>
-    <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-big">71.5%</div>
-        <h3 data-i18n="fl1_t">of Florida replacements were older roofs</h3>
-        <p data-i18n="fl1_p">71.5% of all roof replacements in Florida were on homes 15 years or older, and many roofs need attention much sooner than that.</p>
-        <p class="stat-src" data-i18n="fl1_src">Source: Florida Office of Insurance Regulation (OIR) Roofing Data Call</p>
-      </div>
-      <div class="stat-card">
-        <div class="stat-big">$20,000–$40,000+</div>
-        <h3 data-i18n="fl2_t">Typical replacement cost</h3>
-        <p data-i18n="fl2_p">Replacing a standard asphalt shingle roof for an average ~2,000 sq. ft. home typically ranges from $20,000 to $40,000+, and costs can climb after a major storm, when demand and material shortages hit.</p>
-        <p class="stat-src" data-i18n="fl2_src">Source: Forbes Home Roof Replacement Cost Guide</p>
-      </div>
-      <div class="stat-card">
-        <div class="stat-big" data-i18n="fl3_big">Starts small</div>
-        <h3 data-i18n="fl3_t">Leaks start as minor, invisible damage</h3>
-        <p data-i18n="fl3_p">Wind and hail account for a massive portion of home insurance claims. Most leaks start with minor, invisible damage that wind and rain exploit, leading to structural damage, mold and interior damage if it goes unchecked.</p>
-        <p class="stat-src" data-i18n="fl3_src">Source: Insurance Information Institute (III)</p>
-      </div>
-    </div>
-    <p class="fineprint" data-i18n="fl_note">Elsewhere, a roof may last 20–25 years. In Florida’s climate, condition, not just age, is what should drive the decision. That is why every Roof Logix FL recommendation starts with a documented evaluation.</p>
-  </section>
-
   <!-- ===== 4. Differentiators ===== -->
   <section id="diferencia">
     <div class="sec-head">
-      <span class="num" data-i18n="s3_num">04: The difference</span>
+      <span class="num" data-i18n="s3_num">03: The difference</span>
       <h2 data-i18n="s3_h2">What makes Roof Logix FL different</h2>
     </div>
     <div class="diff-list">
@@ -891,35 +907,374 @@
       </div>
     </div>
   </section>
+  <!-- ===== 3. Florida, by the numbers (from Roof Saver magazine) ===== -->
+  <section id="florida-numeros">
+    <div class="sec-head">
+      <span class="num" data-i18n="fl_num">04: Florida, by the numbers</span>
+      <h2 data-i18n="fl_h2">Why Florida roofs need attention sooner</h2>
+      <p class="lede" data-i18n="fl_lede">Hurricanes, torrential rain, intense UV and high humidity punish Florida roofs like nowhere else. These are the published numbers behind that reality.</p>
+    </div>
+    <figure class="fl-photo">
+      <img src="assets/a03-34056508.jpg" alt="Split view of a Florida home: bright sun and a clean, sound roof on the left; a dark storm with wind-driven rain, lifted and damaged shingles and algae growth on the right" />
+      <figcaption data-i18n="fl_caption">One roof, every Florida force at work: extreme heat, hail, wind that lifts shingles, driving rain, debris and algae, this is what your roof faces all year.</figcaption>
+    </figure>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-big">71.5%</div>
+        <h3 data-i18n="fl1_t">of Florida replacements were older roofs</h3>
+        <p data-i18n="fl1_p">71.5% of all roof replacements in Florida were on homes 15 years or older, and many roofs need attention much sooner than that.</p>
+        <p class="stat-src" data-i18n="fl1_src">Source: Florida Office of Insurance Regulation (OIR) Roofing Data Call</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big">$20,000–$40,000+</div>
+        <h3 data-i18n="fl2_t">Typical replacement cost</h3>
+        <p data-i18n="fl2_p">Replacing a standard asphalt shingle roof for an average ~2,000 sq. ft. home typically ranges from $20,000 to $40,000+, and costs can climb after a major storm, when demand and material shortages hit.</p>
+        <p class="stat-src" data-i18n="fl2_src">Source: Forbes Home Roof Replacement Cost Guide</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big" data-i18n="fl3_big">Starts small</div>
+        <h3 data-i18n="fl3_t">Leaks start as minor, invisible damage</h3>
+        <p data-i18n="fl3_p">Wind and hail account for a massive portion of home insurance claims. Most leaks start with minor, invisible damage that wind and rain exploit, leading to structural damage, mold and interior damage if it goes unchecked.</p>
+        <p class="stat-src" data-i18n="fl3_src">Source: Insurance Information Institute (III)</p>
+      </div>
+    </div>
+    <p class="fineprint" data-i18n="fl_note">Elsewhere, a roof may last 20–25 years. In Florida’s climate, condition, not just age, is what should drive the decision. That is why every Roof Logix FL recommendation starts with a documented evaluation.</p>
+  </section>
+  <!-- ===== 8. Your roof part by part ===== -->
+  <section id="techo">
+    <div class="sec-head">
+      <span class="num" data-i18n="s6_num">05: Your roof, part by part</span>
+      <h2 data-i18n="s6_h2">Where leaks start, and how the system addresses them</h2>
+      <p class="lede" data-i18n="s6_lede">Nine common findings, shown up close, what goes wrong at each one, and how the system addresses it, so you can recognize it on your own roof.</p>
+    </div>
+    <div class="vis-grid">
+      <article class="vis-card">
+        <figure><img src="assets/a04-96d3647c.jpg" alt="Close-up of damaged chimney flashing on a shingle roof: rusted, cracked metal flashing pulling away from the brick chimney, with failed sealant leaving a gap where water enters" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c1_t">Damaged flashing</h3>
+          <p class="vis-wrong" data-i18n="c1_wrong">Metal transitions crack or separate, the #1 entry point for water at walls, chimneys and valleys. On this chimney the flashing is rusted through, its sealant has failed and it is pulling away from the brick, leaving an open gap for water.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c1_fix">Inspected and reviewed at evaluation; sealed or corrected in the tune-up, so the transition sheds water again.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a05-fbbacbe3.jpg" alt="Close-up of a damaged vent pipe on a shingle roof: the rubber pipe boot around the white vent pipe is cracked, split and crumbling, leaving a gap where water can enter" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c2_t">Damaged vent pipes</h3>
+          <p class="vis-wrong" data-i18n="c2_wrong">Rubber gaskets dry out and crack with age and sun, the most common cause of roof leaks. This boot has split open around the pipe, so every rain runs straight down the gap.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c2_fix">Inspected at evaluation; serviced in the tune-up; long-life Perma-Boot solutions where appropriate.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a06-856dc46a.jpg" alt="Roof valley packed with accumulated dead leaves and debris between two shingle roof planes" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c3_t">Debris in the valleys</h3>
+          <p class="vis-wrong" data-i18n="c3_wrong">Leaves and debris collect where roof planes meet and stay wet. As that debris decomposes, it holds moisture against the roof, works its way under the shingles and rots the wood decking underneath.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c3_fix">Cleared and checked at cleaning and tune-up, so the valleys drain the way they should.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a07-522a02a3.jpg" alt="Close-up of granule loss on real asphalt shingles: dark worn patches where the protective granules are gone and the fiberglass mat shows at the shingle edge, next to fully granulated shingles" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c4_t">Granule loss</h3>
+          <p class="vis-wrong" data-i18n="c4_wrong">Aging shingles shed the granules that protect them from UV and weather. Here the edge of the shingle is worn bare, with the fiberglass mat showing through, once the granules are gone, the shingle ages fast.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c4_fix">Measured in your RH Score; the treatment decision is based on this data.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a08-657c4499.jpg" alt="Real shingle roof slope heavily stained with black algae streaks, with a pool cage visible at the edge, a dirty, algae-stained roof" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c5_t">Algae &amp; organic growth</h3>
+          <p class="vis-wrong" data-i18n="c5_wrong">Black streaks and organic growth trap moisture against the surface and accelerate deterioration.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c5_fix">Soft wash removes buildup without pressure damage; treatment helps protect the surface.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a09-e75767c2.jpg" alt="Close-up inside a roof gutter: a pile of dead leaves accumulated at the end of the channel, with dark sediment coating the bottom of the gutter" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c6_t">Gutters &amp; drainage</h3>
+          <p class="vis-wrong" data-i18n="c6_wrong">Clogged drainage backs water up under shingles. Leaves and dark sediment sitting in the channel keep water from flowing off the roof the way it should.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c6_fix">Debris removal and drainage cleaning so water sheds the way it should.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a10-b6ae8a04.jpg" alt="Close-up of a damaged asphalt shingle with a visible crack splitting across its surface" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c7_t">Lifted or damaged shingles</h3>
+          <p class="vis-wrong" data-i18n="c7_wrong">Wind lifts edges and tabs loosen, exposing the roof to wind-driven rain. A crack like this one splits the shingle open and lets water reach the layers underneath.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c7_fix">Loose shingles are secured during the tune-up to improve wind resistance; cracked or broken ones are documented in your evaluation for the right next step.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a11-058a7ee4.jpg" alt="Close-up of an exposed roofing nail popped up through the surface of an asphalt shingle" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c8_t">Exposed fasteners</h3>
+          <p class="vis-wrong" data-i18n="c8_wrong">Nails and screws back out or rust, opening direct paths for water. This nail has popped up through the shingle surface, leaving an open hole every time it rains.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c8_fix">Preventive sealing of exposed fasteners and vulnerable penetrations during the tune-up.</p></div>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a12-ff7959da.jpg" alt="Close-up of ridge cap shingles running along the sloped hip of a shingle roof" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="c9_t">Ridge caps</h3>
+          <p class="vis-wrong" data-i18n="c9_wrong">The cap shingles along the ridge and hips take the worst of the sun and the wind. When they crack, curl or lift, water gets in at the very peak of the roof, where the slopes meet.</p>
+          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c9_fix">Inspected at evaluation along the full ridge line; loose caps are secured, and damaged ones are flagged for correction.</p></div>
+        </div>
+      </article>
+    </div>
+    <div class="cost-note">
+      <p data-i18n="cost_note"><b>The cost of doing nothing:</b> leaks start small → moisture gets trapped → hidden damage spreads → repair costs rise → interior damage (ceilings, insulation, drywall). Small issues don&rsquo;t stay small, they get worse. Maintenance now avoids major costs later.</p>
+    </div>
+  </section>
+  <!-- ===== Your Roof Health results (after The Math) ===== -->
+  <section id="resultados">
+    <div class="sec-head">
+      <span class="num" data-i18n="rh_num">06: Your condition</span>
+      <h2 data-i18n="rh_h2">Your roof&rsquo;s condition</h2>
+      <p class="lede" data-i18n="rh_lede">Everything before this point was about Florida roofs in general. This part is about yours. You may be asking a fair question at this point: what did the evaluation actually find on my roof, and what does that number really mean? Here is the answer, in your measured score, the inspector&rsquo;s findings, and the same numbers your proposal is built on.</p>
+    </div>
+    <div class="card">
+      <div class="rh-hero">
+        <div class="rh-score-big">
+          <span class="n" data-rh="score">74</span>
+          <span class="of" data-i18n="rh_of">RH SCORE / 100</span>
+          <span class="grade"><span data-i18n="rh_grade_lbl">Grade</span> <span data-rh="grade">B: Aging</span></span>
+        </div>
+        <div class="rh-main">
+          <div class="rh-stats">
+            <div><span class="k" data-i18n="rh_age_k">Roof age</span><div class="v"><span data-rh="age">8</span> <span data-i18n="rh_years">years</span></div></div>
+            <div><span class="k" data-i18n="rh_area_k">Roof area</span><div class="v">≈ <span data-rh="area">3,114</span> <span data-i18n="rh_sqft">sq. ft.</span></div></div>
+            <div><span class="k" data-i18n="rh_replace_k">Full replacement estimate</span><div class="v" data-rh="replace">$24,912</div></div>
+          </div>
+          <p style="margin:0" data-i18n="rh_verdict">Your score is 74, grade B, condition: Aging. At 8 years old, your roof is showing the wear the inspection documented, and without treatment the report projects replacement by about 2043. The good news is that this roof can still be treated instead of replaced: Revive + Fortify projects your score from 74 to 100 and pushes replacement out to about 2071, and Revive projects it to 86, with replacement around 2058. These are the two treatment options your report priced for your roof.</p>
+          <div class="rh-proj">
+            <span><span data-i18n="projA_lbl">Projected with Revive</span>: <b data-rh="reviveProj">86</b></span>
+            <span><span data-i18n="projB_lbl">Projected with Revive + Fortify</span>: <b data-rh="fortifyProj">100</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-block">
+      <h3 data-i18n="ch_h">Your score, side by side</h3>
+      <p class="chart-lede" data-i18n="ch_lede">One honest picture of where your roof stands today, and where each option in your report would place it. These are the projected scores from your Roof Health report, nothing added.</p>
+      <div class="bar-row"><span class="bar-lbl" data-i18n="ch_cur">Your roof today<small>Measured RH Score</small></span><div class="bar-track"><div class="bar-fill now" style="width:74%"></div></div><span class="bar-val">74</span></div>
+      <div class="bar-row"><span class="bar-lbl" data-i18n="ch_b">With Option B: Revive<small>Projected RH Score</small></span><div class="bar-track"><div class="bar-fill optb" style="width:86%"></div></div><span class="bar-val">86</span></div>
+      <div class="bar-row"><span class="bar-lbl" data-i18n="ch_a">With Option A: Revive + Fortify<small>Projected RH Score, recommended</small></span><div class="bar-track"><div class="bar-fill opta" style="width:100%"></div></div><span class="bar-val">100</span></div>
+      <h3 style="margin-top:22px" data-i18n="ch_tl_h">When would replacement come due?</h3>
+      <p class="chart-lede" data-i18n="ch_tl_lede">Your report projects a replacement year for each path. The question most homeowners ask next is simple: how much time does each choice actually buy me?</p>
+      <div class="tl">
+        <div class="tl-row"><span class="bar-lbl" data-i18n="ch_tl_0">No treatment<small>Report projection</small></span><div class="tl-track"><span class="tl-dot now" style="left:4%"></span></div><span class="bar-val">2043</span></div>
+        <div class="tl-row"><span class="bar-lbl" data-i18n="ch_tl_b">With Option B: Revive<small>Report projection</small></span><div class="tl-track"><span class="tl-dot" style="left:44%"></span></div><span class="bar-val">2058</span></div>
+        <div class="tl-row"><span class="bar-lbl" data-i18n="ch_tl_a">With Option A: Revive + Fortify<small>Report projection</small></span><div class="tl-track"><span class="tl-dot opta" style="left:84%"></span></div><span class="bar-val">2071</span></div>
+        <div class="tl-scale"><span>2040</span><span>2055</span><span>2070</span><span>2080</span></div>
+      </div>
+    </div>
+    <div class="card chart-block">
+      <h3 data-i18n="rh_what_h">What is the RH Score, exactly?</h3>
+      <p data-i18n="rh_what_p">The RH Score is a 0 to 100 health grade for your roof, produced by your Roof Health evaluation. It brings the condition of your granules, the flexibility of your shingles and the state of the surface into one measured number, so the recommendation that follows comes from data, not from an opinion. Your score today is 74, grade B, condition: Aging. It is the same score your inspector&rsquo;s findings below help explain.</p>
+      <p style="margin-bottom:0" data-i18n="rh_climate_p">The score also weighs what your roof lives with here in Central Florida: the intense sun and UV, the heat and humidity, and the wind and driving rain of storm season, the same forces covered in the Florida numbers section above. That climate is why an 8 year old roof here can measure very differently from an 8 year old roof somewhere milder, and why your report tracks condition, not just age.</p>
+    </div>
+    <div class="card rh-video">
+      <a class="video-link-card" href="https://rhscore.com/v/F7R7GXGGDY" target="_blank" rel="noopener">
+        <img class="video-link-bg" src="assets/a13-871e94a5.jpg" alt="" />
+        <span class="video-link-overlay" aria-hidden="true"></span>
+        <span class="video-link-content">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#241300" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="video-link-title" data-i18n="rh_vid_h">Watch how it works: the GoNano presentation</span>
+          <span class="video-link-text" data-i18n="rh_vid_p">GoNano&rsquo;s own short presentation explains how asphalt shingles age and how its treatment protects them.</span>
+          <span class="video-duration">8 min</span>
+        </span>
+      </a>
+    </div>
+  </section>
+  <!-- ===== Independent inspection findings (TrustLink, LLC) ===== -->
+  <section id="inspeccion">
+    <div class="sec-head">
+      <span class="num" data-i18n="insp_num">07: Independent inspection</span>
+      <h2 data-i18n="insp_h2">What the independent inspection found</h2>
+      <p class="lede" data-i18n="insp_lede">Your roof was inspected on December 5, 2026 by Juan Bautista, an InterNACHI Certified Home Inspector with TrustLink, LLC, an independent third-party inspection company. These are his documented findings, with the photos taken during that inspection.</p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="glance" style="margin-bottom:14px">
+        <div><span class="k" data-i18n="insp_f1k">Roof form</span><div class="v" data-i18n="insp_f1v">Gable</div></div>
+        <div><span class="k" data-i18n="insp_f2k">Covering</span><div class="v" data-i18n="insp_f2v">Asphalt shingles</div></div>
+        <div><span class="k" data-i18n="insp_f3k">Pitch</span><div class="v" data-i18n="insp_f3v">Less than 6:12</div></div>
+        <div><span class="k" data-i18n="insp_f4k">Roof age</span><div class="v" data-i18n="insp_f4v">8 years</div></div>
+      </div>
+      <p data-i18n="insp_facts_p"><strong>Remaining useful life: 12 years</strong>, per the inspector. Penetrations documented: plumbing vent stack, gooseneck exhaust vents, static attic vents and the solar panel mounting penetrations. Gutters, flashings, soffits and fascias were found in generally good condition.</p>
+      <h3 style="font-size:1.08rem;margin-bottom:8px" data-i18n="insp_find_h">The inspector&rsquo;s three findings</h3>
+      <ol class="next-steps" style="margin-bottom:0">
+        <li><span class="n">1</span><span data-i18n="insp_1">Moderate granule loss observed on the roof coverings.</span></li>
+        <li><span class="n">2</span><span data-i18n="insp_2">Minor granule loss exposing the underlying asphalt mat.</span></li>
+        <li><span class="n">3</span><span data-i18n="insp_3">Lifted and unsealed shingles: one or more shingles in a lifted, unsealed condition, which may increase the potential for wind uplift and moisture intrusion if left uncorrected. The inspector recommends evaluation and correction by a qualified roofing contractor.</span></li>
+      </ol>
+    </div>
+    <div class="vis-grid">
+      <article class="vis-card">
+        <figure><img src="assets/a14-4582b97a.jpg" alt="Close-up of shed shingle granules accumulated along roof flashing, with worn bare patches on the shingles" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p1t">Granule loss at the flashing</h3>
+          <p data-i18n="insp_p1p">Shed granules collected along the flashing, the protective surface of the shingles wearing away.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a15-d1090549.jpg" alt="Close-up of asphalt shingles with worn patches where granules are missing and the underlying asphalt mat shows" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p2t">Granule wear patches</h3>
+          <p data-i18n="insp_p2p">Patches where granule loss exposes the underlying asphalt mat.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a16-1b6db9d6.jpg" alt="Close-up of a lifted, unsealed shingle edge on the roof slope" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p3t">Lifted shingle edge</h3>
+          <p data-i18n="insp_p3p">A shingle edge lifted and unsealed, open to wind uplift and wind-driven rain.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a17-369a9451.jpg" alt="A loose shingle being lifted by hand, showing that its seal has failed" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p4t">Loose shingle</h3>
+          <p data-i18n="insp_p4p">This shingle lifts by hand: its sealant bond has failed.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a18-fcba42f1.jpg" alt="Loose ridge cap shingles being lifted by hand at the peak of the roof" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p5t">Loose ridge cap</h3>
+          <p data-i18n="insp_p5p">The ridge cap is loose and lifts by hand at the peak of the roof.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a19-95f1c34a.jpg" alt="Exposed roofing nail under a lifted shingle" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p6t">Exposed nail</h3>
+          <p data-i18n="insp_p6p">Under a lifted shingle, an exposed nail: a direct path for water.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a20-6abdd103.jpg" alt="Displaced and misaligned shingles in the field of the roof" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p7t">Displaced shingles</h3>
+          <p data-i18n="insp_p7p">Shingles displaced and out of alignment in the field of the roof.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a21-610548ce.jpg" alt="Roof valley where two shingle slopes meet, with fasteners visible on one slope" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_p8t">The valley</h3>
+          <p data-i18n="insp_p8p">The valley where two slopes meet, with fasteners visible on one slope.</p>
+        </div>
+      </article>
+    </div>
+    <h3 style="font-size:1.2rem;margin:6px 0 14px" data-i18n="insp_gal_h">Your roof, as documented in the inspection</h3>
+    <div class="vis-grid">
+      <article class="vis-card">
+        <figure><img src="assets/a22-a6bb1d7e.jpg" alt="Front roof slope of the home, documented during the inspection" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_g1t">Front slope</h3>
+          <p data-i18n="insp_g1p">The main front slope, documented during the inspection.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a23-4ed03a47.jpg" alt="Roof slope with the solar panel array installed on it" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_g2t">The solar slope</h3>
+          <p data-i18n="insp_g2p">One slope carries a solar panel array, with its mounting penetrations.</p>
+        </div>
+      </article>
+      <article class="vis-card">
+        <figure><img src="assets/a24-0791b145.jpg" alt="Roof ridge line and attic vents viewed from the roof" loading="lazy" /></figure>
+        <div class="vis-body">
+          <h3 data-i18n="insp_g3t">Ridge and vents</h3>
+          <p data-i18n="insp_g3p">The ridge line and the roof vents, seen from above.</p>
+        </div>
+      </article>
+    </div>
+    <div class="cost-note">
+      <p data-i18n="insp_solar"><b>Your solar panels:</b> one slope of your roof carries a solar panel array, visible in the photos above. The treatment application is coordinated around the panels and their mounting penetrations, and those penetration points are checked and sealed as part of the tune-up.</p>
+    </div>
+  </section>
+  <!-- ===== The problem ===== -->
+  <section id="problema">
+    <div class="sec-head">
+      <span class="num" data-i18n="prob_num">08: The problem</span>
+      <h2 data-i18n="prob_h2">So what does all of this add up to?</h2>
+      <p class="lede" data-i18n="prob_lede">You have seen your condition. A reasonable next question is: what happens if I simply leave it as it is? This section puts the findings together, plainly, so you can weigh that choice with the same information we have.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-card">
+        <h3 data-i18n="prob1_t">What the inspection identified</h3>
+        <ul>
+          <li data-i18n="prob1_a">Moderate granule loss across the roof covering, with patches where the asphalt mat underneath is already exposed.</li>
+          <li data-i18n="prob1_b">Shingles lifted and unsealed, including a loose ridge cap and an exposed nail under a lifted shingle.</li>
+          <li data-i18n="prob1_c">An RH Score of 74, grade B, condition: Aging, on a roof that is 8 years old, with 12 years of remaining useful life per the inspector.</li>
+        </ul>
+      </div>
+      <div class="prob-card">
+        <h3 data-i18n="prob2_t">What tends to happen if nothing is done</h3>
+        <p data-i18n="prob2_p">None of these findings is an emergency today, and it is worth saying that clearly. The pattern the inspector documented is a gradual one: granules keep shedding, unsealed edges stay open to wind and wind-driven rain, and moisture finds the small openings first. Left uncorrected, the report projects replacement by about 2043, and small openings are how the interior damage described earlier in this proposal usually begins, in ceilings, insulation and drywall, long before a drip is ever seen inside.</p>
+      </div>
+    </div>
+    <div class="cost-note" style="margin-top:16px">
+      <p data-i18n="prob3_p"><b>The comparison that frames the decision:</b> a full replacement is estimated at $24,912 in your report. The options priced for your roof are $4,204 for Option A (Revive + Fortify) and $3,114 for Option B (Revive), with the soft wash and tune-up included at no charge under the Year-End Closeout Offer. Whether either option makes sense for you is your call. Our job here is only to make sure the numbers in front of you are complete and honest.</p>
+    </div>
+  </section>
 
   <!-- ===== 5. EWPS ===== -->
   <section id="ewps">
     <div class="sec-head">
-      <span class="num" data-i18n="s4_num">05: The system</span>
+      <span class="num" data-i18n="s4_num">09: The solution</span>
       <h2 data-i18n="s4_h2">The Extreme Weather Protection System</h2>
-      <p class="lede" data-i18n="s4_lede">One complete system, offered as <strong>an alternative and an option</strong>, never a requirement. Your roof&rsquo;s real condition decides which steps apply.</p>
+      <p class="lede" data-i18n="s4_lede">If the problem section raised a question in your mind, it is probably this one: what would actually be done about it? Here is the complete system, step by step, offered as <strong>an alternative and an option</strong>, never a requirement. Your roof&rsquo;s real condition decides which steps apply.</p>
     </div>
     <div class="steps">
-      <div class="step"><span class="badge">1</span><div><h3 data-i18n="st1_t">Inspection + RH Score</h3><p data-i18n="st1_p">A certified roof inspector evaluates your roof; you receive your RH Score report with photos and findings.</p></div><figure class="step-photo"><img src="assets/img-04.jpg" alt="Roof Logix FL inspector in a purple branded uniform reviewing roof inspection photos and RH Score findings on a tablet with the homeowner in front of her home" /></figure></div>
-      <div class="step"><span class="badge">2</span><div><h3><span data-i18n="st2_t">Soft wash</span> <span class="tag" data-i18n="tag_needed">If needed</span></h3><p data-i18n="st2_p">A no-pressure cleaning that removes algae, black streaks and organic buildup that trap moisture and deteriorate shingles, with your plants and surrounding surfaces protected.</p></div><figure class="step-photo"><img src="assets/img-05.jpg" alt="Before and after soft wash on a shingle roof: dark, algae-stained shingles on the left and the same roof clean and bright on the right, divided by an orange line" /></figure></div>
-      <div class="step"><span class="badge">3</span><div><h3><span data-i18n="st3_t">Tune-up</span> <span class="tag" data-i18n="tag_needed">If needed</span></h3><p data-i18n="st3_p">Preventive maintenance: sealing exposed fasteners and penetrations, servicing pipe boots and vents, securing lifted shingles, reviewing flashings and clearing drainage, the small points that become leaks when nobody looks.</p></div><figure class="step-photo"><img src="assets/img-06.jpg" alt="Technician sealing a pipe boot penetration on a shingle roof with a caulk gun during a roof tune-up" /></figure></div>
-      <div class="step"><span class="badge">4</span><div><h3><span data-i18n="st4_t">GoNano treatment</span> <span class="tag" data-i18n="tag_qual">Only if your roof qualifies</span></h3><p data-i18n="st4_p">A penetrating nanotechnology treatment selected according to your report. GoNano backs its product with a <strong>written warranty of up to 10, 15, or 20 years, depending on your roof&rsquo;s condition</strong>, when installed by certified installers and registered as required.</p></div><figure class="step-photo"><img src="assets/img-07.jpg" alt="Real Roof Logix FL job photo: technician in branded purple shirt spraying the GoNano treatment onto a shingle roof with a backpack sprayer" /></figure></div>
-      <div class="step"><span class="badge">5</span><div><h3 data-i18n="st5_t">Final inspection + wind mitigation</h3><p data-i18n="st5_p">Seven days after application, a final inspection verifies the result, and your wind mitigation documentation is prepared for you to submit to your insurer.</p></div><figure class="step-photo"><img src="assets/img-08.jpg" alt="Independent third-party inspector in plain, unbranded clothing, no Roof Logix uniform, photographing a pipe boot on a shingle roof during the final inspection and wind mitigation documentation" /></figure></div>
-      <div class="step"><span class="badge">6</span><div><h3 data-i18n="st6_t">Annual inspections</h3><p data-i18n="st6_p">Yearly check-ups so small problems are caught early, every year.</p></div><figure class="step-photo"><img src="assets/img-09.jpg" alt="Roof Logix FL specialist in a branded purple uniform reviewing the annual inspection roof photos on a tablet with the homeowner" /></figure></div>
+      <div class="step"><span class="badge">1</span><div><h3 data-i18n="st1_t">Inspection + RH Score</h3><p data-i18n="st1_p">A certified roof inspector evaluates your roof; you receive your RH Score report with photos and findings.</p></div><figure class="step-photo"><img src="assets/a25-fa6c192e.jpg" alt="Roof Logix FL inspector in a purple branded uniform reviewing roof inspection photos and RH Score findings on a tablet with the homeowner in front of her home" /></figure></div>
+      <div class="step"><span class="badge">2</span><div><h3><span data-i18n="st2_t">Soft wash</span> <span class="tag" data-i18n="tag_needed">If needed</span></h3><p data-i18n="st2_p">A no-pressure cleaning process, done in stages: the roof is pre-wetted and treated with a soft wash solution that loosens algae, black streaks and organic buildup, the buildup is gently rinsed away without pressure that could strip granules, and your plants, landscaping and surrounding surfaces are protected and rinsed throughout. It removes what traps moisture against your shingles, so the steps that follow start from a clean surface.</p></div><figure class="step-photo"><img src="assets/a26-d5b4dd42.jpg" alt="Before and after soft wash on a shingle roof: dark, algae-stained shingles on the left and the same roof clean and bright on the right, divided by an orange line" /></figure></div>
+      <div class="step"><span class="badge">3</span><div><h3><span data-i18n="st3_t">Tune-up</span> <span class="tag" data-i18n="tag_needed">If needed</span></h3><p data-i18n="st3_p">Preventive maintenance, done point by point across the whole roof: exposed fasteners and penetrations are checked and sealed, pipe boots and vents are serviced, lifted shingles are resealed and secured, flashings are reviewed and resealed where needed, and valleys and drainage are cleared, the small points that become leaks when nobody looks. The full checklist is laid out right below this system overview.</p></div><figure class="step-photo"><img src="assets/a27-b49ab153.jpg" alt="Technician sealing a pipe boot penetration on a shingle roof with a caulk gun during a roof tune-up" /></figure></div>
+      <div class="step"><span class="badge">4</span><div><h3><span data-i18n="st4_t">GoNano treatment</span> <span class="tag" data-i18n="tag_qual">Only if your roof qualifies</span></h3><p data-i18n="st4_p">A penetrating nanotechnology treatment selected according to your report. GoNano backs its product with a <strong>written warranty of up to 10, 15, or 20 years, depending on your roof&rsquo;s condition</strong>, when installed by certified installers and registered as required.</p></div><figure class="step-photo"><img src="assets/a28-1b36c596.jpg" alt="Real Roof Logix FL job photo: technician in branded purple shirt spraying the GoNano treatment onto a shingle roof with a backpack sprayer" /></figure></div>
+      <div class="step"><span class="badge">5</span><div><h3 data-i18n="st5_t">Final inspection + wind mitigation</h3><p data-i18n="st5_p">Seven days after application, a final inspection verifies the result, and your wind mitigation documentation is prepared for you to submit to your insurer.</p></div><figure class="step-photo"><img src="assets/a29-7e500ad3.jpg" alt="Independent third-party inspector in plain, unbranded clothing, no Roof Logix uniform, photographing a pipe boot on a shingle roof during the final inspection and wind mitigation documentation" /></figure></div>
+      <div class="step"><span class="badge">6</span><div><h3 data-i18n="st6_t">Annual inspections</h3><p data-i18n="st6_p">Yearly check-ups so small problems are caught early, every year.</p></div><figure class="step-photo"><img src="assets/a30-0c9fca3e.jpg" alt="Roof Logix FL specialist in a branded purple uniform reviewing the annual inspection roof photos on a tablet with the homeowner" /></figure></div>
+    </div>
+  
+    <div class="sol-detail">
+      <h3 data-i18n="tu_h">The tune-up, step by step</h3>
+      <p class="sol-lede" data-i18n="tu_lede">Homeowners often ask what a tune-up actually includes, beyond the name. Think of it as preventive maintenance for the parts of a roof that wear first. On your roof, the crew works through this checklist:</p>
+      <ul class="sol-steps">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu1">Every exposed fastener is checked, and any nail or screw that has backed out is reset and sealed.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu2">Pipe boots and vent penetrations are inspected, serviced and sealed where the material has aged.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu3">Lifted or unsealed shingles, like the ones your inspector photographed, are resealed and secured.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu4">Loose ridge cap shingles are secured along the peak of the roof.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu5">Flashings at walls, valleys and transitions are reviewed, and sealant is renewed where it has cracked or separated.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu6">Valleys and drainage paths are cleared of debris so water sheds the way it should.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu7">The solar panel mounting penetrations on your roof are checked and sealed.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="tu8">Anything found that maintenance cannot correct is documented for you, with photos, before any further recommendation is made.</span></li>
+      </ul>
+    </div>
+    <div class="sol-detail">
+      <h3 data-i18n="pb_h">Where leaks usually start: the vent pipes, and Perma-Boot</h3>
+      <p class="sol-lede" data-i18n="pb_lede">Ask roofers where most leaks begin and one answer comes up again and again: the rubber gasket around the vent pipes. It is a small part doing an important job, and it is usually the first part of the roof to wear out.</p>
+      <p data-i18n="pb_p1">A standard pipe boot seals the vent pipe with a rubber gasket. Sun and heat dry that rubber out until it cracks and splits, and once it does, every rain has a direct path down the pipe and into the roof. Your own inspection photos show how penetrations age, and the part by part section above shows a split boot up close.</p>
+      <p data-i18n="pb_p2">The Perma-Boot was designed to remove that weak point. It is a patented, gasketless system with no rubber gasket to dry out or crack, built from a UV-stabilized polymer, and it installs in minutes, with no tools and without removing any shingles. According to the manufacturer, it is guaranteed for the life of your shingles.</p>
+      <div class="pb-parts">
+        <div class="pb-part"><h4 data-i18n="pb1_t">1. The cap</h4><p data-i18n="pb1_p">The top piece that sheds water over the pipe opening and shields the joint below from sun and rain.</p></div>
+        <div class="pb-part"><h4 data-i18n="pb2_t">2. The pivot</h4><p data-i18n="pb2_p">The middle piece, which adjusts to the pitch of your roof so the system sits correctly on the slope.</p></div>
+        <div class="pb-part"><h4 data-i18n="pb3_t">3. The base</h4><p data-i18n="pb3_p">The bottom piece that seats over the existing flashing and pipe, completing the seal without disturbing the shingles around it.</p></div>
+      </div>
+      <p style="margin-bottom:0" data-i18n="pb_p3">Where a vent pipe boot on your roof calls for it, this is the long-life solution fitted during the tune-up. The manufacturer&rsquo;s full specification sheet is available to download in the warranties section below, so you can read exactly what the product is before deciding anything.</p>
     </div>
   </section>
-
   <!-- ===== 6. Why GoNano ===== -->
   <section id="why-gonano">
     <div class="sec-head">
-      <span class="num" data-i18n="gonano_num">06: Why GoNano</span>
+      <span class="num" data-i18n="gonano_num">10: Why GoNano</span>
       <h2 data-i18n="gonano_h2">Why GoNano?</h2>
       <p class="lede" data-i18n="gonano_lede">The system you just read about is the process. GoNano is one step inside it, and it earns its own explanation, because this is the step where a clean, repaired roof becomes a protected one.</p>
     </div>
     <div class="card gonano-card">
       <div class="gonano-split">
         <figure class="gonano-photo">
-          <img src="assets/img-02.png" alt="Illustration of a two-story home at dusk surrounded by a glowing purple protective dome, representing the GoNano penetrating shield around the house" />
+          <img src="assets/a31-e9aeabbf.png" alt="Illustration of a two-story home at dusk surrounded by a glowing purple protective dome, representing the GoNano penetrating shield around the house" />
           <figcaption data-i18n="gonano_caption">Protection from within: the GoNano treatment works inside the shingle, an invisible shield around your home, not a coating on top of it.</figcaption>
         </figure>
         <div>
@@ -1024,11 +1379,10 @@
       <p class="fineprint" data-i18n="lab_src">Source: GoNano white paper and product literature, as summarized in Roof Saver magazine. Test designations are those reported by GoNano; Roof Logix FL did not conduct these tests.</p>
     </div>
   </section>
-
   <!-- ===== 7. Videos ===== -->
   <section id="videos">
     <div class="sec-head">
-      <span class="num" data-i18n="s5_num">07: Watch</span>
+      <span class="num" data-i18n="s5_num">11: Watch</span>
       <h2 data-i18n="s5_h2">Two short videos we prepared for you</h2>
     </div>
     <div class="video-grid">
@@ -1046,11 +1400,10 @@
       </a>
     </div>
   </section>
-
   <!-- ===== 7. Florida law, in plain English (from Roof Saver magazine) ===== -->
   <section id="ley-florida">
     <div class="sec-head">
-      <span class="num" data-i18n="law_num">08: Florida law</span>
+      <span class="num" data-i18n="law_num">12: Florida law</span>
       <h2 data-i18n="law_h2">Florida law, in plain English</h2>
       <p class="lede" data-i18n="law_lede">Florida law gives homeowners more protection than many people realize. Roof age by itself does not automatically justify cancellation or forced replacement.</p>
     </div>
@@ -1065,206 +1418,27 @@
     </div>
     <p class="fineprint" data-i18n="law_src">Sources: Florida Statutes §627.7011, §627.711 and §627.0629; Florida Office of Insurance Regulation mitigation resources. General information only, not legal or insurance advice; your insurer makes its own coverage decisions.</p>
   </section>
-
-  <!-- ===== Independent inspection findings (TrustLink, LLC) ===== -->
-  <section id="inspeccion">
+  <!-- ===== 10. What you can expect ===== -->
+  <section id="esperar">
     <div class="sec-head">
-      <span class="num" data-i18n="insp_num">09: Independent inspection</span>
-      <h2 data-i18n="insp_h2">What the independent inspection found</h2>
-      <p class="lede" data-i18n="insp_lede">Your roof was inspected on December 5, 2026 by Juan Bautista, an InterNACHI Certified Home Inspector with TrustLink, LLC, an independent third-party inspection company. These are his documented findings, with the photos taken during that inspection.</p>
+      <span class="num" data-i18n="s8_num">13: The process</span>
+      <h2 data-i18n="s8_h2">What you can expect</h2>
     </div>
-    <div class="card" style="margin-bottom:16px">
-      <div class="glance" style="margin-bottom:14px">
-        <div><span class="k" data-i18n="insp_f1k">Roof form</span><div class="v" data-i18n="insp_f1v">Gable</div></div>
-        <div><span class="k" data-i18n="insp_f2k">Covering</span><div class="v" data-i18n="insp_f2v">Asphalt shingles</div></div>
-        <div><span class="k" data-i18n="insp_f3k">Pitch</span><div class="v" data-i18n="insp_f3v">Less than 6:12</div></div>
-        <div><span class="k" data-i18n="insp_f4k">Roof age</span><div class="v" data-i18n="insp_f4v">8 years</div></div>
-      </div>
-      <p data-i18n="insp_facts_p"><strong>Remaining useful life: 12 years</strong>, per the inspector. Penetrations documented: plumbing vent stack, gooseneck exhaust vents, static attic vents and the solar panel mounting penetrations. Gutters, flashings, soffits and fascias were found in generally good condition.</p>
-      <h3 style="font-size:1.08rem;margin-bottom:8px" data-i18n="insp_find_h">The inspector&rsquo;s three findings</h3>
-      <ol class="next-steps" style="margin-bottom:0">
-        <li><span class="n">1</span><span data-i18n="insp_1">Moderate granule loss observed on the roof coverings.</span></li>
-        <li><span class="n">2</span><span data-i18n="insp_2">Minor granule loss exposing the underlying asphalt mat.</span></li>
-        <li><span class="n">3</span><span data-i18n="insp_3">Lifted and unsealed shingles: one or more shingles in a lifted, unsealed condition, which may increase the potential for wind uplift and moisture intrusion if left uncorrected. The inspector recommends evaluation and correction by a qualified roofing contractor.</span></li>
-      </ol>
-    </div>
-    <div class="vis-grid">
-      <article class="vis-card">
-        <figure><img src="assets/img-10.jpg" alt="Close-up of shed shingle granules accumulated along roof flashing, with worn bare patches on the shingles" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p1t">Granule loss at the flashing</h3>
-          <p data-i18n="insp_p1p">Shed granules collected along the flashing, the protective surface of the shingles wearing away.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-11.jpg" alt="Close-up of asphalt shingles with worn patches where granules are missing and the underlying asphalt mat shows" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p2t">Granule wear patches</h3>
-          <p data-i18n="insp_p2p">Patches where granule loss exposes the underlying asphalt mat.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-12.jpg" alt="Close-up of a lifted, unsealed shingle edge on the roof slope" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p3t">Lifted shingle edge</h3>
-          <p data-i18n="insp_p3p">A shingle edge lifted and unsealed, open to wind uplift and wind-driven rain.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-13.jpg" alt="A loose shingle being lifted by hand, showing that its seal has failed" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p4t">Loose shingle</h3>
-          <p data-i18n="insp_p4p">This shingle lifts by hand: its sealant bond has failed.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-14.jpg" alt="Loose ridge cap shingles being lifted by hand at the peak of the roof" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p5t">Loose ridge cap</h3>
-          <p data-i18n="insp_p5p">The ridge cap is loose and lifts by hand at the peak of the roof.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-15.jpg" alt="Exposed roofing nail under a lifted shingle" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p6t">Exposed nail</h3>
-          <p data-i18n="insp_p6p">Under a lifted shingle, an exposed nail: a direct path for water.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-16.jpg" alt="Displaced and misaligned shingles in the field of the roof" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p7t">Displaced shingles</h3>
-          <p data-i18n="insp_p7p">Shingles displaced and out of alignment in the field of the roof.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-17.jpg" alt="Roof valley where two shingle slopes meet, with fasteners visible on one slope" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_p8t">The valley</h3>
-          <p data-i18n="insp_p8p">The valley where two slopes meet, with fasteners visible on one slope.</p>
-        </div>
-      </article>
-    </div>
-    <h3 style="font-size:1.2rem;margin:6px 0 14px" data-i18n="insp_gal_h">Your roof, as documented in the inspection</h3>
-    <div class="vis-grid">
-      <article class="vis-card">
-        <figure><img src="assets/img-18.jpg" alt="Front roof slope of the home, documented during the inspection" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_g1t">Front slope</h3>
-          <p data-i18n="insp_g1p">The main front slope, documented during the inspection.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-19.jpg" alt="Roof slope with the solar panel array installed on it" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_g2t">The solar slope</h3>
-          <p data-i18n="insp_g2p">One slope carries a solar panel array, with its mounting penetrations.</p>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-20.jpg" alt="Roof ridge line and attic vents viewed from the roof" loading="lazy" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="insp_g3t">Ridge and vents</h3>
-          <p data-i18n="insp_g3p">The ridge line and the roof vents, seen from above.</p>
-        </div>
-      </article>
-    </div>
-    <div class="cost-note">
-      <p data-i18n="insp_solar"><b>Your solar panels:</b> one slope of your roof carries a solar panel array, visible in the photos above. The treatment application is coordinated around the panels and their mounting penetrations, and those penetration points are checked and sealed as part of the tune-up.</p>
+    <div class="expect-list">
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e1_t">1. Free evaluation</h3><p data-i18n="e1_p">We inspect your roof, take photos and document its condition.</p></div></div>
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e2_t">2. Your report and recommendation</h3><p data-i18n="e2_p">You receive your RH Score report and a clear recommendation, which may be &ldquo;nothing needed,&rdquo; maintenance, treatment, repair, or replacement. The decision is always yours, with no pressure.</p></div></div>
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e3_t">3. Scheduling and simple preparation</h3><p data-i18n="e3_p">We coordinate a service date that works for you and send simple preparation guidelines (pets indoors, driveway and work areas clear, movable items away from the home, windows and doors closed during service).</p></div></div>
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e4_t">4. Service day</h3><p data-i18n="e4_p">The agreed work is performed; we review the completed work with you and point out the areas addressed.</p></div></div>
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e5_t">5. Final inspection, 7 days after treatment</h3><p data-i18n="e5_p">We return to confirm your roof&rsquo;s condition and that everything is in proper order.</p></div></div>
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e6_t">6. Wind mitigation documentation</h3><p data-i18n="e6_p">Your documentation package is prepared for submission to your insurance company.</p></div></div>
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e7_t">7. Your records</h3><p data-i18n="e7_p">Warranty kit (when applicable), photos and documents in your customer portal.</p></div></div>
+      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e8_t">8. Annual inspections</h3><p data-i18n="e8_p">We check in every year to keep your roof on track.</p></div></div>
     </div>
   </section>
-
-  <!-- ===== 8. Your roof part by part ===== -->
-  <section id="techo">
-    <div class="sec-head">
-      <span class="num" data-i18n="s6_num">10: Your roof, part by part</span>
-      <h2 data-i18n="s6_h2">Where leaks start, and how the system addresses them</h2>
-      <p class="lede" data-i18n="s6_lede">Nine common findings, shown up close, what goes wrong at each one, and how the system addresses it, so you can recognize it on your own roof.</p>
-    </div>
-    <div class="vis-grid">
-      <article class="vis-card">
-        <figure><img src="assets/img-21.jpg" alt="Close-up of damaged chimney flashing on a shingle roof: rusted, cracked metal flashing pulling away from the brick chimney, with failed sealant leaving a gap where water enters" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c1_t">Damaged flashing</h3>
-          <p class="vis-wrong" data-i18n="c1_wrong">Metal transitions crack or separate, the #1 entry point for water at walls, chimneys and valleys. On this chimney the flashing is rusted through, its sealant has failed and it is pulling away from the brick, leaving an open gap for water.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c1_fix">Inspected and reviewed at evaluation; sealed or corrected in the tune-up, so the transition sheds water again.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-22.jpg" alt="Close-up of a damaged vent pipe on a shingle roof: the rubber pipe boot around the white vent pipe is cracked, split and crumbling, leaving a gap where water can enter" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c2_t">Damaged vent pipes</h3>
-          <p class="vis-wrong" data-i18n="c2_wrong">Rubber gaskets dry out and crack with age and sun, the most common cause of roof leaks. This boot has split open around the pipe, so every rain runs straight down the gap.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c2_fix">Inspected at evaluation; serviced in the tune-up; long-life Perma-Boot solutions where appropriate.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-23.jpg" alt="Roof valley packed with accumulated dead leaves and debris between two shingle roof planes" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c3_t">Debris in the valleys</h3>
-          <p class="vis-wrong" data-i18n="c3_wrong">Leaves and debris collect where roof planes meet and stay wet. As that debris decomposes, it holds moisture against the roof, works its way under the shingles and rots the wood decking underneath.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c3_fix">Cleared and checked at cleaning and tune-up, so the valleys drain the way they should.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-24.jpg" alt="Close-up of granule loss on real asphalt shingles: dark worn patches where the protective granules are gone and the fiberglass mat shows at the shingle edge, next to fully granulated shingles" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c4_t">Granule loss</h3>
-          <p class="vis-wrong" data-i18n="c4_wrong">Aging shingles shed the granules that protect them from UV and weather. Here the edge of the shingle is worn bare, with the fiberglass mat showing through, once the granules are gone, the shingle ages fast.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c4_fix">Measured in your RH Score; the treatment decision is based on this data.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-25.jpg" alt="Real shingle roof slope heavily stained with black algae streaks, with a pool cage visible at the edge, a dirty, algae-stained roof" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c5_t">Algae &amp; organic growth</h3>
-          <p class="vis-wrong" data-i18n="c5_wrong">Black streaks and organic growth trap moisture against the surface and accelerate deterioration.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c5_fix">Soft wash removes buildup without pressure damage; treatment helps protect the surface.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-26.jpg" alt="Close-up inside a roof gutter: a pile of dead leaves accumulated at the end of the channel, with dark sediment coating the bottom of the gutter" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c6_t">Gutters &amp; drainage</h3>
-          <p class="vis-wrong" data-i18n="c6_wrong">Clogged drainage backs water up under shingles. Leaves and dark sediment sitting in the channel keep water from flowing off the roof the way it should.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c6_fix">Debris removal and drainage cleaning so water sheds the way it should.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-27.jpg" alt="Close-up of a damaged asphalt shingle with a visible crack splitting across its surface" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c7_t">Lifted or damaged shingles</h3>
-          <p class="vis-wrong" data-i18n="c7_wrong">Wind lifts edges and tabs loosen, exposing the roof to wind-driven rain. A crack like this one splits the shingle open and lets water reach the layers underneath.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c7_fix">Loose shingles are secured during the tune-up to improve wind resistance; cracked or broken ones are documented in your evaluation for the right next step.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-28.jpg" alt="Close-up of an exposed roofing nail popped up through the surface of an asphalt shingle" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c8_t">Exposed fasteners</h3>
-          <p class="vis-wrong" data-i18n="c8_wrong">Nails and screws back out or rust, opening direct paths for water. This nail has popped up through the shingle surface, leaving an open hole every time it rains.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c8_fix">Preventive sealing of exposed fasteners and vulnerable penetrations during the tune-up.</p></div>
-        </div>
-      </article>
-      <article class="vis-card">
-        <figure><img src="assets/img-29.jpg" alt="Close-up of ridge cap shingles running along the sloped hip of a shingle roof" /></figure>
-        <div class="vis-body">
-          <h3 data-i18n="c9_t">Ridge caps</h3>
-          <p class="vis-wrong" data-i18n="c9_wrong">The cap shingles along the ridge and hips take the worst of the sun and the wind. When they crack, curl or lift, water gets in at the very peak of the roof, where the slopes meet.</p>
-          <div class="vis-fix"><span class="lbl" data-i18n="lbl_fix">How it&rsquo;s addressed</span><p data-i18n="c9_fix">Inspected at evaluation along the full ridge line; loose caps are secured, and damaged ones are flagged for correction.</p></div>
-        </div>
-      </article>
-    </div>
-    <div class="cost-note">
-      <p data-i18n="cost_note"><b>The cost of doing nothing:</b> leaks start small → moisture gets trapped → hidden damage spreads → repair costs rise → interior damage (ceilings, insulation, drywall). Small issues don&rsquo;t stay small, they get worse. Maintenance now avoids major costs later.</p>
-    </div>
-  </section>
-
   <!-- ===== 9. Before & after ===== -->
   <section id="antes-despues">
     <div class="sec-head">
-      <span class="num" data-i18n="s7_num">11: Real work</span>
+      <span class="num" data-i18n="s7_num">14: Real work</span>
       <h2 data-i18n="s7_h2">Before &amp; after: real Roof Logix FL work</h2>
       <p class="lede" data-i18n="s7_lede">Real before-and-after results, browse the photos right here. In every photo, before is on the left and after is on the right. Use the arrows or dots to move through them.</p>
     </div>
@@ -1272,27 +1446,27 @@
       <div class="ba-viewport" id="baViewport" tabindex="0" role="group" aria-roledescription="carousel" data-i18n-aria="ba_carousel_label" aria-label="Before and after photo carousel, use the arrow keys or the buttons to browse">
         <div class="ba-track" id="baTrack">
           <figure class="ba-slide">
-            <img src="assets/img-30.jpg" alt="Before and after soft wash, close-up of a shingle roof: dark algae-stained shingles on the left, the same roof clean and bright on the right" />
+            <img src="assets/a32-62a7476f.jpg" alt="Before and after soft wash, close-up of a shingle roof: dark algae-stained shingles on the left, the same roof clean and bright on the right" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/img-31.jpg" alt="Before and after soft wash along a roof ridge: stained, streaked shingles on the left, clean uniform shingles on the right" loading="lazy" />
+            <img src="assets/a33-ad30a537.jpg" alt="Before and after soft wash along a roof ridge: stained, streaked shingles on the left, clean uniform shingles on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/img-32.jpg" alt="Before and after, aerial view of a large commercial shingle roof treated with GoNano NuRoof: dull stained roof on the left, refreshed roof on the right" loading="lazy" />
+            <img src="assets/a34-b1a7a6fe.jpg" alt="Before and after, aerial view of a large commercial shingle roof treated with GoNano NuRoof: dull stained roof on the left, refreshed roof on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/img-33.jpg" alt="Before and after, aerial view of a home: dark algae-stained shingle roof on the left, the same roof clean on the right" loading="lazy" />
+            <img src="assets/a35-e4b67daf.jpg" alt="Before and after, aerial view of a home: dark algae-stained shingle roof on the left, the same roof clean on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
           <figure class="ba-slide">
-            <img src="assets/img-34.jpg" alt="Before and after, top-down aerial view of a large home roof: weathered dark shingles on the left, restored even-toned shingles on the right" loading="lazy" />
+            <img src="assets/a36-66d0030e.jpg" alt="Before and after, top-down aerial view of a large home roof: weathered dark shingles on the left, restored even-toned shingles on the right" loading="lazy" />
             <span class="ba-tag before" data-i18n="ba_before">Before</span>
             <span class="ba-tag after" data-i18n="ba_after">After</span>
           </figure>
@@ -1307,29 +1481,10 @@
       <p class="ba-cap" id="baCap">Close-up: algae-stained shingles brought back to a clean, even finish.</p>
     </div>
   </section>
-
-  <!-- ===== 10. What you can expect ===== -->
-  <section id="esperar">
-    <div class="sec-head">
-      <span class="num" data-i18n="s8_num">12: The process</span>
-      <h2 data-i18n="s8_h2">What you can expect</h2>
-    </div>
-    <div class="expect-list">
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e1_t">1. Free evaluation</h3><p data-i18n="e1_p">We inspect your roof, take photos and document its condition.</p></div></div>
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e2_t">2. Your report and recommendation</h3><p data-i18n="e2_p">You receive your RH Score report and a clear recommendation, which may be &ldquo;nothing needed,&rdquo; maintenance, treatment, repair, or replacement. The decision is always yours, with no pressure.</p></div></div>
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e3_t">3. Scheduling and simple preparation</h3><p data-i18n="e3_p">We coordinate a service date that works for you and send simple preparation guidelines (pets indoors, driveway and work areas clear, movable items away from the home, windows and doors closed during service).</p></div></div>
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e4_t">4. Service day</h3><p data-i18n="e4_p">The agreed work is performed; we review the completed work with you and point out the areas addressed.</p></div></div>
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e5_t">5. Final inspection, 7 days after treatment</h3><p data-i18n="e5_p">We return to confirm your roof&rsquo;s condition and that everything is in proper order.</p></div></div>
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e6_t">6. Wind mitigation documentation</h3><p data-i18n="e6_p">Your documentation package is prepared for submission to your insurance company.</p></div></div>
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e7_t">7. Your records</h3><p data-i18n="e7_p">Warranty kit (when applicable), photos and documents in your customer portal.</p></div></div>
-      <div class="expect-item"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6b1fb5" stroke-width="3.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><h3 data-i18n="e8_t">8. Annual inspections</h3><p data-i18n="e8_p">We check in every year to keep your roof on track.</p></div></div>
-    </div>
-  </section>
-
   <!-- ===== 11. Testimonials ===== -->
   <section id="testimonios">
     <div class="sec-head">
-      <span class="num" data-i18n="s9_num">13: Homeowners</span>
+      <span class="num" data-i18n="s9_num">15: Homeowners</span>
       <h2 data-i18n="s9_h2">What homeowners say</h2>
     </div>
     <div class="testi-grid">
@@ -1346,13 +1501,48 @@
     </div>
     <p class="testi-note" data-i18n="s9_note">Homeowner experiences with Roof Logix FL. Any roofing work was performed by independent, Florida-licensed contractors.</p>
   </section>
+  <!-- ===== Warranties ===== -->
+  <section id="garantias">
+    <div class="sec-head">
+      <span class="num" data-i18n="gw_num">16: Your warranties</span>
+      <h2 data-i18n="gw_h2">What stands behind the work</h2>
+      <p class="lede" data-i18n="gw_lede">Before the numbers, one more fair question: if something goes wrong later, what exactly covers me, and who do I call? Three separate protections apply to this project, and each one is explained here in plain language, with the full documents ready to download.</p>
+    </div>
+    <div class="gw-grid">
+      <div class="gw-card">
+        <span class="gw-tag" data-i18n="gw_a_tag">GoNano product warranty</span>
+        <h3 data-i18n="gw_a_h">The GoNano warranty on your recommended treatment: Revive + Fortify, 12 years</h3>
+        <p data-i18n="gw_a_p1">Your recommended treatment, Revive + Fortify, carries GoNano&rsquo;s 12 year hybrid warranty. Hybrid is the word homeowners ask about most, so here it is in plain terms: a hybrid warranty gives you full coverage for a first period, and then a prorated share for the rest of the term, instead of ending all at once.</p>
+        <p data-i18n="gw_a_p2">For this warranty, that means 100% coverage in years 1 to 7, then a prorated percentage in years 8 to 12. If a covered failure occurs, the warranty provides a material allowance of $1.60 per square foot, up to $4,982 on your roof. The warranty is registered in your name within 30 days of application, and claims are filed directly with GoNano. The written warranty terms govern, and both GoNano documents are available to download below.</p>
+      </div>
+      <div class="gw-card">
+        <span class="gw-tag" data-i18n="gw_b_tag">Licensed contractor workmanship</span>
+        <h3 data-i18n="gw_b_h">Application workmanship warranty: 1 year</h3>
+        <p data-i18n="gw_b_p">Separate from the product warranty, the Florida-licensed roofing contractor who applies your treatment warrants its application workmanship for 1 year. If the application itself is at fault, that is the protection that responds, and it is provided by the licensed contractor performing the work.</p>
+      </div>
+      <div class="gw-card">
+        <span class="gw-tag" data-i18n="gw_c_tag">Roof Logix service warranty</span>
+        <h3 data-i18n="gw_c_h">Our soft wash service warranty</h3>
+        <p data-i18n="gw_c_p">Roof Logix stands behind its own soft wash service directly: if any area of your roof shows inadequate cleaning after the service, let us know in writing within 30 days and we will return and re-clean that area at no cost to you.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:1.15rem;margin-bottom:6px" data-i18n="gw_dl_h">Your warranty and product documents</h3>
+      <p style="margin-bottom:0" data-i18n="gw_dl_p">Read everything before you decide. These are the same documents referenced throughout this proposal.</p>
+      <div class="dl-row">
+        <a class="btn btn-purple" href="docs/gonano-warranty-terms-us.pdf" target="_blank" rel="noopener" download data-i18n="gw_dl1">Download the GoNano Warranty Terms (US)</a>
+        <a class="btn btn-ghost" href="docs/gonano-shingle-warranty-quick-reference-us.pdf" target="_blank" rel="noopener" download data-i18n="gw_dl2">Download the Shingle Warranty Quick Reference (US)</a>
+        <a class="btn btn-ghost" href="docs/perma-boot-spec-sheet.pdf" target="_blank" rel="noopener" download data-i18n="gw_dl3">Download the Perma-Boot specification sheet</a>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== 12. The math ===== -->
   <section id="costos">
     <div class="sec-head">
-      <span class="num" data-i18n="s10_num">14: The math</span>
+      <span class="num" data-i18n="s10_num">17: The math</span>
       <h2 data-i18n="s10_h2">The math most homeowners never see</h2>
-      <p class="lede" data-i18n="s10_lede">The price comparison, in one view, using <strong>the same numbers as your quote</strong>, for a roof of approx. <span data-rh="area">3,114</span> sq. ft. Your full results follow right after this comparison.</p>
+      <p class="lede" data-i18n="s10_lede">The price comparison, in one view, using <strong>the same numbers as your quote</strong>, for a roof of approx. <span data-rh="area">3,114</span> sq. ft. These are the same figures detailed in your condition section above.</p>
     </div>
     <div class="math-grid">
       <div class="math-card replace">
@@ -1363,142 +1553,20 @@
       <div class="math-card treat">
         <span class="lbl" data-i18n="m2_lbl">Year-End Closeout Offer: Revive + Fortify (recommended)</span>
         <div class="price" data-rh="pkgF">$4,204.00</div>
-        <p data-i18n="m2_p">Offer total for the complete package: the Revive + Fortify treatment at 50% off, with the soft wash and roof tune-up included at no charge, the same offer total detailed in your results, next.</p>
+        <p data-i18n="m2_p">Offer total for the complete package: the Revive + Fortify treatment at 50% off, with the soft wash and roof tune-up included at no charge, the same offer total detailed in your condition section above.</p>
       </div>
     </div>
     <div class="savings">
       <span class="big" data-rh="saveF">$20,708</span>
       <p data-i18n="savings_p"><strong>Potential upfront savings versus replacement, about 83% less.</strong> When a roof still qualifies for preservation, the homeowner avoids the largest cost drivers of replacement: demolition, landfill/disposal, full reinstallation labor and permit-driven scope.</p>
     </div>
-    <p class="fineprint" data-i18n="s10_fine">Treatment eligibility depends on actual roof condition, verified by inspection. The replacement figure is the full replacement estimate from your Roof Health report, and the package figure is the recommended package total from that same report, detailed line by line in your results, next.</p>
+    <p class="fineprint" data-i18n="s10_fine">Treatment eligibility depends on actual roof condition, verified by inspection. The replacement figure is the full replacement estimate from your Roof Health report, and the package figure is the recommended package total from that same report, detailed line by line in your condition section above.</p>
     <p class="offer-deadline-line"><span data-i18n="offer_title">Year-End Closeout Offer</span>: <span data-i18n="offer_deadline">Offer valid only through December 20, 2026</span></p>
   </section>
-
-  <!-- ===== Your Roof Health results (after The Math) ===== -->
-  <section id="resultados">
-    <div class="sec-head">
-      <span class="num" data-i18n="rh_num">15: Your results</span>
-      <h2 data-i18n="rh_h2">Your Roof Health Results</h2>
-      <p class="lede" data-i18n="rh_lede">You just saw the price comparison, now here is what the evaluation found on <strong>your</strong> roof: your measured score, your two treatment options with their real warranties, and your complete package price, the same numbers used in the math above.</p>
-    </div>
-    <div class="card">
-      <div class="rh-hero">
-        <div class="rh-score-big">
-          <span class="n" data-rh="score">74</span>
-          <span class="of" data-i18n="rh_of">RH SCORE / 100</span>
-          <span class="grade"><span data-i18n="rh_grade_lbl">Grade</span> <span data-rh="grade">B: Aging</span></span>
-        </div>
-        <div class="rh-main">
-          <div class="rh-stats">
-            <div><span class="k" data-i18n="rh_age_k">Roof age</span><div class="v"><span data-rh="age">8</span> <span data-i18n="rh_years">years</span></div></div>
-            <div><span class="k" data-i18n="rh_area_k">Roof area</span><div class="v">≈ <span data-rh="area">3,114</span> <span data-i18n="rh_sqft">sq. ft.</span></div></div>
-            <div><span class="k" data-i18n="rh_replace_k">Full replacement estimate</span><div class="v" data-rh="replace">$24,912</div></div>
-          </div>
-          <p style="margin:0" data-i18n="rh_verdict">Your score is 74, grade B, condition: Aging. At 8 years old, your roof is showing the wear the inspection documented, and without treatment the report projects replacement by about 2043. The good news is that this roof can still be treated instead of replaced: Revive + Fortify projects your score from 74 to 100 and pushes replacement out to about 2071, and Revive projects it to 86, with replacement around 2058. These are the two treatment options your report priced for your roof.</p>
-          <div class="rh-proj">
-            <span><span data-i18n="projA_lbl">Projected with Revive</span>: <b data-rh="reviveProj">86</b></span>
-            <span><span data-i18n="projB_lbl">Projected with Revive + Fortify</span>: <b data-rh="fortifyProj">100</b></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="card rh-video">
-      <a class="video-link-card" href="https://rhscore.com/v/F7R7GXGGDY" target="_blank" rel="noopener">
-        <img class="video-link-bg" src="assets/img-35.jpg" alt="" />
-        <span class="video-link-overlay" aria-hidden="true"></span>
-        <span class="video-link-content">
-          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#241300" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="video-link-title" data-i18n="rh_vid_h">Watch how it works: the GoNano presentation</span>
-          <span class="video-link-text" data-i18n="rh_vid_p">GoNano&rsquo;s own short presentation explains how asphalt shingles age and how its treatment protects them.</span>
-          <span class="video-duration">8 min</span>
-        </span>
-      </a>
-    </div>
-    <div class="opt-grid">
-      <div class="opt-card">
-        <h3>GoNano Revive</h3>
-        <div class="opt-price-lbl" data-i18n="offer_price_lbl">Offer price, 50% off</div>
-        <div class="opt-price"><s class="opt-regular" data-rh="reviveTotal">$6,228.00</s> <span data-rh="reviveOffer">$3,114.00</span></div>
-        <p class="opt-sub"><span data-rh="area">3,114</span> <span data-i18n="rh_sqft">sq. ft.</span> × <span data-rh="reviveRate">$2.00</span> <span data-i18n="opt_persf">per sq. ft.</span></p>
-        <p class="opt-sub" data-i18n="revive_rate_note">Regular price at the Revive rate from your RH Score report ($2.00/sq. ft.), shown struck through above. Your offer price is 50% off.</p>
-        <p class="opt-included" data-i18n="opt_included">Soft wash (value $934.20) and roof tune-up (value $899) included at no charge.</p>
-        <div class="opt-rows">
-          <div><span class="k" data-i18n="warr_lbl">Warranty</span><span class="v" data-i18n="warrA_type">10-year hybrid</span></div>
-          <div><span class="k" data-i18n="allow_lbl">Warranty material allowance</span><span class="v"><span data-rh="reviveAllow">$4,360</span> <span data-i18n="allowA_base">max in year 1 (base $1.40 / sq. ft.)</span></span></div>
-          <p class="allow-note" data-i18n="allow_note">The allowance is what the warranty pays toward material if a covered failure occurs, it is not the price you pay.</p>
-          <div><span class="k" data-i18n="warr_cov_lbl">Allowance schedule</span><span class="v" data-i18n="warrA_sched">Hybrid: the coverage percentage declines over the term (see the written warranty terms)</span></div>
-          <div><span class="k" data-i18n="impact_lbl">Impact resistance</span><span class="v" data-i18n="impactA">Class 3+</span></div>
-          <div><span class="k" data-i18n="proj_lbl">Projected RH Score</span><span class="v"><span data-rh="score">74</span> → <span data-rh="reviveProj">86</span></span></div>
-        </div>
-      </div>
-      <div class="opt-card rec">
-        <span class="opt-badge" data-i18n="opt_rec">Recommended</span>
-        <h3>GoNano Revive + Fortify</h3>
-        <div class="opt-price-lbl" data-i18n="offer_price_lbl">Offer price, 50% off</div>
-        <div class="opt-price"><s class="opt-regular" data-rh="fortifyTotal">$8,408.00</s> <span data-rh="fortifyOffer">$4,204.00</span></div>
-        <p class="opt-sub"><span data-rh="area">3,114</span> <span data-i18n="rh_sqft">sq. ft.</span> × <span data-rh="fortifyRate">$2.70</span> <span data-i18n="opt_persf">per sq. ft.</span></p>
-        <p class="opt-included" data-i18n="opt_included">Soft wash (value $934.20) and roof tune-up (value $899) included at no charge.</p>
-        <div class="opt-rows">
-          <div><span class="k" data-i18n="warr_lbl">Warranty</span><span class="v" data-i18n="warrB_type">12-year hybrid</span></div>
-          <div><span class="k" data-i18n="allow_lbl">Warranty material allowance</span><span class="v"><span data-rh="fortifyAllow">$4,982</span> <span data-i18n="allowB_base">max in year 1 (base $1.60 / sq. ft.)</span></span></div>
-          <p class="allow-note" data-i18n="allow_note">The allowance is what the warranty pays toward material if a covered failure occurs, it is not the price you pay.</p>
-          <div><span class="k" data-i18n="warr_cov_lbl">Allowance schedule</span><span class="v" data-i18n="warrB_sched">Hybrid: 100% coverage in years 1 to 7, then prorated</span></div>
-          <div><span class="k" data-i18n="impact_lbl">Impact resistance</span><span class="v" data-i18n="impactB">Class 3–4</span></div>
-          <div><span class="k" data-i18n="proj_lbl">Projected RH Score</span><span class="v"><span data-rh="score">74</span> → <span data-rh="fortifyProj">100</span></span></div>
-        </div>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <h3 style="font-size:1.2rem;margin-bottom:8px" data-i18n="warr_inc_h">What both warranties include</h3>
-      <ul class="warr-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w1">Premature peeling</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w2">Curling or warping</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w3">Water penetration through the treated shingle body</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w4">Free inspection + free re-treatment</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w5">Material allowance if re-treatment doesn&rsquo;t resolve it within 12 months</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w6">Cleaning of stains caused by product residue</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w7">Backstop if the shingle manufacturer denies a claim</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w8">Transferable once</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w9">Insurance certificate on request</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="w10">Claims filed within 60 days</span></li>
-      </ul>
-      <p class="fineprint" style="margin-top:14px" data-i18n="warr_hail"><strong>Hail damage is not covered</strong> by either warranty, that coverage exists only through the Fortify Elite rider.</p>
-      <p class="fineprint" data-i18n="warr_note">GoNano warranty terms v2.1. The warranty is registered in the homeowner&rsquo;s name within 30 days of application by the certified installer, and the written warranty document governs.</p>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <h3 style="font-size:1.2rem;margin-bottom:6px" data-i18n="pkg_h">Your complete package</h3>
-      <div class="pkg-row">
-        <div><span data-i18n="pkg_sw">Soft wash</span><span class="f"><span data-i18n="pkg_value_lbl">Value</span> <span data-rh="soft">$934.20</span> (<span data-rh="area">3,114</span> <span data-i18n="rh_sqft">sq. ft.</span> × $0.30)</span></div>
-        <span class="amt"><span class="included-badge" data-i18n="included_lbl">Included</span>$0.00</span>
-      </div>
-      <div class="pkg-row">
-        <div><span data-i18n="pkg_tu">Tune-up</span><span class="f"><span data-i18n="pkg_value_lbl">Value</span> $899.00 · <span data-i18n="pkg_tu_flat">Flat per job</span></span></div>
-        <span class="amt"><span class="included-badge" data-i18n="included_lbl">Included</span>$0.00</span>
-      </div>
-      <div class="pkg-row">
-        <div><span data-i18n="pkg_trF">Treatment: Revive + Fortify (recommended)</span><span class="f"><span data-rh="area">3,114</span> <span data-i18n="rh_sqft">sq. ft.</span> × <span data-rh="fortifyRate">$2.70</span> · <span data-i18n="off50_lbl">50% off</span></span></div>
-        <span class="amt"><s class="pkg-regular" data-rh="fortifyTotal">$8,408.00</s> <span data-rh="fortifyOffer">$4,204.00</span></span>
-      </div>
-      <div class="pkg-row total">
-        <span data-i18n="pkg_totalF">Offer total: Revive + Fortify</span>
-        <span><span class="amt" data-rh="pkgF">$4,204.00</span><span class="mo">≈ <span data-rh="moF">$145</span><span data-i18n="pkg_mo_sfx">/month (illustrative)</span></span></span>
-      </div>
-      <div class="pkg-row total">
-        <span data-i18n="pkg_totalR">Offer total: with Revive instead</span>
-        <span><span class="amt" data-rh="pkgR">$3,114.00</span><span class="mo">≈ <span data-rh="moR">$107</span><span data-i18n="pkg_mo_sfx">/month (illustrative)</span></span></span>
-      </div>
-      <p class="pkg-save"><span data-i18n="pkg_save_pre">Compared with a full replacement at</span> <b data-rh="replace">$24,912</b><span data-i18n="pkg_save_mid">, the recommended package saves you</span> <b data-rh="saveF">$20,708</b>.</p>
-      <p class="pkg-save"><span data-i18n="pkg_save_r">Compared with the same replacement, the Revive package saves you</span> <b data-rh="saveR">$21,798</b>.</p>
-      <p class="offer-deadline-line"><span data-i18n="offer_title">Year-End Closeout Offer</span>: <span data-i18n="offer_deadline">Offer valid only through December 20, 2026</span></p>
-      <p class="fineprint" style="margin-top:12px" data-i18n="dl_note">The complete report behind these numbers, findings, photos and measurements for your roof, is held by Roof Logix FL and available on request.</p>
-      <p class="fineprint" data-i18n="rh_fine">Offer prices are calculated from your RH Score report: the GoNano treatment at 50% off its per-square-foot rate, with the soft wash and the roof tune-up included at no charge. Plus applicable tax. Monthly figures are illustrative only, calculated at 14.50% APR over 36 months through Hearth, the provider example shown in the financing section; your actual options are confirmed at application.</p>
-    </div>
-  </section>
-
   <!-- ===== 13. Financing ===== -->
   <section id="financiamiento">
     <div class="sec-head">
-      <span class="num" data-i18n="s11_num">16: Financing</span>
+      <span class="num" data-i18n="s11_num">18: Financing</span>
       <h2 data-i18n="s11_h2">Financing available, through Hearth</h2>
       <p class="lede" data-i18n="s11_lede">Protect your home now and pay over time.</p>
     </div>
@@ -1521,22 +1589,20 @@
     </div>
     <p class="fineprint" data-i18n="s11_fine">All loans are subject to credit review and approval by Hearth&rsquo;s lending partners. Hearth is a technology company licensed as a broker (NMLS ID# 1628533); it does not make loans or credit decisions. Terms shown are the provider&rsquo;s published terms and may change, your actual options are confirmed at application.</p>
   </section>
-
   <!-- ===== 14. Repair / replacement ===== -->
   <section id="reparacion">
     <div class="sec-head">
-      <span class="num" data-i18n="s12_num">17: When more is needed</span>
+      <span class="num" data-i18n="s12_num">19: When more is needed</span>
       <h2 data-i18n="s12_h2">If your roof needs repair or replacement</h2>
     </div>
     <div class="card">
       <p style="margin-bottom:0" data-i18n="s12_p">Sometimes the honest answer is that maintenance or treatment is not enough. When your roof needs repair or replacement, that work is performed by <strong>independent, Florida-licensed roofing contractor partners</strong>, you contract directly with the licensed contractor, and we coordinate the process and documentation with you from start to finish. You will always know who is doing the work, under what license, and under what warranty.</p>
     </div>
   </section>
-
   <!-- ===== 15. Your preliminary proposal ===== -->
   <section id="propuesta">
     <div class="sec-head">
-      <span class="num" data-i18n="s13_num">18: Your proposal</span>
+      <span class="num" data-i18n="s13_num">20: Your proposal</span>
       <h2 data-i18n="s13_h2">Your preliminary proposal</h2>
     </div>
     <div class="proposal-card">
@@ -1572,23 +1638,10 @@
       </div>
     </div>
   </section>
-
-  <!-- ===== GoNano warranty documents (client downloads) ===== -->
-<div class="wrap">
-  <div class="offer-banner" role="note">
-    <span class="offer-kicker" data-i18n="warr_docs_t">Your GoNano warranty documents</span>
-    <p class="offer-text" data-i18n="warr_docs_p">Download the official GoNano warranty documents behind your treatment: the full warranty terms, and the quick reference guide for claims.</p>
-    <p class="offer-points">
-      <a class="btn btn-orange" href="docs/gonano-warranty-terms-us.pdf" target="_blank" rel="noopener" download><span data-i18n="warr_dl1">Download the full Warranty Terms (US)</span></a>
-      <a class="btn btn-ghost" href="docs/gonano-shingle-warranty-quick-reference-us.pdf" target="_blank" rel="noopener" download><span data-i18n="warr_dl2">Download the Shingle Warranty Quick Reference (US)</span></a>
-    </p>
-  </div>
-</div>
-
-<!-- ===== 16. Acceptance / engagement letter ===== -->
+  <!-- ===== 16. Acceptance / engagement letter ===== -->
   <section id="aceptar">
     <div class="sec-head">
-      <span class="num" data-i18n="acc_num">19: Acceptance</span>
+      <span class="num" data-i18n="acc_num">21: Acceptance</span>
       <h2 data-i18n="acc_h2">Ready to proceed?</h2>
       <p class="lede" data-i18n="acc_lede">Your evaluation is complete and you have seen your numbers above. This Year-End Closeout Offer is valid only through December 20, 2026. Getting started takes two signatures, in order, and step 1 is the one that reserves this offer and gets the work started.</p>
     </div>
@@ -1651,7 +1704,7 @@
 <!-- ===== Footer / legal ===== -->
 <footer>
   <div class="wrap">
-    <img src="assets/img-03.png" alt="Roof Logix Florida" />
+    <img src="assets/a37-5bc71690.png" alt="Roof Logix Florida" />
     <p class="legal" data-i18n="footer_legal">Roof Logix FL is a marketing and lead-generation agency. Roof Logix FL is NOT a roofing contractor and does not perform, supervise, or warrant any roofing work. All inspections, diagnoses, estimates, contracts, permits, and roofing work are provided solely by independent, Florida-licensed roofing contractors.</p>
     <p class="contact-line">Roof Logix FL, LLC · <span data-i18n="foot_office">Office</span> <a href="tel:+18776620111">(877) 662-0111</a> · WhatsApp <a href="https://wa.me/13215884666" target="_blank" rel="noopener">(321) 588-4666</a> · <a href="mailto:info@rooflogixfl.com">info@rooflogixfl.com</a> · <a href="https://rooflogixfl.com" target="_blank" rel="noopener">rooflogixfl.com</a></p>
   </div>
@@ -1668,7 +1721,6 @@
     internal_text: "Propuesta personalizada para Justin Goodchild, construida desde su informe Roof Health y la inspección independiente de TrustLink, LLC del 5 de diciembre de 2026. El cuerpo ya trae el scrub de claims aplicado.",
     lbl_office: "Oficina", lbl_email: "Correo", lbl_web: "Web",
     offer_title: "Oferta de cierre de año",
-    warr_docs_t: "Los documentos de tu garantía GoNano", warr_docs_p: "Descarga los documentos oficiales de la garantía de GoNano que respalda tu tratamiento: los términos completos de la garantía y la referencia rápida para reclamaciones.", warr_dl1: "Descargar los Términos de Garantía completos (US)", warr_dl2: "Descargar la Referencia Rápida de la Garantía de Tejas (US)",
     offer_p: "Estamos liquidando el inventario de GoNano que nos queda, por eso podemos ofrecer este precio mientras dure.",
     offer_points: "Tratamiento GoNano con 50% de descuento. Lavado suave y puesta a punto incluidos sin costo.",
     offer_deadline: "Oferta válida solo hasta el 20 de diciembre de 2026",
@@ -1687,7 +1739,7 @@
     form_hint: "Escribe los datos y la propuesta se actualiza al momento en esta misma página. Nada se guarda ni se envía, es solo la vista.",
     form_first: "Nombre", form_last: "Apellido", form_date: "Fecha", form_addr: "Dirección de la propiedad", form_email: "Correo electrónico", form_phone: "Teléfono",
     form_reset: "Restaurar este ejemplo",
-    nav1: "Nota de Joe", nav2: "Quiénes somos", nav3: "Por qué nosotros", nav4: "El sistema", nav5: "Videos", nav6: "Su techo", nav7: "Antes y después", nav8: "Qué esperar", nav9: "Propietarios", nav10: "Los números", nav11: "Financiamiento", nav12: "Su propuesta",
+    nav1: "Nota de Joe", nav2: "Quiénes somos", nav3: "Por qué nosotros", nav4: "La solución", nav5: "Videos", nav6: "Su techo", nav7: "Antes y después", nav8: "Qué esperar", nav9: "Propietarios", nav10: "Los números", nav11: "Financiamiento", nav12: "Su propuesta",
     s1_num: "01: Bienvenida", s1_h2: "Una nota de Joe",
     note_p1: ", gracias por tu interés en proteger tu hogar.",
     note_p2: "En Roof Logix FL creemos que todo comienza con una cosa: que entiendas la condición real de tu techo. No un discurso de ventas: la verdad, documentada.",
@@ -1697,7 +1749,7 @@
     s2_num: "02: Quiénes somos",
     s2_p: "Roof Logix FL es una compañía de techos de Florida Central especializada en lavado suave de techos (soft wash), rejuvenecimiento de techos, reparaciones de techos y reemplazo de techos. Cada proyecto comienza con una evaluación gratuita del techo, y todo el trabajo de techado lo realizan contratistas de techos con licencia de Florida.",
     svc1: "Lavado suave (soft wash)", svc2: "Rejuvenecimiento de techo", svc3: "Reparaciones de techo", svc4: "Reemplazo de techo", svc5: "Evaluación gratuita",
-    s3_num: "04: La diferencia", s3_h2: "Lo que hace diferente a Roof Logix FL",
+    s3_num: "03: La diferencia", s3_h2: "Lo que hace diferente a Roof Logix FL",
     d1_t: "Un especialista dedicado, de principio a fin",
     d1_p: "Un solo punto de contacto le guía durante todo el proceso, comunicación clara y una experiencia sin complicaciones.",
     d2_t: "Datos antes que decisiones",
@@ -1714,15 +1766,15 @@
     d7_p: "Para los tratamientos que cualifican, usted recibe un kit de garantía con la documentación del producto, la información de la garantía y los materiales de respaldo del sistema instalado.",
     d8_t: "Una experiencia más profesional para el propietario",
     d8_p: "Nuestro proceso está diseñado para darle al propietario más que una cita de servicio. Le ofrecemos guía, seguimiento, documentación y apoyo pensados para crear una experiencia más completa y confiable.",
-    s4_num: "05: El sistema", s4_h2: "El Sistema de Protección contra Clima Extremo",
-    s4_lede: "Un sistema completo, ofrecido como <strong>una alternativa y una opción</strong>, nunca como un requisito. La condición real de su techo decide qué pasos aplican.",
+    s4_num: "09: La solución", s4_h2: "El Sistema de Protección contra Clima Extremo",
+    s4_lede: "Si la sección del problema le dejó una pregunta en la mente, probablemente es esta: ¿qué se haría exactamente al respecto? Aquí está el sistema completo, paso a paso, ofrecido como <strong>una alternativa y una opción</strong>, nunca como un requisito. La condición real de su techo decide qué pasos aplican.",
     st1_t: "Inspección + RH Score",
     st1_p: "Un inspector de techos certificado evalúa su techo; usted recibe su informe RH Score con fotos y hallazgos.",
     tag_needed: "Si hace falta",
     st2_t: "Lavado suave (soft wash)",
-    st2_p: "Una limpieza sin presión que remueve algas, manchas negras y acumulación orgánica que atrapa humedad y deteriora las tejas, con sus plantas y las superficies alrededor protegidas.",
+    st2_p: "Un proceso de limpieza sin presión, hecho por etapas: el techo se pre-humedace y se trata con una solución de lavado suave que afloja las algas, las manchas negras y la acumulación orgánica, la acumulación se enjuaga con suavidad y sin presión que pueda desprender gránulos, y sus plantas, su jardín y las superficies alrededor se protegen y se enjuagan durante todo el proceso. Remueve lo que atrapa humedad contra sus tejas, para que los pasos siguientes comiencen desde una superficie limpia.",
     st3_t: "Puesta a punto (tune-up)",
-    st3_p: "Mantenimiento preventivo: sellado de sujetadores y penetraciones expuestas, servicio a botas de tubería y ventilaciones, asegurar tejas levantadas, revisión de tapajuntas (flashings) y limpieza del drenaje, los puntos pequeños que se convierten en goteras cuando nadie los mira.",
+    st3_p: "Mantenimiento preventivo, punto por punto en todo el techo: los sujetadores y las penetraciones expuestas se revisan y se sellan, las botas de tubería y las ventilaciones reciben servicio, las tejas levantadas se vuelven a sellar y se aseguran, los tapajuntas (flashings) se revisan y se resellan donde hace falta, y los valles y el drenaje se despejan, los puntos pequeños que se convierten en goteras cuando nadie los mira. La lista completa está detallada justo debajo de este resumen del sistema.",
     tag_qual: "Solo si su techo cualifica",
     st4_t: "Tratamiento GoNano",
     st4_p: "Un tratamiento penetrante de nanotecnología, seleccionado según su informe. GoNano respalda su producto con una <strong>garantía escrita de hasta 10, 15 o 20 años, según la condición de su techo</strong>, cuando lo instalan instaladores certificados y se registra según lo requerido.",
@@ -1730,12 +1782,12 @@
     st5_p: "Siete días después de la aplicación, una inspección final verifica el resultado, y su documentación de mitigación de viento queda preparada para que la presente a su aseguradora.",
     st6_t: "Inspecciones anuales",
     st6_p: "Revisiones cada año para detectar los problemas pequeños a tiempo, todos los años.",
-    s5_num: "07: Vea", s5_h2: "Dos videos cortos que preparamos para usted", vid_watch: "VER ↗",
+    s5_num: "11: Vea", s5_h2: "Dos videos cortos que preparamos para usted", vid_watch: "VER ↗",
     v1_t: "Florida cambió las reglas de su techo",
     v1_p: "Lo que los cambios en las leyes de techos y seguros de Florida significan para usted como propietario. Ver en YouTube.",
     v2_t: "Sistema de Clima Extremo",
     v2_p: "Cómo funciona nuestro sistema, paso a paso, desde la inspección hasta las revisiones anuales. Ver en YouTube.",
-    s6_num: "10: Su techo, parte por parte", s6_h2: "Dónde empiezan las goteras: y cómo el sistema las atiende",
+    s6_num: "05: Su techo, parte por parte", s6_h2: "Dónde empiezan las goteras: y cómo el sistema las atiende",
     s6_lede: "Nueve hallazgos comunes, mostrados de cerca, qué sale mal en cada uno y cómo el sistema lo atiende, para que pueda reconocerlos en su propio techo.",
     lbl_fix: "Cómo se atiende",
     c1_t: "Tapajuntas (flashing) dañado",
@@ -1766,13 +1818,13 @@
     c9_wrong: "Las tejas de cumbrera, en la cima y en las aristas, reciben lo peor del sol y del viento. Cuando se agrietan, se enrollan o se levantan, el agua entra por el punto más alto del techo, donde se unen las dos pendientes.",
     c9_fix: "Inspeccionadas en la evaluación a lo largo de toda la cumbrera; las sueltas se aseguran y las dañadas se marcan para corregirlas.",
     cost_note: "<b>El costo de no hacer nada:</b> las goteras empiezan pequeñas → la humedad queda atrapada → el daño oculto se extiende → los costos de reparación suben → daño interior (plafones, aislamiento, paneles de yeso). Los problemas pequeños no se quedan pequeños, empeoran. El mantenimiento hoy evita costos mayores mañana.",
-    s7_num: "11: Trabajo real", s7_h2: "Antes y después: trabajo real de Roof Logix FL",
+    s7_num: "14: Trabajo real", s7_h2: "Antes y después: trabajo real de Roof Logix FL",
     s7_lede: "Resultados reales de antes y después, vea las fotos aquí mismo. En cada foto, el antes está a la izquierda y el después a la derecha. Use las flechas o los puntos para recorrerlas.",
     ba_before: "Antes", ba_after: "Después",
     ba_carousel_label: "Carrusel de fotos de antes y después, use las teclas de flecha o los botones para recorrerlo",
     ba_prev: "Foto anterior", ba_next: "Foto siguiente",
     ba_photo: "Foto",
-    s8_num: "12: El proceso", s8_h2: "Lo que puede esperar",
+    s8_num: "13: El proceso", s8_h2: "Lo que puede esperar",
     e1_t: "1. Evaluación gratuita", e1_p: "Inspeccionamos su techo, tomamos fotos y documentamos su condición.",
     e2_t: "2. Su informe y recomendación",
     e2_p: "Usted recibe su informe RH Score y una recomendación clara, que puede ser &ldquo;nada necesario&rdquo;, mantenimiento, tratamiento, reparación o reemplazo. La decisión es siempre suya, sin presión.",
@@ -1783,17 +1835,17 @@
     e6_t: "6. Documentación de mitigación de viento", e6_p: "Su paquete de documentación queda preparado para presentarlo a su compañía de seguros.",
     e7_t: "7. Sus registros", e7_p: "Kit de garantía (cuando aplica), fotos y documentos en su portal de cliente.",
     e8_t: "8. Inspecciones anuales", e8_p: "Le damos seguimiento cada año para mantener su techo en buen camino.",
-    s9_num: "13: Propietarios", s9_h2: "Lo que dicen los propietarios",
+    s9_num: "15: Propietarios", s9_h2: "Lo que dicen los propietarios",
     s9_note: "Experiencias de propietarios con Roof Logix FL. Todo trabajo de techado fue realizado por contratistas independientes con licencia de Florida. (Testimonios mostrados en su idioma original.)",
-    s10_num: "14: Los números", s10_h2: "Los números que la mayoría de los propietarios nunca ve",
-    s10_lede: "La comparación de precio, en una sola vista, usando <strong>los mismos números de su cotización</strong>, para un techo de aprox. <span data-rh=\"area\">3,114</span> pies cuadrados. Sus resultados completos siguen justo después de esta comparación.",
+    s10_num: "17: Los números", s10_h2: "Los números que la mayoría de los propietarios nunca ve",
+    s10_lede: "La comparación de precio, en una sola vista, usando <strong>los mismos números de su cotización</strong>, para un techo de aprox. <span data-rh=\"area\">3,114</span> pies cuadrados. Estas son las mismas cifras detalladas en la sección de su condición, arriba.",
     m1_lbl: "Reemplazo completo del techo",
     m1_p: "Inversión total estimada. Incluye remoción, disposición, mano de obra, materiales, permiso, cumplimiento y gastos generales del contratista.",
     m2_lbl: "Oferta de cierre de año: Revive + Fortify (recomendado)",
-    m2_p: "Total de la oferta del paquete completo: el tratamiento Revive + Fortify con 50% de descuento, con el lavado suave y la puesta a punto incluidos sin costo, el mismo total de la oferta detallado en sus resultados, a continuación.",
+    m2_p: "Total de la oferta del paquete completo: el tratamiento Revive + Fortify con 50% de descuento, con el lavado suave y la puesta a punto incluidos sin costo, el mismo total de la oferta detallado en la sección de su condición, arriba.",
     savings_p: "<strong>Ahorro inicial potencial frente al reemplazo, alrededor de 83% menos.</strong> Cuando un techo todavía cualifica para preservación, el propietario evita los costos más grandes del reemplazo: demolición, vertedero/disposición, mano de obra completa de reinstalación y el alcance impulsado por permisos.",
-    s10_fine: "La elegibilidad del tratamiento depende de la condición real del techo, verificada por inspección. La cifra de reemplazo es el estimado de reemplazo completo de su informe Roof Health, y la cifra del paquete es el total del paquete recomendado de ese mismo informe, detallado línea por línea en sus resultados, a continuación.",
-    s11_num: "16: Financiamiento", s11_h2: "Financiamiento disponible: a través de Hearth",
+    s10_fine: "La elegibilidad del tratamiento depende de la condición real del techo, verificada por inspección. La cifra de reemplazo es el estimado de reemplazo completo de su informe Roof Health, y la cifra del paquete es el total del paquete recomendado de ese mismo informe, detallado línea por línea en la sección de su condición, arriba.",
+    s11_num: "18: Financiamiento", s11_h2: "Financiamiento disponible: a través de Hearth",
     s11_lede: "Proteja su hogar ahora y pague a plazos.",
     f1: "<strong>Vea sus opciones personalizadas en unos 2 minutos</strong>, tasas de más de una docena de prestamistas, <strong>sin afectar su crédito</strong>.",
     f2: "<strong>Préstamos de $1,000 a $250,000</strong>, con plazos de <strong>2 a 12 años</strong> y tasas fijas, sabrá su pago mensual por adelantado.",
@@ -1804,9 +1856,9 @@
     fin_p1: "Un préstamo de $10,000 al 14.50% APR por 36 meses = <strong>$344.21/mes</strong>.",
     fin_p2: "Sus opciones reales se confirman al solicitar.",
     s11_fine: "Todos los préstamos están sujetos a revisión de crédito y aprobación por los socios prestamistas de Hearth. Hearth es una compañía de tecnología licenciada como corredor (NMLS ID# 1628533); no otorga préstamos ni toma decisiones de crédito. Los términos mostrados son los términos publicados por el proveedor y pueden cambiar, sus opciones reales se confirman al solicitar.",
-    s12_num: "17: Cuando hace falta más", s12_h2: "Si su techo necesita reparación o reemplazo",
+    s12_num: "19: Cuando hace falta más", s12_h2: "Si su techo necesita reparación o reemplazo",
     s12_p: "A veces la respuesta honesta es que el mantenimiento o el tratamiento no es suficiente. Cuando su techo necesita reparación o reemplazo, ese trabajo lo realizan <strong>socios contratistas de techos independientes con licencia de Florida</strong>, usted contrata directamente con el contratista licenciado, y nosotros coordinamos el proceso y la documentación con usted de principio a fin. Siempre sabrá quién hace el trabajo, bajo qué licencia y bajo qué garantía.",
-    s13_num: "18: Su propuesta", s13_h2: "Su propuesta preliminar",
+    s13_num: "20: Su propuesta", s13_h2: "Su propuesta preliminar",
     prop_pre: "Preparada para",
     prop_sub: " · Informe Roof Health · Inspección independiente de TrustLink, 5 de diciembre de 2026",
     g1_k: "Casa", g1_v: "Sanford, FL",
@@ -1822,8 +1874,8 @@
     nav13: "Aceptar y firmar",
     pf_sign_h: "Aceptación: carta de compromiso",
     pf_sign: "Enlace de firma de la carta de compromiso (URL para este prospecto)",
-    pf_sign_hint: "Déjelo vacío y la firma en línea queda desactivada, como en esta copia. Si se emite un enlace de firma personal para este prospecto, péguelo aquí y el botón &ldquo;Revisar y firmar&rdquo; de la sección 19 lo abrirá.",
-    acc_num: "19: Aceptación", acc_h2: "¿Listo para proceder?",
+    pf_sign_hint: "Déjelo vacío y la firma en línea queda desactivada, como en esta copia. Si se emite un enlace de firma personal para este prospecto, péguelo aquí y el botón &ldquo;Revisar y firmar&rdquo; de la sección 21 lo abrirá.",
+    acc_num: "21: Aceptación", acc_h2: "¿Listo para proceder?",
     acc_lede: "Su evaluación está completa y ya vio arriba sus números. Esta oferta de cierre de año es válida solo hasta el 20 de diciembre de 2026. Para comenzar se necesitan dos firmas, en orden, y el paso 1 es el que reserva esta oferta y pone el trabajo en marcha.",
     acc_card_h: "Dos firmas, en orden",
     step1_badge: "Empieza aquí",
@@ -1848,9 +1900,9 @@
     acc_q_wa: "WhatsApp (321) 588-4666",
     acc_q_email: "Email info@rooflogixfl.com",
     acc_fine: "Su RH Score es <strong><span data-rh=\"score\">74</span></strong>, esa evaluación ya está completa y es la base de las opciones y los precios de arriba. El paso 1 es firmar para reservar esta oferta de cierre de año y comenzar con el lavado suave + la puesta a punto incluidos sin costo, <span data-rh=\"step1Total\">$0.00</span> a pagar por el paso 1, y es la firma que pone el trabajo en marcha. El paso 2, el tratamiento GoNano con descuento que usted elija, lo realiza el contratista de techos con licencia de Florida después del paso 1, bajo su propio acuerdo, firmado por separado antes de aplicar cualquier tratamiento. Oferta válida solo hasta el 20 de diciembre de 2026. Si su enlace personal de firma también se le envió por correo o texto, fírmelo una sola vez, en cualquiera de los dos lugares.",
-    nav_fl: "Florida en números", nav_law: "Ley de Florida", nav_rh: "Sus resultados", nav_insp: "Hallazgos de la inspección",
+    nav_fl: "Florida en números", nav_law: "Ley de Florida", nav_rh: "Su condición", nav_insp: "Hallazgos de la inspección",
     nav_gonano: "Por qué GoNano",
-    gonano_num: "06: Por qué GoNano", gonano_h2: "¿Por qué GoNano?",
+    gonano_num: "10: Por qué GoNano", gonano_h2: "¿Por qué GoNano?",
     gonano_lede: "El sistema que acaba de leer es el proceso. GoNano es un solo paso dentro de él, y merece su propia explicación, porque este es el paso donde un techo limpio y reparado se convierte en un techo protegido.",
     gonano_caption: "Protección desde adentro: el tratamiento GoNano trabaja dentro de la teja, un escudo invisible alrededor de su hogar, no un recubrimiento encima de ella.",
     gonano_why_h: "Por qué elegimos GoNano para ese paso",
@@ -1866,11 +1918,11 @@
     pf_area: "Área del techo (pies²)", pf_replace: "Estimado de reemplazo ($)",
     pf_rrate: "Tarifa Revive ($/pie²)", pf_frate: "Tarifa Revive + Fortify ($/pie²)",
     pf_rproj: "Puntaje proyectado: Revive", pf_fproj: "Puntaje proyectado: Revive + Fortify",
-    rh_num: "15: Sus resultados", rh_h2: "Los resultados de su Roof Health",
+    rh_num: "06: Su condición", rh_h2: "La condición de su techo",
     rh_vid_h: "Mira cómo funciona: la presentación de GoNano",
     rh_vid_p: "La presentación corta de GoNano explica cómo envejecen las tejas de asfalto y cómo su tratamiento las protege.",
     rh_vid_link: "Ver el video en RH Score",
-    rh_lede: "Acaba de ver la comparación de precio, ahora esto es lo que la evaluación encontró en <strong>su</strong> techo: su puntaje medido, sus dos opciones de tratamiento con sus garantías reales y el precio completo de su paquete, los mismos números usados en los cálculos de arriba.",
+    rh_lede: "Todo lo anterior era sobre los techos de Florida en general. Esta parte es sobre el suyo. Es posible que en este punto se esté haciendo una pregunta justa: ¿qué encontró realmente la evaluación en mi techo, y qué significa ese número? Aquí está la respuesta, en su puntaje medido, los hallazgos del inspector y los mismos números sobre los que se construye esta propuesta.",
     rh_of: "RH SCORE / 100", rh_grade_lbl: "Grado",
     rh_age_k: "Edad del techo", rh_years: "años",
     rh_area_k: "Área del techo", rh_sqft: "pies²",
@@ -1914,7 +1966,7 @@
     pkg_save_mid: ", el paquete recomendado le ahorra",
     dl_note: "El informe completo detrás de estos números, hallazgos, fotos y mediciones de su techo, lo guarda Roof Logix FL y está disponible a petición.",
     rh_fine: "Los precios de la oferta se calculan desde su informe RH Score: el tratamiento GoNano con 50% de descuento sobre su tarifa por pie cuadrado, con el lavado suave y la puesta a punto incluidos sin costo. Más el impuesto aplicable. Las cifras mensuales son solo ilustrativas, calculadas al 14.50% APR por 36 meses a través de Hearth, el ejemplo del proveedor mostrado en la sección de financiamiento; sus opciones reales se confirman al solicitar.",
-    fl_num: "03: Florida, en números", fl_h2: "Por qué los techos de Florida necesitan atención antes",
+    fl_num: "04: Florida, en números", fl_h2: "Por qué los techos de Florida necesitan atención antes",
     fl_lede: "Los huracanes, la lluvia torrencial, los rayos UV intensos y la alta humedad castigan los techos de Florida como en ningún otro lugar. Estos son los números publicados detrás de esa realidad.",
     fl_caption: "Un mismo techo, todas las fuerzas de Florida sobre él: calor extremo, granizo, viento que levanta las tejas, lluvia, escombros y algas, esto es lo que tu techo enfrenta todo el año.",
     fl1_t: "de los reemplazos en Florida fueron techos con más años",
@@ -1959,7 +2011,7 @@
     lab_cav4: "Estos resultados <strong>no son una Aprobación de Producto de Florida (Florida Product Approval)</strong>, y no cambian las clasificaciones oficiales de su techo, su estatus de código ni su clasificación de seguro.",
     lab_cav5: "Nunca le prometeremos un resultado para su techo individual basándonos solo en pruebas de laboratorio. Si el tratamiento se recomienda o no, y qué esperar de él, sale únicamente de su <strong>inspección y su RH Score</strong>.",
     lab_src: "Fuente: white paper y literatura de producto de GoNano, según se resume en la revista Roof Saver. Las designaciones de las pruebas son las reportadas por GoNano; Roof Logix FL no realizó estas pruebas.",
-    law_num: "08: Ley de Florida", law_h2: "La ley de Florida, en lenguaje sencillo",
+    law_num: "12: Ley de Florida", law_h2: "La ley de Florida, en lenguaje sencillo",
     law_lede: "La ley de Florida le da a los propietarios más protección de la que mucha gente cree. La edad del techo por sí sola no justifica automáticamente una cancelación ni un reemplazo forzado.",
     law1_t: "Menos de 15 años: no hay denegación solo por la edad",
     law1_p: "Si su techo tiene menos de 15 años, una aseguradora no puede negarse a emitir o renovar una póliza residencial únicamente por la edad del techo. La condición y los hallazgos de inspección sí importan.",
@@ -1981,7 +2033,7 @@
     ibc_exceed: "SUPERA", ibc_pass: "PASA", ibc_no: "No", ibc_sp: "Científicamente probado",
     ibc_lbl_cert: "Certificación", ibc_lbl_gonano: "GoNano: techo de 15 años", ibc_lbl_typ: "Teja típica",
     ibc_note: "Tabla comparativa según la publica GoNano para NuRoof Revive™ y NuRoof Fortify™ instalados en un techo de 15 años, frente a una teja típica al momento de su instalación. Estos son los resultados certificados y de laboratorio publicados por el fabricante, las salvedades a continuación aplican a esta tabla en su totalidad.",
-    insp_num: "09: Inspección independiente", insp_h2: "Lo que encontró la inspección independiente",
+    insp_num: "07: Inspección independiente", insp_h2: "Lo que encontró la inspección independiente",
     insp_lede: "Su techo fue inspeccionado el 5 de diciembre de 2026 por Juan Bautista, inspector de viviendas certificado por InterNACHI, de TrustLink, LLC, una compañía de inspección independiente (third-party). Estos son sus hallazgos documentados, con las fotos tomadas durante esa inspección.",
     insp_f1k: "Forma del techo", insp_f1v: "A dos aguas (gable)",
     insp_f2k: "Cubierta", insp_f2v: "Tejas asfálticas",
@@ -2005,6 +2057,64 @@
     insp_g2t: "La pendiente solar", insp_g2p: "Una pendiente lleva un arreglo de paneles solares, con sus penetraciones de montaje.",
     insp_g3t: "Cumbrera y ventilaciones", insp_g3p: "La línea de la cumbrera y las ventilaciones del techo, vistas desde arriba.",
     insp_solar: "<b>Sus paneles solares:</b> una pendiente de su techo lleva un arreglo de paneles solares, visible en las fotos de arriba. La aplicación del tratamiento se coordina alrededor de los paneles y sus penetraciones de montaje, y esos puntos de penetración se revisan y se sellan como parte de la puesta a punto (tune-up).",
+    nav_prob: "El problema", nav_warr: "Garantías",
+    ch_h: "Su puntaje, lado a lado",
+    ch_lede: "Una imagen honesta de dónde está su techo hoy, y dónde lo colocaría cada opción de su informe. Estos son los puntajes proyectados de su informe Roof Health, sin nada añadido.",
+    ch_cur: "Su techo hoy<small>Puntaje RH medido</small>",
+    ch_b: "Con la Opción B: Revive<small>Puntaje RH proyectado</small>",
+    ch_a: "Con la Opción A: Revive + Fortify<small>Puntaje RH proyectado, recomendada</small>",
+    ch_tl_h: "¿Cuándo tocaría el reemplazo?",
+    ch_tl_lede: "Su informe proyecta un año de reemplazo para cada camino. La pregunta que la mayoría de los propietarios hace después es simple: ¿cuánto tiempo me gana realmente cada opción?",
+    ch_tl_0: "Sin tratamiento<small>Proyección del informe</small>",
+    ch_tl_b: "Con la Opción B: Revive<small>Proyección del informe</small>",
+    ch_tl_a: "Con la Opción A: Revive + Fortify<small>Proyección del informe</small>",
+    rh_what_h: "¿Qué es exactamente el RH Score?",
+    rh_what_p: "El RH Score es una calificación de salud de 0 a 100 para su techo, producida por su evaluación Roof Health. Reúne la condición de sus gránulos, la flexibilidad de sus tejas y el estado de la superficie en un solo número medido, para que la recomendación que sigue venga de datos, no de una opinión. Su puntaje hoy es 74, grado B, condición: envejeciendo (Aging). Es el mismo puntaje que los hallazgos de su inspector, a continuación, ayudan a explicar.",
+    rh_climate_p: "El puntaje también toma en cuenta lo que su techo enfrenta aquí en Florida Central: el sol intenso y los rayos UV, el calor y la humedad, y el viento y la lluvia impulsada de la temporada de tormentas, las mismas fuerzas cubiertas en la sección de Florida en números, arriba. Ese clima es la razón por la que un techo de 8 años aquí puede medirse muy distinto a un techo de 8 años en un clima más suave, y por la que su informe sigue la condición, no solo la edad.",
+    prob_num: "08: El problema", prob_h2: "Entonces, ¿a qué suma todo esto?",
+    prob_lede: "Ya vio su condición. Una próxima pregunta razonable es: ¿qué pasa si simplemente lo dejo como está? Esta sección reúne los hallazgos, con claridad, para que pueda sopesar esa opción con la misma información que tenemos nosotros.",
+    prob1_t: "Lo que identificó la inspección",
+    prob1_a: "Pérdida moderada de gránulos en toda la cubierta del techo, con zonas donde la capa de asfalto (mat) de abajo ya está expuesta.",
+    prob1_b: "Tejas levantadas y sin sellar, incluyendo una teja de cumbrera suelta y un clavo expuesto bajo una teja levantada.",
+    prob1_c: "Un RH Score de 74, grado B, condición: envejeciendo (Aging), en un techo de 8 años, con 12 años de vida útil restante según el inspector.",
+    prob2_t: "Lo que suele pasar si no se hace nada",
+    prob2_p: "Ninguno de estos hallazgos es una emergencia hoy, y vale decirlo con claridad. El patrón que documentó el inspector es gradual: los gránulos siguen desprendiéndose, los bordes sin sellar quedan abiertos al viento y a la lluvia impulsada, y la humedad encuentra primero las aberturas pequeñas. Si no se corrige, el informe proyecta el reemplazo para alrededor de 2043, y las aberturas pequeñas son la forma en que suele comenzar el daño interior descrito antes en esta propuesta, en plafones, aislamiento y paneles de yeso, mucho antes de que se vea una gota dentro de la casa.",
+    prob3_p: "<b>La comparación que enmarca la decisión:</b> un reemplazo completo se estima en $24,912 en su informe. Las opciones cotizadas para su techo son $4,204 para la Opción A (Revive + Fortify) y $3,114 para la Opción B (Revive), con el lavado suave y la puesta a punto incluidos sin costo bajo la oferta de cierre de año. Que alguna de las dos opciones tenga sentido para usted es su decisión. Nuestro trabajo aquí es solo asegurarnos de que los números frente a usted estén completos y sean honestos.",
+    tu_h: "La puesta a punto (tune-up), paso a paso",
+    tu_lede: "Los propietarios suelen preguntar qué incluye realmente una puesta a punto, más allá del nombre. Piénsela como mantenimiento preventivo para las partes del techo que se desgastan primero. En su techo, el equipo trabaja esta lista:",
+    tu1: "Cada sujetador expuesto se revisa, y cualquier clavo o tornillo que se haya salido se vuelve a fijar y se sella.",
+    tu2: "Las botas de tubería y las penetraciones de ventilación se inspeccionan, reciben servicio y se sellan donde el material ha envejecido.",
+    tu3: "Las tejas levantadas o sin sellar, como las que fotografió su inspector, se vuelven a sellar y se aseguran.",
+    tu4: "Las tejas de cumbrera sueltas se aseguran a lo largo del punto más alto del techo.",
+    tu5: "Los tapajuntas (flashings) en paredes, valles y transiciones se revisan, y el sellador se renueva donde se ha agrietado o separado.",
+    tu6: "Los valles y las rutas de drenaje se despejan de escombros para que el agua corra como debe.",
+    tu7: "Las penetraciones de montaje de sus paneles solares se revisan y se sellan.",
+    tu8: "Todo lo que el mantenimiento no pueda corregir se documenta para usted, con fotos, antes de hacer cualquier otra recomendación.",
+    pb_h: "Dónde suelen empezar las goteras: los tubos de ventilación, y Perma-Boot",
+    pb_lede: "Pregunte a los techadores dónde empiezan la mayoría de las goteras y una respuesta se repite: la goma alrededor de los tubos de ventilación. Es una pieza pequeña con un trabajo importante, y suele ser la primera parte del techo en desgastarse.",
+    pb_p1: "Una bota de tubería estándar sella el tubo de ventilación con una junta de goma. El sol y el calor resecan esa goma hasta que se agrieta y se parte, y cuando eso pasa, cada lluvia tiene un camino directo por el tubo hacia dentro del techo. Las fotos de su propia inspección muestran cómo envejecen las penetraciones, y la sección parte por parte, arriba, muestra una bota partida de cerca.",
+    pb_p2: "El Perma-Boot fue diseñado para eliminar ese punto débil. Es un sistema patentado sin goma (gasketless), sin ninguna junta de goma que se reseque o se agriete, construido en un polímero estabilizado contra rayos UV, y se instala en minutos, sin herramientas y sin remover ninguna teja. Según el fabricante, está garantizado por la vida de sus tejas.",
+    pb1_t: "1. La tapa (cap)", pb1_p: "La pieza superior que corre el agua sobre la abertura del tubo y protege la unión de abajo del sol y la lluvia.",
+    pb2_t: "2. El pivote (pivot)", pb2_p: "La pieza del medio, que se ajusta a la inclinación de su techo para que el sistema asiente correctamente en la pendiente.",
+    pb3_t: "3. La base", pb3_p: "La pieza inferior que asienta sobre el tapajuntas (flashing) y el tubo existentes, completando el sello sin tocar las tejas alrededor.",
+    pb_p3: "Donde una bota de tubo de ventilación de su techo lo requiera, esta es la solución de larga duración que se instala durante la puesta a punto. La hoja completa de especificaciones del fabricante está disponible para descargar en la sección de garantías, abajo, para que pueda leer exactamente qué es el producto antes de decidir nada.",
+    gw_num: "16: Sus garantías", gw_h2: "Lo que respalda el trabajo",
+    gw_lede: "Antes de los números, una pregunta más, y justa: si algo sale mal después, ¿qué me cubre exactamente, y a quién llamo? A este proyecto le aplican tres protecciones separadas, y cada una se explica aquí en lenguaje sencillo, con los documentos completos listos para descargar.",
+    gw_a_tag: "Garantía de producto GoNano",
+    gw_a_h: "La garantía GoNano de su tratamiento recomendado: Revive + Fortify, 12 años",
+    gw_a_p1: "Su tratamiento recomendado, Revive + Fortify, lleva la garantía híbrida de 12 años de GoNano. Híbrida es la palabra por la que más preguntan los propietarios, así que aquí va en términos sencillos: una garantía híbrida le da cobertura completa durante un primer período, y luego una parte prorrateada por el resto del término, en vez de terminar de golpe.",
+    gw_a_p2: "Para esta garantía, eso significa 100% de cobertura en los años 1 a 7, y luego un porcentaje prorrateado en los años 8 a 12. Si ocurre una falla cubierta, la garantía provee un allowance de material de $1.60 por pie cuadrado, hasta $4,982 en su techo. La garantía se registra a su nombre dentro de los 30 días posteriores a la aplicación, y las reclamaciones se presentan directamente a GoNano. Los términos escritos de la garantía son los que gobiernan, y ambos documentos de GoNano están disponibles para descargar abajo.",
+    gw_b_tag: "Mano de obra del contratista licenciado",
+    gw_b_h: "Garantía de mano de obra de aplicación: 1 año",
+    gw_b_p: "Aparte de la garantía del producto, el contratista de techos con licencia de Florida que aplica su tratamiento garantiza su mano de obra de aplicación por 1 año. Si la falla está en la aplicación misma, esa es la protección que responde, y la provee el contratista licenciado que realiza el trabajo.",
+    gw_c_tag: "Garantía de servicio de Roof Logix",
+    gw_c_h: "Nuestra garantía del servicio de lavado suave (soft wash)",
+    gw_c_p: "Roof Logix respalda directamente su propio servicio de lavado suave: si alguna área de su techo muestra una limpieza inadecuada después del servicio, avísenos por escrito dentro de 30 días y regresamos a volver a limpiar esa área sin costo para usted.",
+    gw_dl_h: "Sus documentos de garantía y de producto",
+    gw_dl_p: "Lea todo antes de decidir. Estos son los mismos documentos referenciados en toda esta propuesta.",
+    gw_dl1: "Descargar los Términos de Garantía de GoNano (US)",
+    gw_dl2: "Descargar la Referencia Rápida de Garantía de Tejas (US)",
+    gw_dl3: "Descargar la hoja de especificaciones del Perma-Boot",
     footer_legal: "Roof Logix FL es una agencia de mercadeo y generación de prospectos. Roof Logix FL NO es un contratista de techos y no realiza, supervisa ni garantiza ningún trabajo de techado. Todas las inspecciones, diagnósticos, estimados, contratos, permisos y trabajos de techado son provistos únicamente por contratistas de techos independientes con licencia de Florida."
   };
 
@@ -2029,7 +2139,7 @@
     email:'usmcgoodchild@gmail.com', phone:'',
     rhScore:'74', rhGrade:'B: Aging', rhAge:'8', rhArea:'3114', rhReplace:'24912',
     rhReviveRate:'2.00', rhFortifyRate:'2.70', rhReviveProj:'86', rhFortifyProj:'100',
-    signUrl:'https://widubiz.github.io/roof-logix-proposals/justin-goodchild/engagement-letter/'
+    signUrl:"https://widubiz.github.io/roof-logix-proposals/justin-goodchild/engagement-letter/"
   };
   var ES_DATE = '8 de diciembre de 2026';
 
