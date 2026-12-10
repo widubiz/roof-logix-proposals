@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Guía Customer Journey Specialist — Roof Logix FL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f5f5f6;
+        --surface: #ffffff;
+        --surface-2: #edecee;
+        --ink: #231f20;
+        --ink-soft: #5a5457;
+        --line: #ddd8e0;
+        --brand: #721cb8;
+        --brand-ink: #ffffff;
+        --title: #721cb8;
+        --accent: #ff9100;
+        --accent-ink: #231f20;
+        --accent-soft: #fff2df;
+        --ok: #1e7d4f;
+        --ok-soft: #e9f5ee;
+        --script-bg: #f7f5f8;
+        --shadow: 0 1px 3px rgba(35, 31, 32, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #231f20;
+          --surface: #2e292b;
+          --surface-2: #3a3437;
+          --ink: #f5f2f4;
+          --ink-soft: #cac2c7;
+          --line: #4d464b;
+          --brand: #721cb8;
+          --brand-ink: #ffffff;
+          --title: #d5a8f7;
+          --accent: #ff9100;
+          --accent-ink: #231f20;
+          --accent-soft: #42300f;
+          --ok: #4cc084;
+          --ok-soft: #173327;
+          --script-bg: #282325;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.5;
+      }
+      h1, h2, h3, .cond { font-family: "Barlow Condensed", "Barlow", sans-serif; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button, select, input:not([type="checkbox"]), textarea { min-height: 44px; }
+      textarea { min-height: 76px; }
+      a { color: var(--brand); }
+
+      .topbar {
+        background: var(--brand);
+        color: var(--brand-ink);
+        padding: 18px 20px 16px;
+        border-bottom: 5px solid var(--accent);
+      }
+      .topbar .wrap, .page { max-width: 880px; margin: 0 auto; }
+      .wordmark { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 21px; letter-spacing: .14em; color: #ffffff; }
+      .wordmark span { color: #ffffff; }
+      .topbar h1 { margin: 8px 0 2px; font-size: clamp(30px, 6vw, 42px); font-weight: 700; line-height: 1.02; letter-spacing: .01em; }
+      .topbar p { margin: 0; opacity: .85; font-size: 16px; max-width: 62ch; }
+      .role-chip {
+        display: inline-block; margin-top: 10px; padding: 5px 12px;
+        border: 1.5px solid var(--accent); border-radius: 999px;
+        font-weight: 600; font-size: 14px; letter-spacing: .04em;
+      }
+
+      .progress-zone {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg); padding: 12px 20px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .progress-zone .wrap { max-width: 880px; margin: 0 auto; }
+      .progress-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; font-weight: 600; color: var(--ink-soft); }
+      .progress-meta strong { color: var(--ink); }
+      .bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+      .bar i { display: block; height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+      .steps-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .steps-nav a {
+        text-decoration: none; color: var(--ink-soft); font-size: 13.5px; font-weight: 600;
+        padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+        min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .steps-nav a.done { color: var(--ok); border-color: var(--ok); }
+
+      .page { padding: 8px 20px 64px; }
+      section.step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        box-shadow: var(--shadow); padding: 20px; margin-top: 18px;
+        scroll-margin-top: 128px;
+      }
+      @media (max-width: 700px) { section.step { scroll-margin-top: 232px; } }
+      .step-head { display: flex; align-items: flex-start; gap: 14px; }
+      .step-num {
+        flex: 0 0 auto; width: 40px; height: 40px; border-radius: 8px;
+        background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 22px;
+      }
+      section.step.is-done .step-num { background: var(--ok); }
+      .step-head h2 { margin: 2px 0 0; font-size: 26px; font-weight: 600; line-height: 1.05; color: var(--title); }
+      section.step h3 { color: var(--title); }
+      .step-head p { margin: 2px 0 0; color: var(--ink-soft); font-size: 15px; }
+      .step-body { margin-top: 14px; }
+      .done-row {
+        margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
+      }
+      label.check {
+        display: flex; align-items: center; gap: 10px; cursor: pointer;
+        padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); min-height: 48px; font-weight: 600;
+      }
+      label.check input { width: 22px; height: 22px; accent-color: var(--brand); flex: 0 0 auto; }
+      .check-list { display: grid; gap: 8px; }
+      @media (min-width: 640px) { .check-list.two { grid-template-columns: 1fr 1fr; } }
+      label.check small { display: block; font-weight: 400; color: var(--ink-soft); }
+
+      .grid { display: grid; gap: 12px; }
+      @media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } .grid.three { grid-template-columns: 1fr 1fr 1fr; } }
+      .field label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 5px; }
+      .field input, .field select, .field textarea {
+        width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink);
+      }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .hint { font-size: 14px; color: var(--ink-soft); margin: 6px 0 0; }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; border-radius: 8px; padding: 11px 18px; cursor: pointer;
+        font-weight: 700; font-size: 15.5px; text-decoration: none; min-height: 48px;
+      }
+      .btn-accent { background: var(--brand); color: #fff; border-bottom: 4px solid var(--accent); }
+      .btn-brand { background: var(--accent); color: var(--accent-ink); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+      .script-box {
+        background: var(--script-bg); border: 1px solid var(--line); border-radius: 8px;
+        padding: 16px 18px; margin-top: 12px;
+      }
+      .script-box p { margin: 0 0 10px; }
+      .script-box p:last-child { margin-bottom: 0; }
+      .script-box .say { font-size: 17px; }
+      .script-box em { color: var(--ink-soft); }
+      .lang-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .lang-toggle button {
+        border: 0; background: var(--surface); padding: 8px 18px; cursor: pointer; font-weight: 700; min-height: 40px;
+      }
+      .lang-toggle button.on { background: var(--brand); color: #fff; }
+      .ui-lang { display: inline-flex; margin-top: 12px; margin-left: 10px; border: 1.5px solid rgba(255,255,255,.65); border-radius: 999px; overflow: hidden; vertical-align: middle; }
+      .ui-lang button { border: 0; background: transparent; color: #fff; padding: 8px 18px; cursor: pointer; font-weight: 700; min-height: 40px; font-size: 15px; }
+      .ui-lang button.on { background: var(--accent); color: var(--accent-ink); }
+
+      .process { list-style: none; margin: 12px 0 0; padding: 0; counter-reset: proc; }
+      .process li {
+        display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--line);
+      }
+      .process li:last-child { border-bottom: 0; }
+      .process .n {
+        flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 15px;
+        display: flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      .process b { display: block; }
+      .process span { color: var(--ink-soft); font-size: 15px; }
+
+      .next-step {
+        background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px;
+        padding: 14px 16px; margin-top: 12px;
+      }
+      .next-step h3 { margin: 0 0 6px; font-size: 19px; }
+      .next-step ul { margin: 0; padding-left: 20px; }
+      .next-step li { margin-bottom: 6px; }
+      .next-step li:last-child { margin-bottom: 0; }
+
+      .preguntas { background: var(--ok-soft); border: 1px solid var(--ok); border-radius: 8px; padding: 14px 16px; margin-top: 12px; }
+      .preguntas h3 { margin: 0 0 6px; font-size: 19px; }
+      .preguntas ol { margin: 0; padding-left: 20px; }
+      .preguntas li { margin-bottom: 6px; }
+
+      pre.output {
+        white-space: pre-wrap; word-break: break-word; background: var(--script-bg);
+        border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13.5px; line-height: 1.55;
+        max-height: 420px; overflow: auto; margin: 12px 0 0;
+      }
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--brand); color: #fff; padding: 12px 20px; border-radius: 999px;
+        font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 50;
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      .lead-list { display: grid; gap: 8px; margin-top: 12px; }
+      .lead-item {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px;
+        padding: 12px 14px; cursor: pointer; min-height: 56px;
+      }
+      .lead-item.active { border-color: var(--accent); background: var(--accent-soft); }
+      .lead-item .who { flex: 1 1 auto; min-width: 0; }
+      .lead-item .who b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lead-item .who small { color: var(--ink-soft); }
+      .pill {
+        flex: 0 0 auto; font-size: 12.5px; font-weight: 700; letter-spacing: .03em;
+        padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-soft);
+      }
+      .pill.hot { background: var(--accent); color: var(--accent-ink); }
+      .sync-status { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+      .sync-status.synced { color: var(--ok); }
+      .empty {
+        border: 1.5px dashed var(--line); border-radius: 8px; padding: 18px; text-align: center;
+        color: var(--ink-soft); margin-top: 12px;
+      }
+      .active-banner {
+        background: var(--brand); color: #fff; border-radius: 8px; padding: 12px 16px; margin-top: 18px;
+        display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      }
+      .active-banner.show { display: flex; }
+      .active-banner b { font-size: 17px; }
+      .active-banner button {
+        background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.6);
+        border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 600; min-height: 40px;
+      }
+      footer { max-width: 880px; margin: 0 auto; padding: 0 20px 40px; color: var(--ink-soft); font-size: 14px; }
+      .q { margin-top: 14px; }
+      .q > label.q-title { display: block; font-weight: 700; font-size: 16.5px; margin-bottom: 6px; }
+      .q .num { color: var(--title); font-family: "Barlow Condensed", sans-serif; font-size: 19px; margin-right: 6px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <div class="wordmark">ROOF <span>LOGIX</span> FL</div>
+        <h1 data-t="h1">Guía del Customer Journey Specialist</h1>
+        <p data-t="hsub">El proceso de venta, paso a paso: de que Joe te pasa el referido a la cita de presentación de resultados. Todo se trabaja desde esta página, llamada en mano.</p>
+        <span class="role-chip">TAUNY · CUSTOMER JOURNEY SPECIALIST</span>
+        <span class="ui-lang" role="group" aria-label="Idioma / Language">
+          <button type="button" id="uiEs" class="on">ES</button>
+          <button type="button" id="uiEn">EN</button>
+        </span>
+      </div>
+    </header>
+
+    <div class="progress-zone">
+      <div class="wrap">
+        <div class="progress-meta">
+          <span><span data-t="progLabel">Progreso del lead activo:</span> <strong id="progressLabel">selecciona o crea un lead</strong></span>
+          <span id="progressPct"></span>
+        </div>
+        <div class="bar"><i id="progressBar"></i></div>
+        <div id="syncStatus" class="sync-status" role="status" hidden></div>
+        <nav class="steps-nav" id="stepsNav" aria-label="Pasos del proceso"></nav>
+      </div>
+    </div>
+
+    <main class="page">
+      <div class="active-banner" id="activeBanner">
+        <span><span data-t="workingWith">Trabajando con:</span> <b id="activeName"></b></span>
+        <button type="button" id="clearActive" data-t="changeLead">Cambiar de lead</button>
+      </div>
+
+      <!-- PASO 1 -->
+      <section class="step" id="paso1">
+        <div class="step-head">
+          <div class="step-num">1</div>
+          <div>
+            <h2 data-t="s1h">El lead que te pasa Joe</h2>
+            <p data-t="s1p">Joe te entrega el referido. Registra sus datos aquí antes de llamar.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <form id="leadForm" class="grid two">
+            <div class="field"><label for="fName" data-t="fName">Nombre del cliente *</label><input id="fName" type="text" autocomplete="off" placeholder="Nombre y apellido" data-tph="fNamePh" /></div>
+            <div class="field"><label for="fPhone" data-t="fPhone">Teléfono *</label><input id="fPhone" type="tel" autocomplete="off" placeholder="(407) 555-0123" /></div>
+            <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="off" placeholder="cliente@email.com" /></div>
+            <div class="field"><label for="fAddress" data-t="fAddress">Dirección de la propiedad</label><input id="fAddress" type="text" autocomplete="off" placeholder="Calle, ciudad, FL" data-tph="fAddressPh" /></div>
+            <div class="field"><label for="fSource" data-t="fSource">Fuente del referido</label>
+              <select id="fSource">
+                <option value="" data-topt="optSelect">Selecciona…</option>
+                <option value="Referido de cliente" data-topt="srcClient">Referido de cliente</option>
+                <option value="Referido de Joe" data-topt="srcJoe">Referido de Joe</option>
+                <option value="Redes sociales" data-topt="srcSocial">Redes sociales</option>
+                <option value="Google / Web">Google / Web</option>
+                <option value="Evento / Cámara de comercio" data-topt="srcEvent">Evento / Cámara de comercio</option>
+                <option value="Otra" data-topt="srcOther">Otra</option>
+              </select>
+            </div>
+            <div class="field"><label for="fLang" data-t="fLang">Idioma preferido del cliente</label>
+              <select id="fLang">
+                <option value="en" data-topt="langEn">Inglés</option>
+                <option value="es" data-topt="langEs">Español</option>
+              </select>
+            </div>
+          </form>
+          <div class="check-list" style="margin-top:12px;">
+            <label class="check"><input type="checkbox" id="vAddress" /> <span><span data-t="vAddress">Dirección confirmada</span><small data-t="vAddressS">Calle, ciudad y código postal completos, confirmados con el cliente</small></span></label>
+            <label class="check"><input type="checkbox" id="vPhone" /> <span><span data-t="vPhone">Teléfono confirmado</span><small data-t="vPhoneS">Si no se confirma, el lead se guarda igual y queda marcado sin verificar</small></span></label>
+            <label class="check"><input type="checkbox" id="vEmail" /> <span><span data-t="vEmail">Email confirmado</span><small data-t="vEmailS">Si no se confirma, el lead se guarda igual y queda marcado sin verificar</small></span></label>
+          </div>
+          <p class="hint" data-t="vHint">Marcar estas casillas nunca bloquea el guardado: el lead se guarda igual y queda marcado como verificado o sin verificar.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="saveLead" data-t="saveLead">Guardar lead y empezar</button>
+          </div>
+
+          <h3 class="cond" style="font-size:21px; margin:22px 0 0;" data-t="myLeads">Mis leads</h3>
+          <div id="leadList" class="lead-list"></div>
+          <div id="leadEmpty" class="empty" data-t="leadEmpty">Todavía no hay leads registrados en esta sesión. Cuando Joe te pase un referido, regístralo arriba.</div>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="1" /> <span data-t="done1">Lead registrado y datos verificados antes de llamar</span></label>
+        </div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="step" id="paso2">
+        <div class="step-head">
+          <div class="step-num">2</div>
+          <div>
+            <h2 data-t="s2h">La llamada: apertura</h2>
+            <p data-t="s2p">Preséntate siempre como Customer Journey Specialist de Roof Logix FL.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="lang-toggle" role="group" aria-label="Idioma del guion">
+            <button type="button" data-lang="en" class="on">English</button>
+            <button type="button" data-lang="es">Español</button>
+          </div>
+
+          <div class="script-box" data-script="apertura" data-lang="en">
+            <p class="say">“Hi <b>[Name]</b>, this is <b>Tauny</b> with <b>Roof Logix Florida</b>. I'm the <b>Customer Journey Specialist</b> — my job is to walk with you through the whole process, from the first look at your roof to the final results, so you always know what comes next.”</p>
+            <p class="say">“Joe asked me to reach out because <b>[he / a neighbor / a client of ours]</b> mentioned your roof. I'm not calling to sell you anything today — I'd just like to ask you a few quick questions, explain how we work, and if it makes sense, set up an inspection with an independent, licensed inspector. Fair enough?”</p>
+            <p><em>If they say they don't have time: “No problem at all — when is a better time today or tomorrow? It takes about ten minutes.”</em></p>
+          </div>
+          <div class="script-box" data-script="apertura" data-lang="es" hidden>
+            <p class="say">“Hola <b>[Nombre]</b>, soy <b>Tauny</b>, de <b>Roof Logix Florida</b>. Soy la <b>Customer Journey Specialist</b> — mi trabajo es acompañarle durante todo el proceso, desde la primera revisión de su techo hasta los resultados finales, para que siempre sepa qué sigue.”</p>
+            <p class="say">“Joe me pidió que le llamara porque <b>[él / un vecino / un cliente nuestro]</b> mencionó su techo. No le llamo para venderle nada hoy — solo quiero hacerle unas preguntas rápidas, explicarle cómo trabajamos y, si tiene sentido, coordinar una inspección con un inspector independiente con licencia. ¿Le parece bien?”</p>
+            <p><em>Si dice que no tiene tiempo: “Sin ningún problema — ¿qué hora le funciona mejor hoy o mañana? Toma unos diez minutos.”</em></p>
+          </div>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="2" /> <span data-t="done2">Llamada realizada y apertura completada</span></label>
+        </div>
+      </section>
+
+      <!-- PASO 3 -->
+      <section class="step" id="paso3">
+        <div class="step-head">
+          <div class="step-num">3</div>
+          <div>
+            <h2 data-t="s3h">Preguntas de cualificación</h2>
+            <p data-t="s3p">Haz las preguntas en orden y anota cada respuesta. La pregunta 5 es la clave: según lo que marque el cliente, la página te dice qué próximo paso explicarle.</p>
+          </div>
+        </div>
+        <div class="step-body" id="qualBody">
+          <div class="q">
+            <label class="q-title"><span class="num">1</span><span data-t="q1">¿Es usted el dueño de la propiedad?</span></label>
+            <div class="check-list two">
+              <label class="check"><input type="radio" name="qOwner" value="Sí, dueño" /> <span data-t="q1a">Sí, soy el dueño</span></label>
+              <label class="check"><input type="radio" name="qOwner" value="No / decide otra persona" /> <span data-t="q1b">No, o decide otra persona</span></label>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="q-title"><span class="num">2</span><span data-t="q2">¿Qué tipo de techo tiene?</span></label>
+            <div class="check-list two">
+              <label class="check"><input type="radio" name="qType" value="Shingle" /> <span data-t="q2a">Shingle (asfalto)</span></label>
+              <label class="check"><input type="radio" name="qType" value="Tile" /> <span data-t="q2b">Tile (teja)</span></label>
+              <label class="check"><input type="radio" name="qType" value="Metal" /> Metal</label>
+              <label class="check"><input type="radio" name="qType" value="Plano / otro" /> <span data-t="q2d">Plano u otro</span></label>
+              <label class="check"><input type="radio" name="qType" value="No sabe" /> <span data-t="q2e">No sabe</span></label>
+            </div>
+          </div>
+
+          <div class="q grid two">
+            <div class="field"><label for="qAge"><span class="num">3</span><span data-t="q3">¿Qué edad tiene el techo? (años)</span></label><input id="qAge" type="text" inputmode="numeric" placeholder="Ej. 12 años / no sabe" data-tph="q3ph" /></div>
+            <div class="field"><label for="qUrgency"><span class="num">4</span><span data-t="q4">¿Qué tan urgente lo siente?</span></label>
+              <select id="qUrgency">
+                <option value="" data-topt="optSelect">Selecciona…</option>
+                <option value="Urgente — hay un problema activo" data-topt="urg1">Urgente — hay un problema activo</option>
+                <option value="Pronto — quiero resolverlo este mes" data-topt="urg2">Pronto — quiero resolverlo este mes</option>
+                <option value="Sin prisa — estoy evaluando opciones" data-topt="urg3">Sin prisa — estoy evaluando opciones</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="q">
+            <label class="q-title"><span class="num">5</span><span data-t="q5">¿Qué es lo que más le preocupa de su techo?</span></label>
+            <p class="hint" style="margin:0 0 8px;" data-t="q5hint">Marca todo lo que el cliente mencione. Abajo aparece, por cada preocupación, el próximo paso que debes explicarle.</p>
+            <div class="check-list two" id="concernList">
+              <label class="check"><input type="checkbox" class="concern" value="sucio" /> <span><span data-t="cSucio">El techo se ve sucio</span><small data-t="cSucioS">Manchas, moho, aspecto descuidado</small></span></label>
+              <label class="check"><input type="checkbox" class="concern" value="hoa" /> <span><span data-t="cHoa">El HOA me envió una carta</span><small data-t="cHoaS">Advertencia o multa de la asociación</small></span></label>
+              <label class="check"><input type="checkbox" class="concern" value="filtracion" /> <span><span data-t="cFilt">Tengo una filtración</span><small data-t="cFiltS">Gotera o mancha de humedad adentro</small></span></label>
+              <label class="check"><input type="checkbox" class="concern" value="shingles" /> <span><span data-t="cShin">Shingles sueltos o faltantes</span><small data-t="cShinS">Piezas levantadas, en el patio o visibles</small></span></label>
+              <label class="check"><input type="checkbox" class="concern" value="reemplazo" /> <span><span data-t="cReem">Otros roofers me dijeron que tengo que reemplazarlo</span><small data-t="cReemS">Busca una opción más económica que el reemplazo</small></span></label>
+              <label class="check"><input type="checkbox" class="concern" value="otra" /> <span><span data-t="cOtra">Otra preocupación</span><small data-t="cOtraS">Anótala en las notas de abajo</small></span></label>
+            </div>
+            <div class="next-step" id="concernGuide" hidden>
+              <h3 data-t="guideH">Explícale este próximo paso, según su preocupación:</h3>
+              <ul id="concernGuideList"></ul>
+            </div>
+          </div>
+
+          <div class="q grid two">
+            <div class="field"><label for="qClaim"><span class="num">6</span><span data-t="q6">¿Ha sometido algún reclamo al seguro por el techo?</span></label>
+              <select id="qClaim">
+                <option value="" data-topt="optSelect">Selecciona…</option>
+                <option value="No">No</option>
+                <option value="Sí — fue aprobado" data-topt="claim1">Sí — fue aprobado</option>
+                <option value="Sí — fue denegado" data-topt="claim2">Sí — fue denegado</option>
+                <option value="Sí — está en proceso" data-topt="claim3">Sí — está en proceso</option>
+                <option value="No sabe" data-topt="q2e">No sabe</option>
+              </select>
+            </div>
+            <div class="field"><label for="qQuote"><span class="num">7</span><span data-t="q7">¿Ya le cotizaron un reemplazo? ¿Cuánto?</span></label><input id="qQuote" type="text" placeholder="Ej. Sí, $18,000 / No" data-tph="q7ph" /></div>
+            <div class="field"><label for="qDecision"><span class="num">8</span><span data-t="q8">¿Quién más participa en la decisión?</span></label><input id="qDecision" type="text" placeholder="Esposo/a, familiar, nadie más…" data-tph="q8ph" /></div>
+            <div class="field"><label for="qSince"><span class="num">9</span><span data-t="q9">¿Desde cuándo notó el problema?</span></label><input id="qSince" type="text" placeholder="Ej. Hace 3 meses / tras la tormenta" data-tph="q9ph" /></div>
+          </div>
+
+          <div class="q">
+            <div class="field"><label for="qNotes"><span class="num">10</span><span data-t="q10">Notas de la llamada</span></label><textarea id="qNotes" placeholder="Todo lo demás que el cliente mencione: horarios, acceso a la propiedad, mascotas, gate code…" data-tph="q10ph"></textarea></div>
+          </div>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="3" /> <span data-t="done3">Cualificación completa y respuestas guardadas en este lead</span></label>
+        </div>
+      </section>
+
+      <!-- PASO 4 -->
+      <section class="step" id="paso4">
+        <div class="step-head">
+          <div class="step-num">4</div>
+          <div>
+            <h2 data-t="s4h">Qué hacemos y cómo trabajamos</h2>
+            <p data-t="s4p">Este es el guion central. Léelo con calma, en tono neutral y consultivo: nuestro trabajo es educar al cliente, no presionarlo.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="lang-toggle" role="group" aria-label="Idioma del guion">
+            <button type="button" data-lang="en" class="on">English</button>
+            <button type="button" data-lang="es">Español</button>
+          </div>
+
+          <div data-script="sistema" data-lang="en">
+            <div class="script-box">
+              <p class="say">“Let me explain what we do at Roof Logix, because we're not a typical roofing company. We work with an <b>Extreme Weather Protection System</b> — a system designed to <b>minimize the risk of ever having to replace your roof</b>. Most homeowners are told ‘replace it' as the only option. Our approach is different: protect and maintain the roof you already have, based on what it actually needs.”</p>
+              <p class="say">“And here's something important: we don't grade our own homework. The inspection is done by a <b>licensed, independent third-party inspector</b> — someone who doesn't work for us and has nothing to gain from the result. That way <b>you see the real condition of your roof</b>, with photos and a report, before anyone talks about solutions.”</p>
+            </div>
+            <ol class="process">
+              <li><span class="n">1</span><div><b>Initial inspection</b><span>By a licensed independent inspector — exterior first; the attic only if there are signs of leaks.</span></div></li>
+              <li><span class="n">2</span><div><b>Soft wash</b><span>A gentle, roof-safe cleaning that removes the stains, algae and buildup.</span></div></li>
+              <li><span class="n">3</span><div><b>Tune-up</b><span>Detailed maintenance: sealing, fasteners and the small issues that turn into big ones.</span></div></li>
+              <li><span class="n">4</span><div><b>GoNano treatment</b><span>GoNano backs its product with a written warranty of up to 10, 15 or 20 years depending on the condition of the roof.</span></div></li>
+              <li><span class="n">5</span><div><b>Wind mitigation</b><span>At the end, a wind mitigation inspection certifies the work that was done — and you can submit it to your insurance company to request your discount.</span></div></li>
+            </ol>
+            <div class="script-box">
+              <p class="say">“We don't use high-pressure sales methods — that's not how we work. Our job is to <b>educate you</b> so you can decide with real information. After the inspection, we sit down with you and present the results and the different alternatives, based on <b>what the inspector recommends</b> — not on what anyone wants to sell you.”</p>
+              <p class="say">“If all you want is the wash, that's fine too: we can prepare an <b>estimate based on your roof's measurements</b>. And nobody will push a replacement on you — the options come from the inspector's findings.”</p>
+              <p class="say">“And when the work is complete, the final <b>wind mitigation</b> certifies everything that was done, so you can submit it to your insurance and request the discount you may qualify for.”</p>
+            </div>
+          </div>
+
+          <div data-script="sistema" data-lang="es" hidden>
+            <div class="script-box">
+              <p class="say">“Déjeme explicarle qué hacemos en Roof Logix, porque no somos una compañía de techos típica. Trabajamos con un <b>Extreme Weather Protection System</b> — un sistema diseñado para <b>minimizar el riesgo de tener que reemplazar su techo</b>. A la mayoría de los dueños de casa les dicen ‘hay que reemplazarlo' como única opción. Nuestro enfoque es distinto: proteger y mantener el techo que usted ya tiene, según lo que realmente necesita.”</p>
+              <p class="say">“Y algo importante: nosotros no nos evaluamos a nosotros mismos. La inspección la hace un <b>inspector independiente con licencia, un tercero</b> — alguien que no trabaja para nosotros y no gana nada con el resultado. Así <b>usted ve la condición real de su techo</b>, con fotos y un reporte, antes de que nadie hable de soluciones.”</p>
+            </div>
+            <ol class="process">
+              <li><span class="n">1</span><div><b>Inspección inicial</b><span>Por un inspector independiente con licencia — primero por fuera; el ático solo si hay señales de filtración.</span></div></li>
+              <li><span class="n">2</span><div><b>Soft wash</b><span>Lavado suave y seguro para el techo, que remueve manchas, algas y acumulación.</span></div></li>
+              <li><span class="n">3</span><div><b>Tune-up</b><span>Mantenimiento detallado: sellado, fijaciones y los detalles pequeños que se convierten en problemas grandes.</span></div></li>
+              <li><span class="n">4</span><div><b>Tratamiento GoNano</b><span>GoNano respalda su producto con una garantía escrita de hasta 10, 15 o 20 años según la condición del techo.</span></div></li>
+              <li><span class="n">5</span><div><b>Wind mitigation</b><span>Al final, una inspección de wind mitigation certifica el trabajo realizado — y usted puede someterla a su seguro para solicitar su descuento.</span></div></li>
+            </ol>
+            <div class="script-box">
+              <p class="say">“Nosotros no usamos métodos de presión de venta — esa no es nuestra forma de trabajar. Nuestro trabajo es <b>educarle</b> para que usted decida con información real. Después de la inspección, nos sentamos con usted y le presentamos los resultados y las diferentes alternativas, basadas en <b>lo que recomiende el inspector</b> — no en lo que alguien quiera venderle.”</p>
+              <p class="say">“Si lo único que usted quiere es el lavado, también está bien: podemos prepararle un <b>estimado basado en las medidas de su techo</b>. Y nadie le va a empujar un reemplazo — las opciones salen de los hallazgos del inspector.”</p>
+              <p class="say">“Y cuando el trabajo se complete, el <b>wind mitigation</b> final certifica todo lo que se hizo, para que usted pueda someterlo a su seguro y solicitar el descuento al que pueda cualificar.”</p>
+            </div>
+          </div>
+
+          <div class="preguntas">
+            <h3 data-t="pregH">Preguntas sugeridas: que el cliente descubra su propio problema</h3>
+            <p style="margin:0 0 8px;" data-t="pregP">El enfoque es educar sin presión de venta: tono neutral y consultivo, sin debatir ni convencer. Usa preguntas como estas y deja que el cliente llegue solo a su conclusión:</p>
+            <ol>
+              <li><span data-lang-text="es"><b>Situación:</b> “¿Qué ha notado en su techo últimamente?”</span><span data-lang-text="en" hidden><b>Situation:</b> <em>“What have you noticed about your roof lately?”</em></span></li>
+              <li><span data-lang-text="es"><b>Problema:</b> “¿Qué es lo que más le preocupa de eso?”</span><span data-lang-text="en" hidden><b>Problem:</b> <em>“What concerns you most about that?”</em></span></li>
+              <li><span data-lang-text="es"><b>Consecuencia:</b> “Si eso sigue así por otro año de tormentas, ¿qué cree que pase?”</span><span data-lang-text="en" hidden><b>Consequence:</b> <em>“If that continues through another storm season, what do you think happens?”</em></span></li>
+              <li><span data-lang-text="es"><b>Cierre suave:</b> “¿Tendría sentido que un inspector independiente lo revise y usted decida con el reporte en la mano?”</span><span data-lang-text="en" hidden><b>Soft close:</b> <em>“Would it make sense to have an independent inspector look at it, so you can decide with the report in hand?”</em></span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="4" /> <span data-t="done4">Expliqué el sistema, el proceso y el wind mitigation final</span></label>
+        </div>
+      </section>
+
+      <!-- PASO 5 -->
+      <section class="step" id="paso5">
+        <div class="step-head">
+          <div class="step-num">5</div>
+          <div>
+            <h2 data-t="s5h">Coordinar la inspección</h2>
+            <p data-t="s5p">Con el inspector independiente (tercero). Preferiblemente para el día siguiente. La inspección es por fuera; al ático solo si hay señales de filtración.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="script-box">
+            <p class="say" data-lang-text="en">“The next step is the inspection with the independent inspector. I can set it up for <b>tomorrow</b> — he inspects from the outside, so you don't even need to be home, and he only checks the attic if there are signs of a leak. Does tomorrow work for you?”</p>
+            <p class="say" data-lang-text="es">“El próximo paso es la inspección con el inspector independiente. Se la puedo coordinar para <b>mañana</b> — él inspecciona por fuera, así que ni siquiera tiene que estar en la casa, y solo revisa el ático si hay señales de filtración. ¿Le funciona mañana?”</p>
+          </div>
+          <div class="grid two" style="margin-top:14px;">
+            <div class="field"><label for="iDate" data-t="iDate">Fecha de la inspección</label><input id="iDate" type="date" /></div>
+            <div class="field"><label for="iTime" data-t="iTime">Hora / ventana</label>
+              <select id="iTime">
+                <option value="" data-topt="optSelect">Selecciona…</option>
+                <option value="Mañana (8 AM – 12 PM)" data-topt="time1">Mañana (8 AM – 12 PM)</option>
+                <option value="Mediodía (12 – 3 PM)" data-topt="time2">Mediodía (12 – 3 PM)</option>
+                <option value="Tarde (3 – 6 PM)" data-topt="time3">Tarde (3 – 6 PM)</option>
+                <option value="Hora exacta acordada" data-topt="time4">Hora exacta acordada</option>
+              </select>
+            </div>
+            <div class="field"><label for="iInspector" data-t="iInspector">Inspector asignado</label><input id="iInspector" type="text" placeholder="Nombre del inspector (tercero)" data-tph="iInspectorPh" /></div>
+            <div class="field"><label for="iAccess" data-t="iAccess">Acceso a la propiedad</label><input id="iAccess" type="text" placeholder="Gate code, mascotas, instrucciones…" data-tph="iAccessPh" /></div>
+          </div>
+          <label class="check" style="margin-top:12px;"><input type="checkbox" id="iAttic" /> <span data-t="iAttic">Revisar el ático también (solo si hay filtración o señales de humedad)</span></label>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="5" /> <span data-t="done5">Inspección coordinada y confirmada con el cliente</span></label>
+        </div>
+      </section>
+
+      <!-- PASO 6 -->
+      <section class="step" id="paso6">
+        <div class="step-head">
+          <div class="step-num">6</div>
+          <div>
+            <h2 data-t="s6h">Estado del lead y resumen para el CRM</h2>
+            <p data-t="s6p">Actualiza el estado y copia el resumen completo para pegarlo en el CRM.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="grid two">
+            <div class="field"><label for="leadStatus" data-t="leadStatus">Estado del lead</label>
+              <select id="leadStatus">
+                <option value="Nuevo" data-topt="st1">Nuevo</option>
+                <option value="Contactado" data-topt="st2">Contactado</option>
+                <option value="Cualificado" data-topt="st3">Cualificado</option>
+                <option value="Inspección coordinada" data-topt="st4">Inspección coordinada</option>
+                <option value="Email enviado" data-topt="st5">Email enviado</option>
+                <option value="Presentación coordinada" data-topt="st6">Presentación coordinada</option>
+                <option value="No interesado" data-topt="st7">No interesado</option>
+                <option value="No contesta — reintentar" data-topt="st8">No contesta — reintentar</option>
+              </select>
+            </div>
+          </div>
+          <pre class="output" id="crmSummary">Selecciona un lead para ver su resumen.</pre>
+          <div class="btn-row">
+            <button type="button" class="btn btn-brand" id="copyCrm" data-t="copyCrm">Copiar resumen para el CRM</button>
+          </div>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="6" /> <span data-t="done6">Resumen copiado al CRM y estado actualizado</span></label>
+        </div>
+      </section>
+
+      <!-- PASO 7 -->
+      <section class="step" id="paso7">
+        <div class="step-head">
+          <div class="step-num">7</div>
+          <div>
+            <h2 data-t="s7h">Email al cliente</h2>
+            <p data-t="s7p">El mensaje sale ya redactado con los datos del lead: quiénes somos, qué sigue y la fecha de su inspección. Revísalo y envíalo.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <pre class="output" id="emailPreview">Selecciona un lead para ver el email.</pre>
+          <div class="btn-row">
+            <a class="btn btn-accent" id="sendEmail" href="#" target="_blank" rel="noopener" data-t="sendEmail">Abrir en mi email y enviar</a>
+            <button type="button" class="btn btn-ghost" id="copyEmail" data-t="copyEmail">Copiar el texto del email</button>
+          </div>
+          <p class="hint" data-t="s7hint">El botón abre tu aplicación de correo con el email del cliente, el asunto y el mensaje ya llenados.</p>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="7" /> <span data-t="done7">Email enviado al cliente</span></label>
+        </div>
+      </section>
+
+      <!-- PASO 8 -->
+      <section class="step" id="paso8">
+        <div class="step-head">
+          <div class="step-num">8</div>
+          <div>
+            <h2 data-t="s8h">Coordinar la presentación de resultados</h2>
+            <p data-t="s8p">Después de la inspección, se coordina la cita donde Joe presenta los resultados y las alternativas según lo que recomiende el inspector.</p>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="script-box">
+            <p class="say" data-lang-text="en" hidden>“Once the inspector finishes, we'll set up a short appointment to go over the results with you — the photos, the report, and the different alternatives based on what the inspector recommends. If the roof only needs the wash, we'll have that estimate ready too, based on your roof's measurements. No pressure and no push toward a replacement — you decide with the report in hand.”</p>
+            <p class="say" data-lang-text="es">“Cuando el inspector termine, coordinamos una cita corta para presentarle los resultados — las fotos, el reporte y las diferentes alternativas según lo que recomiende el inspector. Si el techo solo necesita el lavado, también tendremos ese estimado listo, basado en las medidas de su techo. Sin presión y sin empujarle un reemplazo — usted decide con el reporte en la mano.”</p>
+          </div>
+          <div class="grid three" style="margin-top:14px;">
+            <div class="field"><label for="slot1" data-t="slot1">Opción 1</label><input id="slot1" type="text" placeholder="Ej. Jueves 4, 6:00 PM" data-tph="slot1ph" /></div>
+            <div class="field"><label for="slot2" data-t="slot2">Opción 2</label><input id="slot2" type="text" placeholder="Ej. Viernes 5, 10:00 AM" data-tph="slot2ph" /></div>
+            <div class="field"><label for="slot3" data-t="slot3">Opción 3</label><input id="slot3" type="text" placeholder="Ej. Sábado 6, 11:00 AM" data-tph="slot3ph" /></div>
+          </div>
+          <div class="field" style="margin-top:12px;"><label for="slotChosen" data-t="slotChosen">Horario confirmado por el cliente</label><input id="slotChosen" type="text" placeholder="El horario que el cliente escogió" data-tph="slotChosenPh" /></div>
+          <p class="hint" data-t="s8hint">Pásale a Joe los horarios propuestos y el confirmado — él hace la presentación de resultados.</p>
+        </div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" data-step="8" /> <span data-t="done8">Horarios propuestos y cita de presentación en camino</span></label>
+        </div>
+      </section>
+    </main>
+
+    <footer data-t="footer">
+      Página interna de trabajo para el Customer Journey Specialist de Roof Logix FL. Los datos capturados en los pasos 1, 3, 5 y 8 se guardan automáticamente en el CRM (Roof Logix Hub); el resumen del Paso 6 queda como respaldo.
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Idioma global de la página (ES por defecto) ---------- */
+        var UI = "es";
+        var EN_T = {
+          h1: "Customer Journey Specialist Guide",
+          hsub: "The sales process, step by step: from the moment Joe hands you the referral to the results presentation appointment. Everything is worked from this page, phone in hand.",
+          progLabel: "Active lead progress:",
+          workingWith: "Working with:",
+          changeLead: "Switch lead",
+          s1h: "The lead Joe hands you",
+          s1p: "Joe gives you the referral. Enter their details here before you call.",
+          fName: "Client name *",
+          fPhone: "Phone *",
+          fAddress: "Property address",
+          fSource: "Referral source",
+          fLang: "Client's preferred language",
+          saveLead: "Save lead and start",
+          vAddress: "Address confirmed",
+          vAddressS: "Full street, city and ZIP, confirmed with the client",
+          vPhone: "Phone confirmed",
+          vPhoneS: "If it isn't confirmed, the lead is still saved and marked unverified",
+          vEmail: "Email confirmed",
+          vEmailS: "If it isn't confirmed, the lead is still saved and marked unverified",
+          vHint: "Checking these boxes never blocks saving: the lead is saved either way and stays marked verified or unverified.",
+          myLeads: "My leads",
+          leadEmpty: "No leads registered in this session yet. When Joe hands you a referral, enter it above.",
+          done1: "Lead registered and details verified before calling",
+          s2h: "The call: opening",
+          s2p: "Always introduce yourself as the Customer Journey Specialist at Roof Logix FL.",
+          done2: "Call made and opening completed",
+          s3h: "Qualification questions",
+          s3p: "Ask the questions in order and write down each answer. Question 5 is the key one: based on what the client checks, the page tells you which next step to explain.",
+          q1: "Are you the owner of the property?",
+          q1a: "Yes, I'm the owner",
+          q1b: "No, or someone else decides",
+          q2: "What type of roof do you have?",
+          q2a: "Shingle (asphalt)",
+          q2b: "Tile",
+          q2d: "Flat or other",
+          q2e: "Don't know",
+          q3: "How old is the roof? (years)",
+          q4: "How urgent does it feel?",
+          q5: "What concerns you most about your roof?",
+          q5hint: "Check everything the client mentions. Below, for each concern, you'll see the next step to explain.",
+          cSucio: "The roof looks dirty",
+          cSucioS: "Stains, mold, neglected look",
+          cHoa: "The HOA sent me a letter",
+          cHoaS: "Warning or fine from the association",
+          cFilt: "I have a leak",
+          cFiltS: "Drip or moisture stain inside",
+          cShin: "Loose or missing shingles",
+          cShinS: "Lifted pieces, in the yard or visible",
+          cReem: "Other roofers told me I have to replace it",
+          cReemS: "Looking for a more affordable option than a replacement",
+          cOtra: "Other concern",
+          cOtraS: "Note it in the notes below",
+          guideH: "Explain this next step, based on their concern:",
+          q6: "Have you filed an insurance claim for the roof?",
+          q7: "Have you been quoted for a replacement? How much?",
+          q8: "Who else is involved in the decision?",
+          q9: "How long ago did you notice the problem?",
+          q10: "Call notes",
+          done3: "Qualification complete and answers saved on this lead",
+          s4h: "What we do and how we work",
+          s4p: "This is the core script. Read it calmly, in a neutral, consultative tone: our job is to educate the client, not pressure them.",
+          pregH: "Suggested questions: let the client discover their own problem",
+          pregP: "The approach is to educate without sales pressure: a neutral, consultative tone, no arguing or convincing. Use questions like these and let the client reach their own conclusion:",
+          done4: "I explained the system, the process and the final wind mitigation",
+          s5h: "Schedule the inspection",
+          s5p: "With the independent (third-party) inspector. Preferably for the next day. The inspection is from the outside; the attic only if there are signs of leaks.",
+          iDate: "Inspection date",
+          iTime: "Time / window",
+          iInspector: "Assigned inspector",
+          iAccess: "Property access",
+          iAttic: "Also check the attic (only if there's a leak or signs of moisture)",
+          done5: "Inspection scheduled and confirmed with the client",
+          s6h: "Lead status and CRM summary",
+          s6p: "Update the status and copy the full summary to paste into the CRM.",
+          leadStatus: "Lead status",
+          copyCrm: "Copy summary for the CRM",
+          done6: "Summary copied to the CRM and status updated",
+          s7h: "Email to the client",
+          s7p: "The message is drafted automatically with the lead's details: who we are, what comes next and their inspection date. Review it and send it.",
+          sendEmail: "Open in my email and send",
+          copyEmail: "Copy the email text",
+          s7hint: "The button opens your email app with the client's email, subject and message already filled in.",
+          done7: "Email sent to the client",
+          s8h: "Schedule the results presentation",
+          s8p: "After the inspection, schedule the appointment where Joe presents the results and the alternatives based on what the inspector recommends.",
+          slot1: "Option 1",
+          slot2: "Option 2",
+          slot3: "Option 3",
+          slotChosen: "Time confirmed by the client",
+          s8hint: "Send Joe the proposed times and the confirmed one — he does the results presentation.",
+          done8: "Times proposed and presentation appointment on its way",
+          footer: "Internal work page for the Roof Logix FL Customer Journey Specialist. Details captured in steps 1, 3, 5 and 8 are saved automatically to the CRM (Roof Logix Hub); the Step 6 summary remains as a backup."
+        };
+        var EN_PH = {
+          fNamePh: "First and last name",
+          fAddressPh: "Street, city, FL",
+          q3ph: "E.g. 12 years / don't know",
+          q7ph: "E.g. Yes, $18,000 / No",
+          q8ph: "Spouse, family member, no one else…",
+          q9ph: "E.g. 3 months ago / after the storm",
+          q10ph: "Anything else the client mentions: schedules, property access, pets, gate code…",
+          iInspectorPh: "Inspector's name (third party)",
+          iAccessPh: "Gate code, pets, instructions…",
+          slot1ph: "E.g. Thursday 4, 6:00 PM",
+          slot2ph: "E.g. Friday 5, 10:00 AM",
+          slot3ph: "E.g. Saturday 6, 11:00 AM",
+          slotChosenPh: "The time the client chose"
+        };
+        var EN_OPT = {
+          optSelect: "Select…",
+          srcClient: "Client referral",
+          srcJoe: "Referral from Joe",
+          srcSocial: "Social media",
+          srcEvent: "Event / Chamber of commerce",
+          srcOther: "Other",
+          langEn: "English",
+          langEs: "Spanish",
+          urg1: "Urgent — there's an active problem",
+          urg2: "Soon — I want to get it done this month",
+          urg3: "No rush — I'm evaluating options",
+          claim1: "Yes — it was approved",
+          claim2: "Yes — it was denied",
+          claim3: "Yes — it's in process",
+          q2e: "Don't know",
+          time1: "Morning (8 AM – 12 PM)",
+          time2: "Midday (12 – 3 PM)",
+          time3: "Afternoon (3 – 6 PM)",
+          time4: "Exact time agreed",
+          st1: "New",
+          st2: "Contacted",
+          st3: "Qualified",
+          st4: "Inspection scheduled",
+          st5: "Email sent",
+          st6: "Presentation scheduled",
+          st7: "Not interested",
+          st8: "No answer — retry"
+        };
+        var STR = {
+          es: {
+            selectOrCreate: "selecciona o crea un lead", unnamed: "Lead sin nombre",
+            ofSteps: "de 8 pasos", stepsWord: "pasos",
+            crmEmpty: "Selecciona un lead para ver su resumen.", emailEmpty: "Selecciona un lead para ver el email.",
+            toLabel: "Para: ", subjectLabel: "Asunto: ", noEmail: "(sin email registrado)",
+            toastFirstLead: "Primero registra o selecciona un lead en el Paso 1.",
+            toastNeedLead: "El lead necesita al menos nombre y teléfono.",
+            toastUpdated: "Datos del lead actualizados.",
+            toastSaved: "Lead guardado. Ya puedes hacer la llamada (Paso 2).",
+            toastSelectFirst: "Selecciona un lead primero.",
+            toastCrmCopied: "Resumen copiado — pégalo en el CRM.",
+            toastEmailCopied: "Email copiado.",
+            toastCopyFail: "No se pudo copiar — selecciona el texto manualmente.",
+            verOk: "✓ datos verificados",
+            verMissing: "sin verificar: ",
+            syncPending: "pendiente de sincronizar",
+            syncSaved: "guardado en el CRM"
+          },
+          en: {
+            selectOrCreate: "select or create a lead", unnamed: "Unnamed lead",
+            ofSteps: "of 8 steps", stepsWord: "steps",
+            crmEmpty: "Select a lead to see its summary.", emailEmpty: "Select a lead to see the email.",
+            toLabel: "To: ", subjectLabel: "Subject: ", noEmail: "(no email on file)",
+            toastFirstLead: "First register or select a lead in Step 1.",
+            toastNeedLead: "The lead needs at least a name and phone number.",
+            toastUpdated: "Lead details updated.",
+            toastSaved: "Lead saved. You can now make the call (Step 2).",
+            toastSelectFirst: "Select a lead first.",
+            toastCrmCopied: "Summary copied — paste it into the CRM.",
+            toastEmailCopied: "Email copied.",
+            toastCopyFail: "Couldn't copy — select the text manually.",
+            verOk: "✓ details verified",
+            verMissing: "unverified: ",
+            syncPending: "pending sync",
+            syncSaved: "saved in CRM"
+          }
+        };
+        var VALUE_EN = {
+          "Nuevo": "New", "Contactado": "Contacted", "Cualificado": "Qualified",
+          "Inspección coordinada": "Inspection scheduled", "Email enviado": "Email sent",
+          "Presentación coordinada": "Presentation scheduled", "No interesado": "Not interested",
+          "No contesta — reintentar": "No answer — retry",
+          "Referido de cliente": "Client referral", "Referido de Joe": "Referral from Joe",
+          "Redes sociales": "Social media", "Evento / Cámara de comercio": "Event / Chamber of commerce",
+          "Otra": "Other", "Sí, dueño": "Yes, owner", "No / decide otra persona": "No / someone else decides",
+          "Plano / otro": "Flat / other", "No sabe": "Don't know",
+          "Urgente — hay un problema activo": "Urgent — there's an active problem",
+          "Pronto — quiero resolverlo este mes": "Soon — wants it done this month",
+          "Sin prisa — estoy evaluando opciones": "No rush — evaluating options",
+          "Sí — fue aprobado": "Yes — approved", "Sí — fue denegado": "Yes — denied",
+          "Sí — está en proceso": "Yes — in process",
+          "Mañana (8 AM – 12 PM)": "Morning (8 AM – 12 PM)", "Mediodía (12 – 3 PM)": "Midday (12 – 3 PM)",
+          "Tarde (3 – 6 PM)": "Afternoon (3 – 6 PM)", "Hora exacta acordada": "Exact time agreed"
+        };
+        function tv(v) { return (UI === "en" && v && VALUE_EN[v]) ? VALUE_EN[v] : v; }
+
+        function applyLang(lang) {
+          UI = lang;
+          document.documentElement.lang = lang;
+          document.title = lang === "en" ? "Customer Journey Specialist Guide — Roof Logix FL" : "Guía Customer Journey Specialist — Roof Logix FL";
+          $("uiEs").classList.toggle("on", lang === "es");
+          $("uiEn").classList.toggle("on", lang === "en");
+          document.querySelectorAll("[data-t]").forEach(function (el) {
+            var k = el.getAttribute("data-t");
+            if (lang === "en") {
+              if (el.getAttribute("data-es") === null) el.setAttribute("data-es", el.innerHTML);
+              if (EN_T[k]) el.innerHTML = EN_T[k];
+            } else if (el.getAttribute("data-es") !== null) {
+              el.innerHTML = el.getAttribute("data-es");
+            }
+          });
+          document.querySelectorAll("[data-tph]").forEach(function (el) {
+            var k = el.getAttribute("data-tph");
+            if (lang === "en") {
+              if (el.getAttribute("data-esph") === null) el.setAttribute("data-esph", el.getAttribute("placeholder") || "");
+              if (EN_PH[k]) el.setAttribute("placeholder", EN_PH[k]);
+            } else if (el.getAttribute("data-esph") !== null) {
+              el.setAttribute("placeholder", el.getAttribute("data-esph"));
+            }
+          });
+          document.querySelectorAll("[data-topt]").forEach(function (el) {
+            var k = el.getAttribute("data-topt");
+            if (lang === "en") {
+              if (el.getAttribute("data-esopt") === null) el.setAttribute("data-esopt", el.textContent);
+              if (EN_OPT[k]) el.textContent = EN_OPT[k];
+            } else if (el.getAttribute("data-esopt") !== null) {
+              el.textContent = el.getAttribute("data-esopt");
+            }
+          });
+          document.querySelectorAll("[data-script]").forEach(function (box) {
+            box.hidden = box.getAttribute("data-lang") !== lang;
+          });
+          document.querySelectorAll("[data-lang-text]").forEach(function (el) {
+            el.hidden = el.getAttribute("data-lang-text") !== lang;
+          });
+          document.querySelectorAll(".lang-toggle").forEach(function (group) {
+            group.querySelectorAll("button").forEach(function (b) {
+              b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+            });
+          });
+          var titles = STEP_TITLES[lang];
+          titles.forEach(function (t, i) {
+            var a = $("nav" + (i + 1));
+            if (a) a.textContent = (i + 1) + ". " + t;
+          });
+          $("stepsNav").setAttribute("aria-label", lang === "en" ? "Process steps" : "Pasos del proceso");
+          var ssEl = $("syncStatus");
+          if (ssEl && !ssEl.hidden) ssEl.textContent = ssEl.classList.contains("pending") ? STR[lang].syncPending : STR[lang].syncSaved;
+          refreshProgress(); renderLeadList(); renderOutputs(); updateConcernGuide();
+        }
+
+        var CONCERN_NEXT = {
+          sucio: {
+            label: "Techo sucio",
+            labelEn: "Dirty roof",
+            en: "Because the roof looks dirty: the soft wash is part of our system, and the inspector first confirms the roof's real condition. If you only want the wash, we'll prepare an estimate based on your roof's measurements.",
+            es: "Como el techo se ve sucio: el soft wash es parte de nuestro sistema, y el inspector primero confirma la condición real del techo. Si solo quiere el lavado, le preparamos un estimado basado en las medidas de su techo."
+          },
+          hoa: {
+            label: "Carta del HOA",
+            labelEn: "HOA letter",
+            en: "Because the HOA sent a letter: this has a deadline, so we prioritize your inspection — ideally tomorrow — and the inspector's report documents the roof's condition and the work plan for the association.",
+            es: "Como el HOA envió una carta: eso tiene fecha límite, así que priorizamos su inspección — idealmente mañana — y el reporte del inspector documenta la condición del techo y el plan de trabajo para la asociación."
+          },
+          filtracion: {
+            label: "Filtración",
+            labelEn: "Leak",
+            en: "Because there's a leak: the inspector will also check the attic to find where the water is coming in, and his report will say exactly what the roof needs before anyone proposes a solution.",
+            es: "Como hay una filtración: el inspector también revisará el ático para encontrar por dónde entra el agua, y su reporte dirá exactamente qué necesita el techo antes de que nadie proponga una solución."
+          },
+          shingles: {
+            label: "Shingles sueltos o faltantes",
+            labelEn: "Loose or missing shingles",
+            en: "Because of the loose or missing shingles: that's exactly what the tune-up stage addresses — but first the independent inspector confirms how far the wear goes, so the recommendation is based on his findings.",
+            es: "Por los shingles sueltos o faltantes: eso es justo lo que atiende la etapa de tune-up — pero primero el inspector independiente confirma hasta dónde llega el desgaste, para que la recomendación se base en sus hallazgos."
+          },
+          reemplazo: {
+            label: "Le dijeron que reemplace / busca opción económica",
+            labelEn: "Told to replace it / looking for an affordable option",
+            en: "Because others told you to replace it: our Extreme Weather Protection System is designed to minimize the risk of having to replace the roof. After the inspection, we'll present the alternatives based on the inspector's recommendation — with real numbers, and no pressure.",
+            es: "Como otros le dijeron que lo reemplace: nuestro Extreme Weather Protection System está diseñado para minimizar el riesgo de tener que reemplazar el techo. Después de la inspección, le presentaremos las alternativas según la recomendación del inspector — con números reales y sin presión."
+          },
+          otra: {
+            label: "Otra preocupación",
+            labelEn: "Other concern",
+            en: "Next step: the independent inspection. The inspector documents the roof's real condition, and at the results appointment we'll go over the alternatives based on his recommendation.",
+            es: "Próximo paso: la inspección independiente. El inspector documenta la condición real del techo, y en la cita de resultados revisaremos las alternativas según su recomendación."
+          }
+        };
+
+        var leads = [];
+        var activeId = null;
+        var seq = 0;
+
+        function $(id) { return document.getElementById(id); }
+        function val(id) { var el = $(id); return el ? el.value.trim() : ""; }
+        function setVal(id, v) { var el = $(id); if (el) el.value = v || ""; }
+        function toast(msg) {
+          var t = $("toast"); t.textContent = msg; t.classList.add("show");
+          setTimeout(function () { t.classList.remove("show"); }, 2400);
+        }
+        function active() {
+          for (var i = 0; i < leads.length; i++) if (leads[i].id === activeId) return leads[i];
+          return null;
+        }
+
+        /* ---------- Conexión automática con el CRM Roof Logix Hub ---------- */
+        var GUIDE_ENDPOINT = "https://florida-roofing-lead-hub.lovable.app/api/public/guide-lead";
+        var GUIDE_KEY = "BtPiUlcjg_JX8XZSSCvpHWsKFPJ9c71TH_ecDn7Hn3g";
+        var SYNC_STEPS = { "1": true, "3": true, "5": true, "8": true };
+        var pendingSync = [];
+        var syncInFlight = false;
+
+        function setSyncIndicator(state) {
+          var el = $("syncStatus");
+          if (!el) return;
+          if (!state) { el.hidden = true; el.textContent = ""; el.className = "sync-status"; return; }
+          el.hidden = false;
+          el.className = "sync-status " + state + (state === "synced" ? " synced" : "");
+          el.textContent = state === "pending" ? STR[UI].syncPending : STR[UI].syncSaved;
+        }
+        function splitName(full) {
+          var parts = (full || "").trim().split(/\s+/).filter(function (p) { return p; });
+          if (!parts.length) return ["", ""];
+          return [parts[0], parts.slice(1).join(" ")];
+        }
+        function parseZip(addr) {
+          var m = (addr || "").match(/\b\d{5}(?:-\d{4})?\b/);
+          return m ? m[0] : "";
+        }
+        function parseCity(addr) {
+          var parts = (addr || "").split(",").map(function (p) { return p.trim(); }).filter(function (p) { return p; });
+          if (parts.length < 2) return "";
+          var city = parts[1].replace(/\bFL\b/i, "").replace(/\bFlorida\b/i, "").replace(/\d{5}(?:-\d{4})?/, "").trim();
+          return city;
+        }
+        function buildNotesForStep(lead, step) {
+          var L = [];
+          if (step === 1) {
+            L.push("Paso 1 — Lead registrado");
+            if (lead.name) L.push("Cliente: " + lead.name);
+            if (lead.phone) L.push("Teléfono: " + lead.phone);
+            if (lead.email) L.push("Email: " + lead.email);
+            if (lead.address) L.push("Dirección: " + lead.address);
+            if (lead.source) L.push("Fuente: " + lead.source);
+            L.push("Idioma: " + (lead.lang === "es" ? "Español" : "Inglés"));
+            var v1 = lead.verified || {};
+            L.push("Verificación Paso 1: dirección " + (v1.address ? "confirmada" : "sin verificar") + ", teléfono " + (v1.phone ? "confirmado" : "sin verificar") + ", email " + (v1.email ? "confirmado" : "sin verificar"));
+          } else if (step === 3) {
+            L.push("Paso 3 — Cualificación");
+            var q = lead.qual || {};
+            if (q.owner) L.push("Dueño de la propiedad: " + q.owner);
+            if (q.type) L.push("Tipo de techo: " + q.type);
+            if (q.age) L.push("Edad del techo: " + q.age);
+            if (q.urgency) L.push("Urgencia: " + q.urgency);
+            if (lead.concerns && lead.concerns.length) L.push("Preocupación principal: " + concernLabels(lead));
+            if (q.claim) L.push("Reclamo al seguro: " + q.claim);
+            if (q.quote) L.push("Cotización de reemplazo previa: " + q.quote);
+            if (q.decision) L.push("Decide junto a: " + q.decision);
+            if (q.since) L.push("Desde cuándo: " + q.since);
+            if (q.notes) L.push("Notas de la llamada: " + q.notes);
+            if (lead.status) L.push("Estado: " + lead.status);
+          } else if (step === 5) {
+            L.push("Paso 5 — Inspección coordinada");
+            var ins = lead.insp || {};
+            if (ins.date) L.push("Fecha: " + ins.date);
+            if (ins.time) L.push("Hora / ventana: " + ins.time);
+            if (ins.inspector) L.push("Inspector: " + ins.inspector);
+            L.push("Ático: " + (ins.attic ? "sí (hay filtración/señales)" : "no — solo exterior"));
+            if (ins.access) L.push("Acceso a la propiedad: " + ins.access);
+            if (lead.status) L.push("Estado: " + lead.status);
+          } else if (step === 8) {
+            L.push("Paso 8 — Presentación de resultados");
+            var slots = (lead.slots || []).filter(function (s) { return s; });
+            if (slots.length) L.push("Horarios propuestos: " + slots.join(" | "));
+            if (lead.slotChosen) L.push("Horario confirmado: " + lead.slotChosen);
+            if (lead.status) L.push("Estado: " + lead.status);
+          }
+          return L.join("\n");
+        }
+        function buildGuidePayload(lead, step) {
+          var nm = splitName(lead.name || "");
+          var payload = {
+            first_name: nm[0],
+            last_name: nm[1],
+            phone: lead.phone || "",
+            email: lead.email || "",
+            property_address: lead.address || "",
+            city: parseCity(lead.address || ""),
+            zip: parseZip(lead.address || ""),
+            service_line: (lead.qual && lead.qual.type) ? lead.qual.type : "",
+            main_concern: (lead.concerns && lead.concerns.length) ? concernLabels(lead) : "",
+            notes_append: buildNotesForStep(lead, step)
+          };
+          if (step === 1) {
+            var v = lead.verified || {};
+            payload.step1_verified = !!(v.address && v.phone && v.email);
+          }
+          return payload;
+        }
+        function flushPendingSync() {
+          if (syncInFlight || !pendingSync.length) return;
+          syncInFlight = true;
+          setSyncIndicator("pending");
+          var item = pendingSync[0];
+          fetch(GUIDE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-guide-key": GUIDE_KEY },
+            body: JSON.stringify(item.payload)
+          }).then(function (res) {
+            if (!res.ok) throw new Error("sync failed");
+            pendingSync.shift();
+            syncInFlight = false;
+            if (pendingSync.length) { flushPendingSync(); }
+            else { setSyncIndicator("synced"); }
+          }).catch(function () {
+            syncInFlight = false;
+            setSyncIndicator("pending");
+          });
+        }
+        function queueGuideSync(lead, step) {
+          if (!lead) return;
+          syncFromUI();
+          var payload = buildGuidePayload(lead, step);
+          pendingSync = pendingSync.filter(function (it) {
+            return !(it.step === step && it.payload.phone === payload.phone && it.payload.email === payload.email);
+          });
+          pendingSync.push({ step: step, payload: payload });
+          setSyncIndicator("pending");
+          flushPendingSync();
+        }
+        function maybeSyncStep(lead, stepStr) {
+          if (!lead) return;
+          if (SYNC_STEPS[stepStr]) { queueGuideSync(lead, parseInt(stepStr, 10)); }
+          else if (pendingSync.length) { flushPendingSync(); }
+        }
+        function tomorrowISO() {
+          var d = new Date(); d.setDate(d.getDate() + 1);
+          var m = String(d.getMonth() + 1); if (m.length < 2) m = "0" + m;
+          var day = String(d.getDate()); if (day.length < 2) day = "0" + day;
+          return d.getFullYear() + "-" + m + "-" + day;
+        }
+        function prettyDate(iso) {
+          if (!iso) return "";
+          var parts = iso.split("-");
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+        }
+
+        /* ---------- Steps nav + progress ---------- */
+        var STEP_TITLES = {
+          es: ["Lead", "Apertura", "Cualificación", "Qué hacemos", "Inspección", "CRM", "Email", "Presentación"],
+          en: ["Lead", "Opening", "Qualification", "What we do", "Inspection", "CRM", "Email", "Presentation"]
+        };
+        var nav = $("stepsNav");
+        STEP_TITLES.es.forEach(function (t, i) {
+          var a = document.createElement("a");
+          a.href = "#paso" + (i + 1);
+          a.textContent = (i + 1) + ". " + t;
+          a.id = "nav" + (i + 1);
+          nav.appendChild(a);
+        });
+
+        function refreshProgress() {
+          var lead = active();
+          var done = 0;
+          for (var s = 1; s <= 8; s++) {
+            var on = lead ? !!lead.steps[s] : false;
+            if (on) done++;
+            var sec = $("paso" + s);
+            if (sec) sec.classList.toggle("is-done", on);
+            var link = $("nav" + s);
+            if (link) link.classList.toggle("done", on);
+          }
+          var pct = Math.round((done / 8) * 100);
+          $("progressBar").style.width = pct + "%";
+          $("progressPct").textContent = lead ? pct + "%" : "";
+          $("progressLabel").textContent = lead ? (lead.name || STR[UI].unnamed) + " — " + done + " " + STR[UI].ofSteps : STR[UI].selectOrCreate;
+        }
+
+        document.querySelectorAll("input[data-step]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            var lead = active();
+            if (!lead) { cb.checked = false; toast(STR[UI].toastFirstLead); return; }
+            lead.steps[cb.getAttribute("data-step")] = cb.checked;
+            refreshProgress(); renderLeadList(); renderOutputs();
+            if (cb.checked) maybeSyncStep(lead, cb.getAttribute("data-step"));
+          });
+        });
+
+        /* ---------- Language toggles ---------- */
+        document.querySelectorAll(".lang-toggle").forEach(function (group) {
+          var section = group.closest("section");
+          group.querySelectorAll("button").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var lang = btn.getAttribute("data-lang");
+              group.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === btn); });
+              section.querySelectorAll("[data-script]").forEach(function (box) {
+                box.hidden = box.getAttribute("data-lang") !== lang;
+              });
+            });
+          });
+        });
+
+        /* ---------- Lead form ---------- */
+        function collectQual(lead) {
+          var owner = document.querySelector("input[name='qOwner']:checked");
+          var type = document.querySelector("input[name='qType']:checked");
+          lead.qual.owner = owner ? owner.value : "";
+          lead.qual.type = type ? type.value : "";
+          lead.qual.age = val("qAge");
+          lead.qual.urgency = val("qUrgency");
+          lead.qual.claim = val("qClaim");
+          lead.qual.quote = val("qQuote");
+          lead.qual.decision = val("qDecision");
+          lead.qual.since = val("qSince");
+          lead.qual.notes = val("qNotes");
+          lead.concerns = [];
+          document.querySelectorAll(".concern:checked").forEach(function (c) { lead.concerns.push(c.value); });
+        }
+        function collectWork(lead) {
+          lead.insp.date = val("iDate");
+          lead.insp.time = val("iTime");
+          lead.insp.inspector = val("iInspector");
+          lead.insp.access = val("iAccess");
+          lead.insp.attic = $("iAttic").checked;
+          lead.slots = [val("slot1"), val("slot2"), val("slot3")];
+          lead.slotChosen = val("slotChosen");
+          lead.status = val("leadStatus");
+        }
+        function collectVerify(lead) {
+          lead.verified = {
+            address: $("vAddress").checked,
+            phone: $("vPhone").checked,
+            email: $("vEmail").checked
+          };
+        }
+        function syncFromUI() {
+          var lead = active(); if (!lead) return;
+          collectQual(lead); collectWork(lead); collectVerify(lead);
+        }
+
+        function fillUI(lead) {
+          setVal("fName", lead.name); setVal("fPhone", lead.phone); setVal("fEmail", lead.email);
+          setVal("fAddress", lead.address); setVal("fSource", lead.source); setVal("fLang", lead.lang || "en");
+          var ver0 = lead.verified || {};
+          $("vAddress").checked = !!ver0.address;
+          $("vPhone").checked = !!ver0.phone;
+          $("vEmail").checked = !!ver0.email;
+          document.querySelectorAll("input[name='qOwner']").forEach(function (r) { r.checked = r.value === lead.qual.owner; });
+          document.querySelectorAll("input[name='qType']").forEach(function (r) { r.checked = r.value === lead.qual.type; });
+          setVal("qAge", lead.qual.age); setVal("qUrgency", lead.qual.urgency);
+          setVal("qClaim", lead.qual.claim); setVal("qQuote", lead.qual.quote);
+          setVal("qDecision", lead.qual.decision); setVal("qSince", lead.qual.since);
+          setVal("qNotes", lead.qual.notes);
+          document.querySelectorAll(".concern").forEach(function (c) { c.checked = lead.concerns.indexOf(c.value) >= 0; });
+          setVal("iDate", lead.insp.date || tomorrowISO()); setVal("iTime", lead.insp.time);
+          setVal("iInspector", lead.insp.inspector); setVal("iAccess", lead.insp.access);
+          $("iAttic").checked = !!lead.insp.attic;
+          setVal("slot1", lead.slots[0]); setVal("slot2", lead.slots[1]); setVal("slot3", lead.slots[2]);
+          setVal("slotChosen", lead.slotChosen);
+          setVal("leadStatus", lead.status || "Nuevo");
+          document.querySelectorAll("input[data-step]").forEach(function (cb) {
+            cb.checked = !!lead.steps[cb.getAttribute("data-step")];
+          });
+          updateConcernGuide();
+        }
+
+        function renderLeadList() {
+          var list = $("leadList"); list.innerHTML = "";
+          $("leadEmpty").style.display = leads.length ? "none" : "block";
+          leads.forEach(function (lead) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "lead-item" + (lead.id === activeId ? " active" : "");
+            var done = 0; for (var s = 1; s <= 8; s++) if (lead.steps[s]) done++;
+            b.innerHTML = "";
+            var who = document.createElement("span"); who.className = "who";
+            var nm = document.createElement("b"); nm.textContent = lead.name || STR[UI].unnamed;
+            var sm = document.createElement("small");
+            var verL = lead.verified || {};
+            var missing = [];
+            if (!verL.address) missing.push(UI === "en" ? "address" : "dirección");
+            if (!verL.phone) missing.push(UI === "en" ? "phone" : "teléfono");
+            if (!verL.email) missing.push("email");
+            var verTxt = missing.length ? STR[UI].verMissing + missing.join(", ") : STR[UI].verOk;
+            sm.textContent = (lead.phone || "") + (lead.status ? " · " + lead.status : "") + " · " + verTxt;
+            who.appendChild(nm); who.appendChild(sm);
+            var pill = document.createElement("span"); pill.className = "pill" + (done >= 5 ? " hot" : "");
+            pill.textContent = done + "/8 " + STR[UI].stepsWord;
+            b.appendChild(who); b.appendChild(pill);
+            b.addEventListener("click", function () {
+              syncFromUI();
+              activeId = lead.id;
+              fillUI(lead);
+              $("activeBanner").classList.add("show");
+              $("activeName").textContent = lead.name || "Lead";
+              refreshProgress(); renderLeadList(); renderOutputs();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            list.appendChild(b);
+          });
+        }
+
+        $("saveLead").addEventListener("click", function () {
+          var name = val("fName"), phone = val("fPhone");
+          if (!name || !phone) { toast(STR[UI].toastNeedLead); return; }
+          syncFromUI();
+          var lead = active();
+          if (lead && lead.name === name && lead.phone === phone) {
+            lead.email = val("fEmail"); lead.address = val("fAddress");
+            lead.source = val("fSource"); lead.lang = val("fLang");
+            collectVerify(lead);
+            toast(STR[UI].toastUpdated);
+          } else {
+            lead = {
+              id: ++seq, name: name, phone: phone, email: val("fEmail"), address: val("fAddress"),
+              source: val("fSource"), lang: val("fLang"), status: "Nuevo",
+              verified: { address: $("vAddress").checked, phone: $("vPhone").checked, email: $("vEmail").checked },
+              steps: {}, qual: {}, concerns: [], insp: {}, slots: ["", "", ""], slotChosen: ""
+            };
+            leads.push(lead);
+            activeId = lead.id;
+            fillUI(lead);
+            $("activeBanner").classList.add("show");
+            $("activeName").textContent = lead.name;
+            toast(STR[UI].toastSaved);
+          }
+          refreshProgress(); renderLeadList(); renderOutputs();
+          queueGuideSync(lead, 1);
+        });
+
+        $("clearActive").addEventListener("click", function () {
+          syncFromUI();
+          activeId = null;
+          $("activeBanner").classList.remove("show");
+          refreshProgress(); renderLeadList(); renderOutputs();
+        });
+
+        /* ---------- Concerns -> next step guide ---------- */
+        function updateConcernGuide() {
+          var checked = [];
+          document.querySelectorAll(".concern:checked").forEach(function (c) { checked.push(c.value); });
+          var box = $("concernGuide"), ul = $("concernGuideList");
+          ul.innerHTML = "";
+          if (!checked.length) { box.hidden = true; return; }
+          box.hidden = false;
+          checked.forEach(function (key) {
+            var info = CONCERN_NEXT[key]; if (!info) return;
+            var li = document.createElement("li");
+            var b = document.createElement("b"); b.textContent = (UI === "en" ? (info.labelEn || info.label) : info.label) + ": ";
+            li.appendChild(b);
+            li.appendChild(document.createTextNode(info[UI]));
+            ul.appendChild(li);
+          });
+        }
+        document.querySelectorAll(".concern").forEach(function (c) {
+          c.addEventListener("change", function () { updateConcernGuide(); syncFromUI(); renderOutputs(); });
+        });
+
+        /* ---------- Live sync of work fields ---------- */
+        ["qAge","qUrgency","qClaim","qQuote","qDecision","qSince","qNotes","iDate","iTime","iInspector","iAccess","slot1","slot2","slot3","slotChosen","leadStatus"].forEach(function (id) {
+          var el = $(id); if (!el) return;
+          el.addEventListener("change", function () { syncFromUI(); renderLeadList(); renderOutputs(); });
+          el.addEventListener("input", function () { syncFromUI(); renderOutputs(); });
+        });
+        $("iAttic").addEventListener("change", function () { syncFromUI(); renderOutputs(); });
+        ["vAddress", "vPhone", "vEmail"].forEach(function (id) {
+          $(id).addEventListener("change", function () { syncFromUI(); renderLeadList(); renderOutputs(); });
+        });
+        document.querySelectorAll("input[name='qOwner'], input[name='qType']").forEach(function (r) {
+          r.addEventListener("change", function () { syncFromUI(); renderOutputs(); });
+        });
+        $("leadStatus").addEventListener("change", function () { renderLeadList(); });
+
+        /* ---------- Outputs: CRM summary + email ---------- */
+        function concernLabels(lead) {
+          return lead.concerns.map(function (k) {
+            var info = CONCERN_NEXT[k];
+            return info ? (UI === "en" ? (info.labelEn || info.label) : info.label) : k;
+          }).join("; ");
+        }
+        function buildSummary(lead) {
+          var en = UI === "en";
+          var L = [];
+          L.push(en ? "LEAD SUMMARY — ROOF LOGIX FL" : "RESUMEN DE LEAD — ROOF LOGIX FL");
+          L.push((en ? "Client: " : "Cliente: ") + (lead.name || "—"));
+          L.push((en ? "Phone: " : "Teléfono: ") + (lead.phone || "—") + (lead.email ? " · Email: " + lead.email : ""));
+          if (lead.address) L.push((en ? "Address: " : "Dirección: ") + lead.address);
+          var verS = lead.verified || {};
+          L.push((en ? "Verification: " : "Verificación: ") +
+            (en ? "address " : "dirección ") + (verS.address ? (en ? "confirmed" : "confirmada") : (en ? "unverified" : "sin verificar")) + " · " +
+            (en ? "phone " : "teléfono ") + (verS.phone ? (en ? "confirmed" : "confirmado") : (en ? "unverified" : "sin verificar")) + " · email " +
+            (verS.email ? (en ? "confirmed" : "confirmado") : (en ? "unverified" : "sin verificar")));
+          if (lead.source) L.push((en ? "Source: " : "Fuente: ") + tv(lead.source));
+          L.push((en ? "Language: " : "Idioma: ") + (lead.lang === "es" ? "Español" : (en ? "English" : "Inglés")));
+          L.push((en ? "Status: " : "Estado: ") + tv(lead.status || "Nuevo"));
+          L.push("");
+          L.push(en ? "QUALIFICATION" : "CUALIFICACIÓN");
+          if (lead.qual.owner) L.push("- " + (en ? "Property owner: " : "Dueño de la propiedad: ") + tv(lead.qual.owner));
+          if (lead.qual.type) L.push("- " + (en ? "Roof type: " : "Tipo de techo: ") + tv(lead.qual.type));
+          if (lead.qual.age) L.push("- " + (en ? "Roof age: " : "Edad del techo: ") + lead.qual.age);
+          if (lead.concerns.length) L.push("- " + (en ? "Main concern: " : "Preocupación principal: ") + concernLabels(lead));
+          if (lead.qual.claim) L.push("- " + (en ? "Insurance claim: " : "Reclamo al seguro: ") + tv(lead.qual.claim));
+          if (lead.qual.quote) L.push("- " + (en ? "Previous replacement quote: " : "Cotización de reemplazo previa: ") + lead.qual.quote);
+          if (lead.qual.decision) L.push("- " + (en ? "Decides with: " : "Decide junto a: ") + lead.qual.decision);
+          if (lead.qual.since) L.push("- " + (en ? "Since when: " : "Desde cuándo: ") + lead.qual.since);
+          if (lead.qual.urgency) L.push("- " + (en ? "Urgency: " : "Urgencia: ") + tv(lead.qual.urgency));
+          if (lead.qual.notes) L.push("- " + (en ? "Notes: " : "Notas: ") + lead.qual.notes);
+          L.push("");
+          L.push(en ? "INSPECTION (independent inspector)" : "INSPECCIÓN (inspector independiente)");
+          L.push("- " + (en ? "Date: " : "Fecha: ") + (lead.insp.date ? prettyDate(lead.insp.date) : (en ? "to be scheduled" : "por coordinar")) + (lead.insp.time ? " · " + tv(lead.insp.time) : ""));
+          if (lead.insp.inspector) L.push("- " + (en ? "Inspector: " : "Inspector: ") + lead.insp.inspector);
+          L.push("- " + (en ? "Attic: " : "Ático: ") + (lead.insp.attic ? (en ? "yes (leak/signs present)" : "sí (hay filtración/señales)") : (en ? "no — exterior only" : "no — solo exterior")));
+          if (lead.insp.access) L.push("- " + (en ? "Access: " : "Acceso: ") + lead.insp.access);
+          L.push("");
+          L.push(en ? "RESULTS PRESENTATION" : "PRESENTACIÓN DE RESULTADOS");
+          var slots = lead.slots.filter(function (s) { return s; });
+          L.push("- " + (en ? "Proposed times: " : "Horarios propuestos: ") + (slots.length ? slots.join(" | ") : (en ? "to be proposed" : "por proponer")));
+          if (lead.slotChosen) L.push("- " + (en ? "Confirmed time: " : "Horario confirmado: ") + lead.slotChosen);
+          var done = []; for (var s = 1; s <= 8; s++) if (lead.steps[s]) done.push(s);
+          L.push("");
+          L.push((en ? "Steps completed: " : "Pasos completados: ") + (done.length ? done.join(", ") : (en ? "none" : "ninguno")) + (en ? " of 8" : " de 8"));
+          return L.join("\n");
+        }
+
+        function buildEmail(lead) {
+          var first = (lead.name || "").split(" ")[0] || "there";
+          var dateTxt = lead.insp.date ? prettyDate(lead.insp.date) : "tomorrow";
+          var timeTxt = lead.insp.time ? " (" + lead.insp.time + ")" : "";
+          if (lead.lang === "es") {
+            return {
+              subject: "Su inspección de techo con Roof Logix FL — próximos pasos",
+              body: [
+                "Hola " + first + ",",
+                "",
+                "Gracias por su tiempo en la llamada de hoy. Soy Tauny, Customer Journey Specialist de Roof Logix FL, y le acompaño durante todo el proceso.",
+                "",
+                "Como le expliqué, trabajamos con un Extreme Weather Protection System, diseñado para minimizar el riesgo de tener que reemplazar su techo. Nuestro proceso es: inspección inicial con un inspector independiente con licencia, soft wash, tune-up, tratamiento GoNano y, al final, un wind mitigation que certifica el trabajo realizado para que pueda someterlo a su seguro y solicitar su descuento.",
+                "",
+                "Su inspección quedó coordinada para el " + dateTxt + timeTxt + ". El inspector revisa el techo por fuera, así que no necesita estar en la casa; solo revisaría el ático si hay señales de filtración.",
+                "",
+                "Después de la inspección, coordinamos una cita corta para presentarle los resultados y las diferentes alternativas, basadas en lo que recomiende el inspector. Sin presión y sin empujarle un reemplazo: usted decide con el reporte en la mano.",
+                "",
+                "Si necesita cambiar la fecha o tiene cualquier pregunta, respóndame a este email.",
+                "",
+                "Gracias de nuevo,",
+                "Tauny",
+                "Customer Journey Specialist · Roof Logix FL"
+              ].join("\n")
+            };
+          }
+          return {
+            subject: "Your roof inspection with Roof Logix FL — next steps",
+            body: [
+              "Hi " + first + ",",
+              "",
+              "Thank you for your time on the phone today. I'm Tauny, the Customer Journey Specialist at Roof Logix FL, and I'll be walking with you through the whole process.",
+              "",
+              "As I explained, we work with an Extreme Weather Protection System, designed to minimize the risk of ever having to replace your roof. Our process is: an initial inspection by a licensed independent inspector, a soft wash, a tune-up, the GoNano treatment, and at the end a wind mitigation that certifies the work performed, so you can submit it to your insurance company and request your discount.",
+              "",
+              "Your inspection is scheduled for " + dateTxt + timeTxt + ". The inspector works from the outside, so you don't need to be home; he would only check the attic if there are signs of a leak.",
+              "",
+              "After the inspection, we'll set up a short appointment to present the results and the different alternatives, based on what the inspector recommends. No pressure and no push toward a replacement — you decide with the report in hand.",
+              "",
+              "If you need to reschedule or have any questions, just reply to this email.",
+              "",
+              "Thank you again,",
+              "Tauny",
+              "Customer Journey Specialist · Roof Logix FL"
+            ].join("\n")
+          };
+        }
+
+        function renderOutputs() {
+          var lead = active();
+          if (!lead) {
+            $("crmSummary").textContent = STR[UI].crmEmpty;
+            $("emailPreview").textContent = STR[UI].emailEmpty;
+            $("sendEmail").removeAttribute("href");
+            return;
+          }
+          syncFromUI();
+          $("crmSummary").textContent = buildSummary(lead);
+          var em = buildEmail(lead);
+          $("emailPreview").textContent = STR[UI].toLabel + (lead.email || STR[UI].noEmail) + "\n" + STR[UI].subjectLabel + em.subject + "\n\n" + em.body;
+          var href = "mailto:" + encodeURIComponent(lead.email || "") +
+            "?subject=" + encodeURIComponent(em.subject) +
+            "&body=" + encodeURIComponent(em.body);
+          $("sendEmail").setAttribute("href", href);
+        }
+
+        function copyText(text, okMsg) {
+          function done() { toast(okMsg); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { toast(STR[UI].toastCopyFail); }
+            document.body.removeChild(ta);
+          }
+        }
+        $("copyCrm").addEventListener("click", function () {
+          var lead = active(); if (!lead) { toast(STR[UI].toastSelectFirst); return; }
+          copyText(buildSummary(lead), STR[UI].toastCrmCopied);
+        });
+        $("copyEmail").addEventListener("click", function () {
+          var lead = active(); if (!lead) { toast(STR[UI].toastSelectFirst); return; }
+          var em = buildEmail(lead);
+          copyText(STR[UI].subjectLabel + em.subject + "\n\n" + em.body, STR[UI].toastEmailCopied);
+        });
+
+        $("uiEs").addEventListener("click", function () { applyLang("es"); });
+        $("uiEn").addEventListener("click", function () { applyLang("en"); });
+
+        setVal("iDate", tomorrowISO());
+        applyLang("es");
+      })();
+    </script>
+  </body>
+</html>
