@@ -1,0 +1,61 @@
+{
+ "source": "Tauny Grullon Customer Journey Specialist guide (guia-customer-journey-specialist-roof-logix-fl), hosted at https://proposals.rooflogixfl.com/guide/ - call scripts extracted verbatim, word for word, EN and ES.",
+ "sections": [
+  {
+   "key": "opening",
+   "title_en": "The call: opening",
+   "title_es": "La llamada: apertura",
+   "en": [
+    "“Hi [Name], this is Tauny with Roof Logix Florida. I'm the Customer Journey Specialist — my job is to walk with you through the whole process, from the first look at your roof to the final results, so you always know what comes next.”",
+    "“Joe asked me to reach out because [he / a neighbor / a client of ours] mentioned your roof. I'm not calling to sell you anything today — I'd just like to ask you a few quick questions, explain how we work, and if it makes sense, set up an inspection with an independent, licensed inspector. Fair enough?”",
+    "If they say they don't have time: “No problem at all — when is a better time today or tomorrow? It takes about ten minutes.”"
+   ],
+   "es": [
+    "“Hola [Nombre], soy Tauny, de Roof Logix Florida. Soy la Customer Journey Specialist — mi trabajo es acompañarle durante todo el proceso, desde la primera revisión de su techo hasta los resultados finales, para que siempre sepa qué sigue.”",
+    "“Joe me pidió que le llamara porque [él / un vecino / un cliente nuestro] mencionó su techo. No le llamo para venderle nada hoy — solo quiero hacerle unas preguntas rápidas, explicarle cómo trabajamos y, si tiene sentido, coordinar una inspección con un inspector independiente con licencia. ¿Le parece bien?”",
+    "Si dice que no tiene tiempo: “Sin ningún problema — ¿qué hora le funciona mejor hoy o mañana? Toma unos diez minutos.”"
+   ]
+  },
+  {
+   "key": "what_we_do",
+   "title_en": "What we do and how we work",
+   "title_es": "Qué hacemos y cómo trabajamos",
+   "en": [
+    "“Let me explain what we do at Roof Logix, because we're not a typical roofing company. We work with an Extreme Weather Protection System — a system designed to minimize the risk of ever having to replace your roof. Most homeowners are told ‘replace it' as the only option. Our approach is different: protect and maintain the roof you already have, based on what it actually needs.”",
+    "“And here's something important: we don't grade our own homework. The inspection is done by a licensed, independent third-party inspector — someone who doesn't work for us and has nothing to gain from the result. That way you see the real condition of your roof, with photos and a report, before anyone talks about solutions.”",
+    "“We don't use high-pressure sales methods — that's not how we work. Our job is to educate you so you can decide with real information. After the inspection, we sit down with you and present the results and the different alternatives, based on what the inspector recommends — not on what anyone wants to sell you.”",
+    "“If all you want is the wash, that's fine too: we can prepare an estimate based on your roof's measurements. And nobody will push a replacement on you — the options come from the inspector's findings.”",
+    "“And when the work is complete, the final wind mitigation certifies everything that was done, so you can submit it to your insurance and request the discount you may qualify for.”"
+   ],
+   "es": [
+    "“Déjeme explicarle qué hacemos en Roof Logix, porque no somos una compañía de techos típica. Trabajamos con un Extreme Weather Protection System — un sistema diseñado para minimizar el riesgo de tener que reemplazar su techo. A la mayoría de los dueños de casa les dicen ‘hay que reemplazarlo' como única opción. Nuestro enfoque es distinto: proteger y mantener el techo que usted ya tiene, según lo que realmente necesita.”",
+    "“Y algo importante: nosotros no nos evaluamos a nosotros mismos. La inspección la hace un inspector independiente con licencia, un tercero — alguien que no trabaja para nosotros y no gana nada con el resultado. Así usted ve la condición real de su techo, con fotos y un reporte, antes de que nadie hable de soluciones.”",
+    "“Nosotros no usamos métodos de presión de venta — esa no es nuestra forma de trabajar. Nuestro trabajo es educarle para que usted decida con información real. Después de la inspección, nos sentamos con usted y le presentamos los resultados y las diferentes alternativas, basadas en lo que recomiende el inspector — no en lo que alguien quiera venderle.”",
+    "“Si lo único que usted quiere es el lavado, también está bien: podemos prepararle un estimado basado en las medidas de su techo. Y nadie le va a empujar un reemplazo — las opciones salen de los hallazgos del inspector.”",
+    "“Y cuando el trabajo se complete, el wind mitigation final certifica todo lo que se hizo, para que usted pueda someterlo a su seguro y solicitar el descuento al que pueda cualificar.”"
+   ]
+  },
+  {
+   "key": "next_step_inspection",
+   "title_en": "Next step: set up the inspection",
+   "title_es": "Próximo paso: coordinar la inspección",
+   "en": [
+    "“The next step is the inspection with the independent inspector. I can set it up for tomorrow — he inspects from the outside, so you don't even need to be home, and he only checks the attic if there are signs of a leak. Does tomorrow work for you?”"
+   ],
+   "es": [
+    "“El próximo paso es la inspección con el inspector independiente. Se la puedo coordinar para mañana — él inspecciona por fuera, así que ni siquiera tiene que estar en la casa, y solo revisa el ático si hay señales de filtración. ¿Le funciona mañana?”"
+   ]
+  },
+  {
+   "key": "results_presentation",
+   "title_en": "Set up the results presentation",
+   "title_es": "Coordinar la presentación de resultados",
+   "en": [
+    "“Once the inspector finishes, we'll set up a short appointment to go over the results with you — the photos, the report, and the different alternatives based on what the inspector recommends. If the roof only needs the wash, we'll have that estimate ready too, based on your roof's measurements. No pressure and no push toward a replacement — you decide with the report in hand.”"
+   ],
+   "es": [
+    "“Cuando el inspector termine, coordinamos una cita corta para presentarle los resultados — las fotos, el reporte y las diferentes alternativas según lo que recomiende el inspector. Si el techo solo necesita el lavado, también tendremos ese estimado listo, basado en las medidas de su techo. Sin presión y sin empujarle un reemplazo — usted decide con el reporte en la mano.”"
+   ]
+  }
+ ]
+}
