@@ -356,18 +356,46 @@
   .savings p{margin:0;max-width:44em;color:#f0e7fd}
   .fineprint{font-size:.85rem;color:var(--muted);margin-top:12px}
 
-  /* financing */
-  .fin-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
-  .fin-list{list:none;margin:0;padding:0}
-  .fin-list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:11px}
-  .fin-list li:last-child{border-bottom:0}
-  .fin-list svg{width:18px;height:18px;flex:none;margin-top:3px}
-  .fin-example{background:var(--purple-deep);color:#fff;border-radius:10px;padding:24px}
-  @media (prefers-color-scheme: dark){ .fin-example{background:#2c1252} }
-  .fin-example .lbl{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#cdb2f2}
-  .fin-example .amt{font-family:"Barlow Condensed",sans-serif;font-size:2.6rem;font-weight:700;color:var(--orange);line-height:1.1;margin:4px 0}
-  .fin-example p{color:#e7dbfb;font-size:.95rem}
-  .fin-example a{color:#fff;font-weight:700}
+
+  /* investment block */
+  .inv-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(35,31,32,.13)}
+  .inv-band{background:linear-gradient(90deg,#721CB8,#9333D6);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .inv-band .inv-title{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+  .inv-band .inv-title .dot{color:#FF9100}
+  .inv-band .inv-sub{font-weight:600;color:#e9defc}
+  .inv-body{padding:20px 24px 24px}
+  .inv-step-lbl{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#721CB8;margin:16px 0 4px}
+  .inv-step-lbl:first-child{margin-top:0}
+  @media (prefers-color-scheme: dark){ .inv-step-lbl{color:#c9a6f5} }
+  .inv-special{font-weight:800;color:#b96a00;margin:2px 0 12px}
+  @media (prefers-color-scheme: dark){ .inv-special{color:#FF9100} }
+  .inv-opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:860px){ .inv-opts{grid-template-columns:1fr} }
+  .inv-opt{border:1px solid var(--line);border-radius:12px;padding:18px 20px;position:relative;background:var(--card)}
+  .inv-opt-a{border:2px solid #FF9100}
+  .inv-opt h3{margin:0 0 8px;font-size:1.15rem}
+  .inv-tag{position:absolute;top:-11px;right:16px;background:#FF9100;color:#241300;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+  .inv-opt .pkg-row s{color:var(--muted);font-weight:600;margin-right:8px}
+  .inv-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--line);margin-top:10px;padding-top:12px}
+  .inv-total .lbl{font-weight:800}
+  .inv-total .amt{font-family:"Barlow Condensed",sans-serif;font-size:2rem;font-weight:700;color:#721CB8;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .inv-total .amt{color:#c9a6f5} }
+  .inv-strip{margin-top:16px;background:var(--purple-soft);border-radius:10px;padding:14px 18px;display:flex;gap:10px 26px;flex-wrap:wrap;align-items:baseline}
+  .inv-strip b{color:#721CB8}
+  @media (prefers-color-scheme: dark){ .inv-strip b{color:#c9a6f5} }
+  .inv-pay{margin:12px 0 0;font-weight:700}
+
+  /* product cards */
+  .prod-block{margin-top:26px}
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+  @media (max-width:860px){ .prod-grid{grid-template-columns:1fr} }
+  .prod-card{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--card)}
+  .prod-card.combo{border:2px solid #FF9100}
+  .prod-card .prod-tag{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#721CB8;background:var(--purple-soft);padding:3px 10px;border-radius:999px}
+  @media (prefers-color-scheme: dark){ .prod-card .prod-tag{color:#c9a6f5} }
+  .prod-card h4{font-size:1.25rem;margin:10px 0 8px}
+  .prod-card p{margin:0 0 10px;font-size:.96rem}
+  .prod-card .prod-get{margin:0;padding-top:10px;border-top:1px solid var(--line)}
 
   /* preliminary proposal */
   .proposal-card{border:2px solid var(--purple);border-radius:12px;overflow:hidden;background:var(--card)}
@@ -824,7 +852,6 @@
     <a href="#testimonios" data-i18n="nav9">Homeowners</a>
     <a href="#garantias" data-i18n="nav_warr">Warranties</a>
     <a href="#costos" data-i18n="nav10">The math</a>
-    <a href="#financiamiento" data-i18n="nav11">Financing</a>
     <a href="#propuesta" data-i18n="nav12">Your proposal</a>
     <a href="#aceptar" data-i18n="nav13">Accept &amp; sign</a>
     <span class="lang-switch" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button></span>
@@ -1248,6 +1275,29 @@
       </div>
       <p class="fineprint" data-i18n="pen_note">As described in the GoNano product literature summarized in Roof Saver magazine. Treatment is only recommended when your RH Score shows your roof qualifies.</p>
     </div>
+    <div class="prod-block">
+      <h3 data-i18n="prod_h">What goes on your roof, product by product</h3>
+      <div class="prod-grid">
+        <div class="prod-card">
+          <span class="prod-tag" data-i18n="prod1_tag">The rejuvenator</span>
+          <h4>Revive</h4>
+          <p data-i18n="prod1_what">Revive is sprayed over your shingles and soaks into them. It does not sit on top as a coating. Inside the shingle, it restores the flexibility that sun and heat have dried out, and it reinforces the bond that holds the surface granules in place. It is breathable and dries clear, so your roof keeps the same look and color.</p>
+          <p class="prod-get"><strong data-i18n="prod_get_lbl">What you get:</strong> <span data-i18n="prod1_get">Shingles that flex again instead of turning brittle, and granules that stay bonded to the surface. Backed by GoNano&rsquo;s written warranty of 10 years for Revive.</span></p>
+        </div>
+        <div class="prod-card">
+          <span class="prod-tag" data-i18n="prod2_tag">The protector</span>
+          <h4>Fortify</h4>
+          <p data-i18n="prod2_what">Fortify is applied over the shingle and strengthens its surface against impact and wind. It also leaves a water-repellent surface, so the shingle absorbs less water when it rains. In GoNano&rsquo;s laboratory testing, treated shingles improved their impact resistance and met the highest wind classification, Class F under ASTM D3161.</p>
+          <p class="prod-get"><strong data-i18n="prod_get_lbl">What you get:</strong> <span data-i18n="prod2_get">A stronger, better protected surface on every shingle, one that sheds water instead of soaking it up. In your proposal Fortify is applied together with Revive, and that combination carries GoNano&rsquo;s 12-year hybrid written warranty.</span></p>
+        </div>
+        <div class="prod-card combo">
+          <span class="prod-tag" data-i18n="prod3_tag">Both, in sequence</span>
+          <h4>Revive + Fortify</h4>
+          <p data-i18n="prod3_what">First Revive goes into the shingle and restores it from within. Then Fortify is applied over that restored shingle and protects it. The order matters: Revive treats the inside of the shingle, Fortify guards the outside, so your roof is covered at both levels instead of just one.</p>
+          <p class="prod-get"><strong data-i18n="prod_get_lbl">What you get:</strong> <span data-i18n="prod3_get">The strongest projected score in your report, from <span data-rh="score">72</span> to <span data-rh="fortifyProj">100</span>, and GoNano&rsquo;s 12-year hybrid written warranty: full coverage in years 1 to 7, then a prorated share in years 8 to 12, as detailed in your warranties section.</span></p>
+        </div>
+      </div>
+    </div>
     <div class="lab-card">
       <h3 data-i18n="lab_h3">What laboratory testing showed</h3>
       <p class="lab-lede" data-i18n="lab_lede">GoNano&rsquo;s published white paper reports laboratory test results for treated shingles. We share them here exactly as that, laboratory results, attributed to GoNano, not as a promise about your roof.</p>
@@ -1475,65 +1525,92 @@
       <h2 data-i18n="s10_h2">The math most homeowners never see</h2>
       <p class="lede" data-i18n="s10_lede">The price comparison, in one view, using <strong>the same numbers as your quote</strong>, for a roof of approx. <span data-rh="area">3,000</span> sq. ft. These are the same figures detailed in your condition section above.</p>
     </div>
-    <div class="math-grid">
-      <div class="math-card replace">
-        <span class="lbl" data-i18n="m1_lbl">Full roof replacement</span>
-        <div class="price" data-rh="replace">$24,000</div>
-        <p data-i18n="m1_p">Total estimated investment. Includes tear-off, disposal, labor, materials, permit, compliance and contractor overhead.</p>
+        <div class="inv-card">
+      <div class="inv-band">
+        <span class="inv-title"><span data-i18n="inv_title">Your investment</span><span class="dot"> &bull;</span></span>
+        <span class="inv-sub"><span data-bind="fullName">John Smith</span> &middot; &asymp; <span data-rh="area">3,000</span> <span data-i18n="rh_sqft">sq. ft.</span></span>
       </div>
-      <div class="math-card treat">
-        <span class="lbl" data-i18n="m2_lbl">Year-End Closeout Offer: Revive + Fortify (recommended)</span>
-        <div class="price" data-rh="pkgF">$4,050.00</div>
-        <p data-i18n="m2_p">Offer total for the complete package: the Revive + Fortify treatment at 50% off, with the soft wash and roof tune-up included at no charge, the same offer total detailed in your condition section above.</p>
+      <div class="inv-body">
+        <div class="inv-step-lbl" data-i18n="inv_step1_lbl">Step 1 &middot; Preparation</div>
+        <div class="pkg-row">
+          <div><span data-i18n="pkg_sw">Soft wash</span><span class="f"><span data-i18n="pkg_value_lbl">Value</span> <span data-rh="soft">$900.00</span></span></div>
+          <span class="amt"><span class="included-badge" data-i18n="included_lbl">Included</span>$0.00</span>
+        </div>
+        <div class="pkg-row">
+          <div><span data-i18n="pkg_tu">Tune-up</span><span class="f"><span data-i18n="pkg_value_lbl">Value</span> <span data-rh="tune">$899.00</span></span></div>
+          <span class="amt"><span class="included-badge" data-i18n="included_lbl">Included</span>$0.00</span>
+        </div>
+        <div class="pkg-row total">
+          <span data-i18n="step1_total_lbl">Step 1 total</span>
+          <span class="amt" data-rh="step1Total">$0.00</span>
+        </div>
+        <div class="inv-step-lbl" data-i18n="inv_step2_lbl">Step 2 &middot; Choose your treatment</div>
+        <p class="inv-special" data-i18n="inv_special">December special: 50% off the treatment</p>
+        <div class="inv-opts">
+          <div class="inv-opt inv-opt-a">
+            <span class="inv-tag" data-i18n="inv_rec_tag">Recommended</span>
+            <h3 data-i18n="inv_optA_h">Option A &middot; Revive + Fortify</h3>
+            <div class="pkg-row">
+              <span data-i18n="inv_treat_lbl">Treatment</span>
+              <span class="amt"><s data-rh="fortifyTotal">$8,100.00</s><span data-rh="fortifyOffer">$4,050.00</span></span>
+            </div>
+            <div class="pkg-row">
+              <span data-i18n="inv_rh_lbl">RH Score</span>
+              <span class="amt"><span data-rh="score">72</span> &rarr; <span data-rh="fortifyProj">100</span></span>
+            </div>
+            <div class="pkg-row">
+              <span data-i18n="inv_warr_lbl">Written warranty</span>
+              <span class="amt" data-i18n="inv_optA_warr">12-year hybrid</span>
+            </div>
+            <div class="inv-total">
+              <span class="lbl" data-i18n="inv_pkg_lbl">Complete package total</span>
+              <span class="amt" data-rh="pkgF">$4,050.00</span>
+            </div>
+          </div>
+          <div class="inv-opt">
+            <h3 data-i18n="inv_optB_h">Option B &middot; Revive</h3>
+            <div class="pkg-row">
+              <span data-i18n="inv_treat_lbl">Treatment</span>
+              <span class="amt"><s data-rh="reviveTotal">$6,000.00</s><span data-rh="reviveOffer">$3,000.00</span></span>
+            </div>
+            <div class="pkg-row">
+              <span data-i18n="inv_rh_lbl">RH Score</span>
+              <span class="amt"><span data-rh="score">72</span> &rarr; <span data-rh="reviveProj">86</span></span>
+            </div>
+            <div class="pkg-row">
+              <span data-i18n="inv_warr_lbl">Written warranty</span>
+              <span class="amt" data-i18n="inv_optB_warr">10 years</span>
+            </div>
+            <div class="inv-total">
+              <span class="lbl" data-i18n="inv_pkg_lbl">Complete package total</span>
+              <span class="amt" data-rh="pkgR">$3,000.00</span>
+            </div>
+          </div>
+        </div>
+        <div class="inv-strip">
+          <span><span data-i18n="inv_replace_lbl">Full replacement</span>: <strong data-rh="replace">$24,000</strong></span>
+          <span><span data-i18n="inv_save_lbl">You save</span> <b data-rh="saveF">$19,950</b> <span data-i18n="inv_save_pct">(83% less)</span></span>
+          <span><span data-i18n="offer_title">Year-End Closeout Offer</span>: <span data-i18n="offer_deadline">Offer valid for 15 days from the date of this proposal</span></span>
+        </div>
+        <p class="inv-pay" data-i18n="inv_pay">Payment: in full at signing, or split by service.</p>
       </div>
     </div>
-    <div class="savings">
-      <span class="big" data-rh="saveF">$19,950</span>
-      <p data-i18n="savings_p"><strong>Potential upfront savings versus replacement, about 83% less.</strong> When a roof still qualifies for preservation, the homeowner avoids the largest cost drivers of replacement: demolition, landfill/disposal, full reinstallation labor and permit-driven scope.</p>
-    </div>
-    <p class="fineprint" data-i18n="s10_fine">Treatment eligibility depends on actual roof condition, verified by inspection. The replacement figure is the full replacement estimate from your Roof Health report, and the package figure is the recommended package total from that same report, detailed line by line in your condition section above.</p>
-    <p class="offer-deadline-line"><span data-i18n="offer_title">Year-End Closeout Offer</span>: <span data-i18n="offer_deadline">Offer valid for 15 days from the date of this proposal</span></p>
+    <p class="fineprint" data-i18n="s10_fine">Treatment eligibility depends on actual roof condition, verified by inspection. The replacement figure is the full replacement estimate from your Roof Health report, and the package figure is the recommended package total from that same report, shown line by line in the investment summary above.</p>
   </section>
-  <!-- ===== 13. Financing ===== -->
-  <section id="financiamiento">
-    <div class="sec-head">
-      <span class="num" data-i18n="s11_num">18: Financing</span>
-      <h2 data-i18n="s11_h2">Financing available, through Hearth</h2>
-      <p class="lede" data-i18n="s11_lede">Protect your home now and pay over time.</p>
-    </div>
-    <div class="fin-grid">
-      <div class="card" style="padding:8px 24px">
-        <ul class="fin-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f1"><strong>See your personalized options in about 2 minutes</strong>, rates from over a dozen lenders, <strong>without affecting your credit score</strong>.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f2"><strong>Loans from $1,000 to $250,000</strong>, with terms from <strong>2 to 12 years</strong> and fixed rates, you&rsquo;ll know your monthly payment upfront.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f3"><strong>Fast funding:</strong> loans typically fund in <strong>1–5 business days</strong>; if approved, funds can be deposited as soon as <strong>24 hours</strong>.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f4"><strong>No prepayment penalties.</strong></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f98d00" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="f5">Questions: call Hearth at <a href="tel:+15126075977"><strong>(512) 607-5977</strong></a>.</span></li>
-        </ul>
-      </div>
-      <div class="fin-example">
-        <span class="lbl" data-i18n="fin_lbl">Example from the provider</span>
-        <div class="amt">$344.21<span style="font-size:1.1rem;color:#e7dbfb" data-i18n="fin_month">/month</span></div>
-        <p data-i18n="fin_p1">A $10,000 loan at 14.50% APR over 36 months = <strong>$344.21/month</strong>.</p>
-        <p style="margin-bottom:0" data-i18n="fin_p2">Your actual options are confirmed at application.</p>
-      </div>
-    </div>
-    <p class="fineprint" data-i18n="s11_fine">All loans are subject to credit review and approval by Hearth&rsquo;s lending partners. Hearth is a technology company licensed as a broker (NMLS ID# 1628533); it does not make loans or credit decisions. Terms shown are the provider&rsquo;s published terms and may change, your actual options are confirmed at application.</p>
-  </section>
-  <!-- ===== 14. Repair / replacement ===== -->
+  <!-- ===== 13. Repair / replacement ===== -->
   <section id="reparacion">
     <div class="sec-head">
-      <span class="num" data-i18n="s12_num">19: When more is needed</span>
+      <span class="num" data-i18n="s12_num">18: When more is needed</span>
       <h2 data-i18n="s12_h2">If your roof needs repair or replacement</h2>
     </div>
     <div class="card">
       <p style="margin-bottom:0" data-i18n="s12_p">Sometimes the honest answer is that maintenance or treatment is not enough. When your roof needs repair or replacement, that work is performed by <strong>independent, Florida-licensed roofing contractor partners</strong>, you contract directly with the licensed contractor, and we coordinate the process and documentation with you from start to finish. You will always know who is doing the work, under what license, and under what warranty.</p>
     </div>
   </section>
-  <!-- ===== 15. Your preliminary proposal ===== -->
+  <!-- ===== 14. Your preliminary proposal ===== -->
   <section id="propuesta">
     <div class="sec-head">
-      <span class="num" data-i18n="s13_num">20: Your proposal</span>
+      <span class="num" data-i18n="s13_num">19: Your proposal</span>
       <h2 data-i18n="s13_h2">Your preliminary proposal</h2>
     </div>
     <div class="proposal-card">
@@ -1569,10 +1646,10 @@
       </div>
     </div>
   </section>
-  <!-- ===== 16. Acceptance / engagement letter ===== -->
+  <!-- ===== 15. Acceptance / engagement letter ===== -->
   <section id="aceptar">
     <div class="sec-head">
-      <span class="num" data-i18n="acc_num">21: Acceptance</span>
+      <span class="num" data-i18n="acc_num">20: Acceptance</span>
       <h2 data-i18n="acc_h2">Ready to proceed?</h2>
       <p class="lede" data-i18n="acc_lede">Your evaluation is complete and you have seen your numbers above. This Year-End Closeout Offer is valid for 15 days from the date of this proposal. Getting started takes two signatures, in order, and step 1 is the one that reserves this offer and gets the work started.</p>
     </div>
@@ -1601,7 +1678,7 @@
         </div>
         <div class="close-step close-step-2">
           <h3 data-i18n="step2_h">Step 2: The discounted GoNano treatment you choose</h3>
-          <p data-i18n="step2_p">After step 1, the discounted GoNano treatment option you choose is performed by the Florida-licensed roofing contractor: <strong>Option A, Revive + Fortify</strong>, offer total <span data-rh="pkgF">$4,050.00</span>, or <strong>Option B, Revive</strong>, offer total <span data-rh="pkgR">$3,000.00</span>. Both totals reflect the treatment at 50% off, with the soft wash and roof tune-up included at no charge. The treatment agreement is signed separately, before any treatment is applied.</p>
+          <p data-i18n="step2_p">After step 1, the treatment option you choose is performed by the Florida-licensed roofing contractor: <strong>Option A, Revive + Fortify</strong>, or <strong>Option B, Revive</strong>, at the prices shown in your investment summary above. The treatment agreement is signed separately, before any treatment is applied.</p>
         </div>
         <p class="offer-deadline-line"><span data-i18n="offer_title">Year-End Closeout Offer</span>: <span data-i18n="offer_deadline">Offer valid for 15 days from the date of this proposal</span></p>
         <div class="cta-row">
@@ -1670,7 +1747,7 @@
     form_hint: "Escribe los datos y la propuesta se actualiza al momento en esta misma página. Nada se guarda ni se envía, es solo la vista.",
     form_first: "Nombre", form_last: "Apellido", form_date: "Fecha", form_addr: "Dirección de la propiedad", form_email: "Correo electrónico", form_phone: "Teléfono",
     form_reset: "Restaurar este ejemplo",
-    nav1: "Nota de Joe", nav2: "Quiénes somos", nav3: "Por qué nosotros", nav4: "La solución", nav5: "Videos", nav6: "Su techo", nav7: "Antes y después", nav8: "Qué esperar", nav9: "Propietarios", nav10: "Los números", nav11: "Financiamiento", nav12: "Su propuesta",
+    nav1: "Nota de Joe", nav2: "Quiénes somos", nav3: "Por qué nosotros", nav4: "La solución", nav5: "Videos", nav6: "Su techo", nav7: "Antes y después", nav8: "Qué esperar", nav9: "Propietarios", nav10: "Los números", nav12: "Su propuesta",
     s1_num: "01: Bienvenida", s1_h2: "Una nota de Joe",
     note_p1: ", gracias por tu interés en proteger tu hogar.",
     note_p2: "En Roof Logix FL creemos que todo comienza con una cosa: que entiendas la condición real de tu techo. No un discurso de ventas: la verdad, documentada.",
@@ -1775,21 +1852,10 @@
     m2_lbl: "Oferta de cierre de año: Revive + Fortify (recomendado)",
     m2_p: "Total de la oferta del paquete completo: el tratamiento Revive + Fortify con 50% de descuento, con el lavado suave y la puesta a punto incluidos sin costo, el mismo total de la oferta detallado en la sección de su condición, arriba.",
     savings_p: "<strong>Ahorro inicial potencial frente al reemplazo, alrededor de 83% menos.</strong> Cuando un techo todavía cualifica para preservación, el propietario evita los costos más grandes del reemplazo: demolición, vertedero/disposición, mano de obra completa de reinstalación y el alcance impulsado por permisos.",
-    s10_fine: "La elegibilidad del tratamiento depende de la condición real del techo, verificada por inspección. La cifra de reemplazo es el estimado de reemplazo completo de su informe Roof Health, y la cifra del paquete es el total del paquete recomendado de ese mismo informe, detallado línea por línea en la sección de su condición, arriba.",
-    s11_num: "18: Financiamiento", s11_h2: "Financiamiento disponible: a través de Hearth",
-    s11_lede: "Proteja su hogar ahora y pague a plazos.",
-    f1: "<strong>Vea sus opciones personalizadas en unos 2 minutos</strong>, tasas de más de una docena de prestamistas, <strong>sin afectar su crédito</strong>.",
-    f2: "<strong>Préstamos de $1,000 a $250,000</strong>, con plazos de <strong>2 a 12 años</strong> y tasas fijas, sabrá su pago mensual por adelantado.",
-    f3: "<strong>Fondeo rápido:</strong> los préstamos típicamente se fondean en <strong>1–5 días laborables</strong>; si se aprueba, los fondos pueden depositarse en tan solo <strong>24 horas</strong>.",
-    f4: "<strong>Sin penalidades por pago anticipado.</strong>",
-    f5: "Preguntas: llame a Hearth al <a href=\"tel:+15126075977\"><strong>(512) 607-5977</strong></a>.",
-    fin_lbl: "Ejemplo del proveedor", fin_month: "/mes",
-    fin_p1: "Un préstamo de $10,000 al 14.50% APR por 36 meses = <strong>$344.21/mes</strong>.",
-    fin_p2: "Sus opciones reales se confirman al solicitar.",
-    s11_fine: "Todos los préstamos están sujetos a revisión de crédito y aprobación por los socios prestamistas de Hearth. Hearth es una compañía de tecnología licenciada como corredor (NMLS ID# 1628533); no otorga préstamos ni toma decisiones de crédito. Los términos mostrados son los términos publicados por el proveedor y pueden cambiar, sus opciones reales se confirman al solicitar.",
-    s12_num: "19: Cuando hace falta más", s12_h2: "Si su techo necesita reparación o reemplazo",
+    s10_fine: "La elegibilidad del tratamiento depende de la condición real del techo, verificada por inspección. La cifra de reemplazo es el estimado de reemplazo completo de su informe Roof Health, y la cifra del paquete es el total del paquete recomendado de ese mismo informe, mostrado línea por línea en el resumen de inversión, arriba.",
+    s12_num: "18: Cuando hace falta más", s12_h2: "Si su techo necesita reparación o reemplazo",
     s12_p: "A veces la respuesta honesta es que el mantenimiento o el tratamiento no es suficiente. Cuando su techo necesita reparación o reemplazo, ese trabajo lo realizan <strong>socios contratistas de techos independientes con licencia de Florida</strong>, usted contrata directamente con el contratista licenciado, y nosotros coordinamos el proceso y la documentación con usted de principio a fin. Siempre sabrá quién hace el trabajo, bajo qué licencia y bajo qué garantía.",
-    s13_num: "20: Su propuesta", s13_h2: "Su propuesta preliminar",
+    s13_num: "19: Su propuesta", s13_h2: "Su propuesta preliminar",
     prop_pre: "Preparada para",
     prop_sub: " · Informe Roof Health · Inspección independiente (third-party), diciembre de 2026",
     g1_k: "Casa", g1_v: "Sanford, FL",
@@ -1806,7 +1872,7 @@
     pf_sign_h: "Aceptación: carta de compromiso",
     pf_sign: "Enlace de firma de la carta de compromiso (URL para este prospecto)",
     pf_sign_hint: "Déjelo vacío y la firma en línea queda desactivada, como en esta copia. Si se emite un enlace de firma personal para este prospecto, péguelo aquí y el botón &ldquo;Revisar y firmar&rdquo; de la sección 21 lo abrirá.",
-    acc_num: "21: Aceptación", acc_h2: "¿Listo para proceder?",
+    acc_num: "20: Aceptación", acc_h2: "¿Listo para proceder?",
     acc_lede: "Su evaluación está completa y ya vio arriba sus números. Esta oferta de cierre de año es válida por 15 días desde la fecha de esta propuesta. Para comenzar se necesitan dos firmas, en orden, y el paso 1 es el que reserva esta oferta y pone el trabajo en marcha.",
     acc_card_h: "Dos firmas, en orden",
     step1_badge: "Empieza aquí",
@@ -1814,7 +1880,7 @@
     step1_total_lbl: "Total del paso 1",
     step1_p: "Esta es la primera firma. Firmar reserva esta oferta de cierre de año para usted y pone el trabajo en marcha con el lavado suave y la puesta a punto incluidos sin costo, la preparación que el tratamiento necesita. Oferta válida por 15 días desde la fecha de esta propuesta.",
     step2_h: "Paso 2: El tratamiento GoNano con descuento que usted elija",
-    step2_p: "Después del paso 1, la opción de tratamiento GoNano con descuento que usted elija la realiza el contratista de techos con licencia de Florida: <strong>Opción A, Revive + Fortify</strong>, total de la oferta <span data-rh=\"pkgF\">$4,050.00</span>, u <strong>Opción B, Revive</strong>, total de la oferta <span data-rh=\"pkgR\">$3,000.00</span>. Ambos totales reflejan el tratamiento con 50% de descuento, con el lavado suave y la puesta a punto incluidos sin costo. El acuerdo del tratamiento se firma por separado, antes de aplicar cualquier tratamiento.",
+    step2_p: "Después del paso 1, la opción de tratamiento que usted elija la realiza el contratista de techos con licencia de Florida: <strong>Opción A, Revive + Fortify</strong>, u <strong>Opción B, Revive</strong>, a los precios mostrados en su resumen de inversión arriba. El acuerdo del tratamiento se firma por separado, antes de aplicar cualquier tratamiento.",
     acc_for: "Preparada para",
     acc_intro: "Por favor lea lo que significa firmar, y lo que no significa, antes de hacer clic. Es intencionalmente corto y claro:",
     acc_1: "<strong>Firmar solo confirma los números.</strong> Al firmar, usted confirma que está de acuerdo con los números mostrados en esta propuesta. <strong>No</strong> le obliga a hacer el trabajo y bajo esta carta no se debe ningún pago.",
@@ -1896,7 +1962,7 @@
     pkg_save_pre: "Comparado con un reemplazo completo de",
     pkg_save_mid: ", el paquete recomendado le ahorra",
     dl_note: "El informe completo detrás de estos números, hallazgos, fotos y mediciones de su techo, lo guarda Roof Logix FL y está disponible a petición.",
-    rh_fine: "Los precios de la oferta se calculan desde su informe RH Score: el tratamiento GoNano con 50% de descuento sobre su tarifa por pie cuadrado, con el lavado suave y la puesta a punto incluidos sin costo. Más el impuesto aplicable. Las cifras mensuales son solo ilustrativas, calculadas al 14.50% APR por 36 meses a través de Hearth, el ejemplo del proveedor mostrado en la sección de financiamiento; sus opciones reales se confirman al solicitar.",
+    rh_fine: "Los precios de la oferta se calculan desde su informe RH Score: el tratamiento GoNano con 50% de descuento sobre su tarifa por pie cuadrado, con el lavado suave y la puesta a punto incluidos sin costo. Más el impuesto aplicable.",
     fl_num: "04: Florida, en números", fl_h2: "Por qué los techos de Florida necesitan atención antes",
     fl_lede: "Los huracanes, la lluvia torrencial, los rayos UV intensos y la alta humedad castigan los techos de Florida como en ningún otro lugar. Estos son los números publicados detrás de esa realidad.",
     fl_caption: "Un mismo techo, todas las fuerzas de Florida sobre él: calor extremo, granizo, viento que levanta las tejas, lluvia, escombros y algas, esto es lo que tu techo enfrenta todo el año.",
@@ -2046,6 +2112,34 @@
     gw_dl1: "Descargar los Términos de Garantía de GoNano (US)",
     gw_dl2: "Descargar la Referencia Rápida de Garantía de Tejas (US)",
     gw_dl3: "Descargar la hoja de especificaciones del Perma-Boot",
+    inv_title: "Su inversión",
+    inv_step1_lbl: "Paso 1 · Preparación",
+    inv_step2_lbl: "Paso 2 · Elija su tratamiento",
+    inv_special: "Especial de diciembre: 50% de descuento en el tratamiento",
+    inv_rec_tag: "Recomendada",
+    inv_optA_h: "Opción A · Revive + Fortify",
+    inv_optB_h: "Opción B · Revive",
+    inv_treat_lbl: "Tratamiento",
+    inv_rh_lbl: "RH Score",
+    inv_warr_lbl: "Garantía escrita",
+    inv_optA_warr: "Híbrida de 12 años",
+    inv_optB_warr: "10 años",
+    inv_pkg_lbl: "Total del paquete completo",
+    inv_replace_lbl: "Reemplazo completo",
+    inv_save_lbl: "Usted ahorra",
+    inv_save_pct: "(83% menos)",
+    inv_pay: "Pago: completo al firmar, o dividido por servicio.",
+    prod_h: "Lo que se aplica a su techo, producto por producto",
+    prod_get_lbl: "Lo que usted recibe:",
+    prod1_tag: "El rejuvenecedor",
+    prod1_what: "Revive se aplica sobre sus tejas y penetra en ellas. No se queda encima como una capa. Dentro de la teja, restaura la flexibilidad que el sol y el calor han resecado, y refuerza la unión que mantiene los gránulos de la superficie en su sitio. Es transpirable y seca transparente, así que su techo conserva el mismo aspecto y color.",
+    prod1_get: "Tejas que vuelven a flexionar en vez de volverse quebradizas, y gránulos que se mantienen unidos a la superficie. Respaldado por la garantía escrita de GoNano de 10 años para Revive.",
+    prod2_tag: "El protector",
+    prod2_what: "Fortify se aplica sobre la teja y fortalece su superficie contra impactos y viento. También deja una superficie que repele el agua, así que la teja absorbe menos agua cuando llueve. En las pruebas de laboratorio de GoNano, las tejas tratadas mejoraron su resistencia al impacto y alcanzaron la clasificación de viento más alta, Clase F según ASTM D3161.",
+    prod2_get: "Una superficie más fuerte y mejor protegida en cada teja, que repele el agua en vez de absorberla. En su propuesta, Fortify se aplica junto con Revive, y esa combinación lleva la garantía escrita híbrida de 12 años de GoNano.",
+    prod3_tag: "Ambos, en secuencia",
+    prod3_what: "Primero Revive entra en la teja y la restaura desde adentro. Después Fortify se aplica sobre esa teja ya restaurada y la protege. El orden importa: Revive trata el interior de la teja, Fortify protege el exterior, así que su techo queda cubierto en ambos niveles en vez de solo uno.",
+    prod3_get: "La proyección más alta de su informe, de <span data-rh=\"score\">72</span> a <span data-rh=\"fortifyProj\">100</span>, y la garantía escrita híbrida de 12 años de GoNano: cobertura completa en los años 1 a 7, y luego una parte prorrateada en los años 8 a 12, como se detalla en su sección de garantías.",
     footer_legal: "Roof Logix FL es una agencia de mercadeo y generación de prospectos. Roof Logix FL NO es un contratista de techos y no realiza, supervisa ni garantiza ningún trabajo de techado. Todas las inspecciones, diagnósticos, estimados, contratos, permisos y trabajos de techado son provistos únicamente por contratistas de techos independientes con licencia de Florida."
   };
 
