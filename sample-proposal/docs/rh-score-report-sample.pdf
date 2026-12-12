@@ -1,0 +1,87 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3425 >>
+stream
+0.447 0.110 0.722 rg 0 742 612 50 re f
+BT 1 1 1 rg /F2 15 Tf 48 766 Td (ROOF LOGIX FL) Tj ET
+BT 1 1 1 rg /F1 10 Tf 48 750 Td (Roof Health \(RH\) Score Report) Tj ET
+1 0.569 0 rg 0 736 612 3 re f
+BT 1 0.569 0 rg /F2 11 Tf 48 712 Td (SAMPLE DOCUMENT - FOR TEMPLATE USE ONLY) Tj ET
+BT 0.13 0.13 0.16 rg /F2 12 Tf 48 688 Td (Prepared for: John Smith) Tj ET
+BT 0.13 0.13 0.16 rg /F1 11 Tf 48 670 Td (Property: Sample property, Sanford, Florida) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 652 Td (Report date: December 2026 \(sample data\)) Tj ET
+BT 0.447 0.110 0.722 rg /F2 13 Tf 48 618 Td (Your roof today) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 594 Td (RH Score) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 594 Td (72 / 100) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 574 Td (Grade / condition) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 574 Td (B - Aging) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 554 Td (Roof age) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 554 Td (9 years) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 534 Td (Remaining useful life \(inspector\)) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 534 Td (12 years) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 514 Td (Roof area) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 514 Td (approx. 3,000 sq. ft.) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 494 Td (Full replacement estimate) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 494 Td ($24,000) Tj ET
+BT 0.447 0.110 0.722 rg /F2 13 Tf 48 468 Td (Projected score with treatment) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 444 Td (With Revive) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 444 Td (86 / 100 - replacement by about 2058) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 424 Td (With Revive + Fortify) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 424 Td (100 / 100 - replacement by about 2071) Tj ET
+BT 0.38 0.38 0.42 rg /F1 11 Tf 48 404 Td (No treatment) Tj ET
+BT 0.13 0.13 0.16 rg /F2 11 Tf 300 404 Td (replacement by about 2043) Tj ET
+BT 0.447 0.110 0.722 rg /F2 13 Tf 48 378 Td (Projected score over time) Tj ET
+BT 0.447 0.110 0.722 rg /F2 10 Tf 48 354 Td (Path) Tj ET
+BT 0.447 0.110 0.722 rg /F2 10 Tf 300 354 Td (Year 1) Tj ET
+BT 0.447 0.110 0.722 rg /F2 10 Tf 360 354 Td (Year 3) Tj ET
+BT 0.447 0.110 0.722 rg /F2 10 Tf 420 354 Td (Year 5) Tj ET
+BT 0.447 0.110 0.722 rg /F2 10 Tf 480 354 Td (Year 10) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 48 336 Td (No treatment) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 300 336 Td (64) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 360 336 Td (54) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 420 336 Td (44) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 480 336 Td (27) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 48 320 Td (With Revive) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 300 320 Td (86) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 360 320 Td (85) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 420 320 Td (82) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 480 320 Td (63) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 48 304 Td (With Revive + Fortify) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 300 304 Td (100) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 360 304 Td (99) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 420 304 Td (96) Tj ET
+BT 0.13 0.13 0.16 rg /F1 10 Tf 480 304 Td (79) Tj ET
+BT 0.38 0.38 0.42 rg /F1 9 Tf 48 120 Td (This is a sample report supplied with the Roof Logix proposal template.) Tj ET
+BT 0.38 0.38 0.42 rg /F1 9 Tf 48 106 Td (All names, figures and projections on this page are illustrative demo data,) Tj ET
+BT 0.38 0.38 0.42 rg /F1 9 Tf 48 92 Td (not a real client report.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3873
+%%EOF
