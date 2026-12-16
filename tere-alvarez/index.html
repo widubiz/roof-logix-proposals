@@ -1665,9 +1665,13 @@
               <span data-i18n="inv_warr_lbl">Written warranty</span>
               <span class="amt" data-i18n="inv_optA_warr">12-year hybrid</span>
             </div>
+            <div class="pkg-row">
+              <span data-i18n="inv_adddisc_lbl">Additional discount</span>
+              <span class="amt" data-rh="addDiscF">-$325.70</span>
+            </div>
             <div class="inv-total">
               <span class="lbl" data-i18n="inv_pkg_lbl">Complete package total</span>
-              <span class="amt" data-rh="pkgF">$6,325.70</span>
+              <span class="amt" data-rh="pkgF">$6,000.00</span>
             </div>
           </div>
           <div class="inv-opt">
@@ -1692,7 +1696,7 @@
         </div>
         <div class="inv-strip">
           <span><span data-i18n="inv_replace_lbl">Full replacement</span>: <strong data-rh="replace">$26,312</strong></span>
-          <span><span data-i18n="inv_save_lbl">You save</span> <b data-rh="saveF">$19,986</b> <span data-i18n="inv_save_pct">(76% less)</span></span>
+          <span><span data-i18n="inv_save_lbl">You save</span> <b data-rh="saveF">$20,312</b> <span data-i18n="inv_save_pct">(77% less)</span></span>
           <span><span data-i18n="offer_title">Year-End Closeout Offer</span>: <span data-i18n="offer_deadline">Offer valid only through December 20, 2026</span></span>
         </div>
         <p class="inv-pay" data-i18n="inv_pay">Payment: in full at signing, or split by service.</p>
@@ -2241,9 +2245,10 @@
     inv_optA_warr: "Híbrida de 12 años",
     inv_optB_warr: "10 años",
     inv_pkg_lbl: "Total del paquete completo",
+    inv_adddisc_lbl: "Descuento adicional",
     inv_replace_lbl: "Reemplazo completo",
     inv_save_lbl: "Usted ahorra",
-    inv_save_pct: "(76% menos)",
+    inv_save_pct: "(77% menos)",
     inv_pay: "Pago: completo al firmar, o dividido por servicio.",
     prod_h: "Lo que se aplica a su techo, producto por producto",
     prod_get_lbl: "Lo que usted recibe:",
@@ -2299,7 +2304,8 @@
     var revT = Math.round(area * reviveRate), forT = Math.round(area * fortifyRate);
     var revOffer = Math.round(revT * 0.5), forOffer = Math.round(forT * 0.5);
     var step1 = soft + tune;
-    var pkgR = revOffer + step1, pkgF = forOffer + step1;
+    var addDiscF = 325.70;
+    var pkgR = revOffer + step1, pkgF = forOffer + step1 - addDiscF;
     var rep = rhNum(state.rhReplace, 0);
     var map = {
       score: state.rhScore || '-',
@@ -2321,6 +2327,7 @@
       fortifyAllow: rhMoney(area * 1.60, 0),
       pkgR: rhMoney(pkgR, 2),
       pkgF: rhMoney(pkgF, 2),
+      addDiscF: '-' + rhMoney(addDiscF, 2),
       step1Total: rhMoney(step1, 2),
       moR: rhMoney(Math.round(pkgR * 0.034421), 0),
       moF: rhMoney(Math.round(pkgF * 0.034421), 0),
